@@ -1,0 +1,80 @@
+import React, { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import pdfIcon from "../assets/logo_easy.svg";
+import money from "../assets/money.png";
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const navigate = useNavigate();
+
+  //   useEffect(() => {
+  //     const unsubscribe = onAuthStateChanged(auth, (user) => {
+  //       setUser(user);
+  //     });
+
+  //     return () => unsubscribe();
+  //   }, []);
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const handleNavigation = (path, toolPath) => {
+    if (toolPath) {
+      navigate(path, { state: { toolPath } });
+    } else {
+      navigate(path);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    try {
+      const result = await signInWithGoogle();
+      console.log("User signed in:", result.user);
+      navigate("/"); // Navigate to the home page or any other page after successful login
+    } catch (error) {
+      console.error("Error signing in with Google:", error.message);
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      console.log("User signed out");
+      navigate("/"); // Navigate to the home page or any other page after successful sign out
+    } catch (error) {
+      console.error("Error signing out:", error.message);
+    }
+  };
+
+  return (
+    <>
+      <div className="sticky w-full lg:py-5 md:py-3">
+        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] mx-auto flex items-center justify-between font-semibold">
+          <div className="w-38">
+            <Link className="lg:w-38 md:h-16" to="/">
+              <img src={pdfIcon} alt="logo" className=" h-16" />
+            </Link>
+          </div>
+          <div className="flex lg:gap-7 lg:ml-28 lg:text-lg md:text-sm md:gap-4 ">
+            <NavLink>Compress Pdf</NavLink>
+            <NavLink>Convert Pdf</NavLink>
+            <NavLink>Merge Pdf</NavLink>
+            <NavLink>Split Pdf</NavLink>
+            <NavLink>All Tools</NavLink>
+          </div>
+          <div className="flex items-center gap-4 md:text-sm lg:text-lg">
+            <span>Log In</span>
+            <button className="bg-[#059C9C] py-1 text-white flex items-center rounded-full lg:px-5 md:px-2">
+              <img src={money} alt="money bag h-2 lg:w-full" />
+              Earn Money
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;

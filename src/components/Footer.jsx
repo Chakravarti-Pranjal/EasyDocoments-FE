@@ -1,0 +1,125 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import facebook from "../../src/assets/img_fb.svg";
+import { BiLogoInstagramAlt } from "react-icons/bi";
+import { TiSocialLinkedinCircular } from "react-icons/ti";
+import playStore from "../assets/img_play_store.png";
+
+const Footer = () => {
+  return (
+    <footer className="bg-[#44B7BC] text-white py-8 z-50 w-full">
+      <div className="px-4 z-50">
+        <div className="flex flex-wrap justify-between z-50 xl:w-[1380px] mx-auto">
+          <div className="w-full text-center sm:w-1/3 mb-6 sm:mb-0">
+            <h2 className="text-lg font-bold mb-4">Home</h2>
+            <ul>
+              <li className="mb-2">
+                <a href="" className="hover:underline font-Poppins">
+                  Features
+                </a>
+              </li>
+              <li className="mb-2">
+                <a href="" className="hover:underline font-Poppins">
+                  Tools
+                </a>
+              </li>
+              <li className="mb-2">
+                <Link
+                  to="https://play.google.com/store/apps/details?id=com.pando.easydocuments&hl=en"
+                  className="flex flex-col justify-center items-center"
+                >
+                  <p className="text-sm">Download App</p>
+                  <img src={playStore} alt="" className="w-48" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="w-full text-center sm:w-1/3 mb-6 sm:mb-0">
+            <h2 className="text-lg font-bold mb-4">Product</h2>
+            <ul>
+              <li className="mb-2">
+                <a
+                  href="https://xbinlegal.pandoconsultants.com/"
+                  className="hover:underline font-Poppins"
+                  target="_blank"
+                >
+                  Xbinlegal
+                </a>
+              </li>
+              <li className="mb-2">
+                <a
+                  href="https://studentscorners.com/"
+                  className="hover:underline font-Poppins"
+                  target="_blank"
+                >
+                  Student Corner
+                </a>
+              </li>
+              <li className="mb-2">
+                <a
+                  href="https://kabadijee.com/"
+                  className="hover:underline font-Poppins"
+                  target="_blank"
+                >
+                  Kabadi Jee
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="w-full text-center sm:w-1/3">
+            <h2 className="text-lg font-bold mb-4">Our Story</h2>
+            <ul>
+              <li className="mb-2">
+                <Link
+                  to="/privacy-policy"
+                  className="hover:underline font-Poppins"
+                >
+                  Privacy
+                </Link>
+              </li>
+              <li className="mb-2">
+                <Link to="/faq" className="hover:underline font-Poppins">
+                  FAQ
+                </Link>
+              </li>
+              <li className="mb-2">
+                <Link
+                  to="/term-and-con"
+                  className="hover:underline font-Poppins"
+                >
+                  Terms and Condition
+                </Link>
+              </li>
+              <li className="flex justify-center space-x-4 mt-4 items-center">
+                <img
+                  src={facebook}
+                  alt="Facebook"
+                  className="rounded-full p-1"
+                />
+                <span className="rounded-full bg-white text-[#44B7BC] p-1 text-center flex items-center">
+                  <a
+                    href="https://www.instagram.com/easydocoments/?next=%2F"
+                    target="_blank"
+                  >
+                    <BiLogoInstagramAlt className="text-[23px]" />
+                  </a>
+                </span>
+                <span className="rounded-full bg-white text-[#44B7BC] p-1 text-center flex items-center">
+                  <TiSocialLinkedinCircular className="text-[23px]" />
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="text-center mt-8">
+          <p className="text-sm font-Poppins font-normal">
+            &copy; copyright {new Date().getFullYear()}, All Rights Reserved by
+            Pando India Software Consultants
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
