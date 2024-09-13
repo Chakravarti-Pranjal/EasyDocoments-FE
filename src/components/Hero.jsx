@@ -12,7 +12,7 @@ import read from "../assets/read.svg";
 
 const Hero = () => {
   return (
-    <div className="w-full bg-[#F8FEFE] 2xl:h-[63rem] lg:h-[55rem] lg:pt-16 md:pt-10 overflow-hidden">
+    <div className="w-full bg-[#F8FEFE] lg:pt-16 md:pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem]">
       <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
         <h1 className=" font-bold lg:text-7xl text-6xl  ">
           All-in-One{" "}
@@ -65,73 +65,74 @@ const Hero = () => {
           className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52"
         />
 
-        {/* cards */}
-        <div className="flex flex-col relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem]  ">
-          <div className="bg-white rounded-2xl  shadow-xl text-left flex  items-center w-72 py-2 tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem] ">
-            <span className="bg-[#9747FF26] p-2 lg:rounded-xl lg:p-4 rounded-lg">
+        {/* cards container first*/}
+        <div className="flex flex-col relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-xl text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
+            <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
               <img src={merge} alt="merge icon" />
             </span>
             <span className="ml-4">
               <p className="font-semibold">Merge Pdf</p>
-              <p className="text-sm">
+              <p className="lg:text-sm md:text-[10px] leading-4">
                 Combine multiple files into one <br /> seamless PDF on the go
               </p>
             </span>
           </div>
-          <div className="bg-white rounded-2xl shadow-xl py-2 w-72 text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] ">
-            <span className="bg-[#EE334F26] p-4 rounded-xl">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <span className="bg-[#EE334F26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={rotate} alt="rotate icon" />
             </span>
             <span className="ml-4">
               <p className="font-semibold">Rotate Pdf</p>
-              <p className="text-sm">
+              <p className="lg:text-sm md:text-[10px] leading-4">
                 Combine multiple files into one <br /> seamless PDF on the go
               </p>
             </span>
           </div>
-          <div className="bg-white rounded-2xl py-2 w-72 shadow-xl text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] ">
-            <span className="bg-[#CC16AB26] p-4 rounded-xl">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={remove} alt="merge icon" />
             </span>
             <span className="ml-4">
               <p className="font-semibold">Remove Pdf</p>
-              <p className="text-sm">
+              <p className="lg:text-sm md:text-[10px] leading-4">
                 Combine multiple files into one <br /> seamless PDF on the go
               </p>
             </span>
           </div>
         </div>
 
-        <div className="flex flex-col gap-11 relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:bottom-[77.4rem] lg:left-[48.5rem]">
-          <div className="bg-white rounded-2xl py-4 px-5 shadow-xl w-[21rem] text-left flex  items-center tilt-left1">
-            <span className="bg-[#0FBF1426] p-4 rounded-xl">
+        {/* cards container second*/}
+        <div className="flex flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={split} alt="merge icon" />
             </span>
             <span className="ml-4">
               <p className="font-semibold">Split Pdf</p>
-              <p className="text-sm">
+              <p className="lg:text-sm md:text-[10px] leading-4">
                 Combine multiple files into one <br /> seamless PDF on the go
               </p>
             </span>
           </div>
-          <div className="bg-white rounded-2xl py-4 px-5 shadow-xl w-[21rem] text-left flex  items-center tilt-left1">
-            <span className="bg-[#F8F2FF] p-4 rounded-xl">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <span className="bg-[#F8F2FF] lg:p-4 lg:rounded-xl md:p-2 md:rounded-lg">
               <img src={compress} alt="rotate icon" />
             </span>
             <span className="ml-4">
               <p className="font-semibold">Compress Pdf</p>
-              <p className="text-sm">
+              <p className="lg:text-sm md:text-[10px] leading-4">
                 Combine multiple files into one <br /> seamless PDF on the go
               </p>
             </span>
           </div>
-          <div className="bg-white rounded-2xl py-4 px-5 shadow-xl w-[21rem] text-left flex  items-center tilt-left1">
-            <span className="bg-[#7A980126] p-4 rounded-xl">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <span className="bg-[#7A980126] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={read} alt="merge icon" />
             </span>
             <span className="ml-4">
               <p className="font-semibold">Read Pdf</p>
-              <p className="text-sm">
+              <p className="lg:text-sm md:text-[10px] md:leading-4">
                 Combine multiple files into one <br /> seamless PDF on the go
               </p>
             </span>

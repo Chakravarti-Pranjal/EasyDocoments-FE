@@ -47,11 +47,11 @@ function Tools() {
 
   return (
     <div className="w-full bg-[#F1FEFF] pb-10 font-[inter]">
-      <h2 className="font-bold place-items-center flex justify-center text-black lg:text-4xl text-2xl pt-32 text-center leading-10 font-[inter]">
+      <h2 className="font-bold place-items-center flex justify-center text-black text-4xl pt-32 text-center leading-10 font-[inter]">
         Powerful PDF Tools at Your <br /> Fingertips
       </h2>
 
-      <div className="mx-auto grid grid-cols-4 gap-8 text-center py-10 pt-20 w-[980px] cursor-pointer">
+      <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">
         {/* Image to PDf */}
         <div className="bg-[#FF33BB33] rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2 ">
           <img

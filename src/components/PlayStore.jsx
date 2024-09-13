@@ -15,20 +15,20 @@ const PlayStore = () => {
         Access all our tools right from your mobile device. <br /> Download now
         for free!
       </p>
-      <div className="mt-14 mx-auto w-[1180px] flex justify-between">
+      <div className="mt-14  flex justify-between mx-auto lg:w-[1180px] lg:mx-auto md:gap-5 md:w-[60vh]">
         {/* iphone and playStore card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl w-[580px] flex flex-col items-center justify-center">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] flex flex-col items-center justify-center">
           <img src={gPlay} alt="" className="pb-8" />
-          <div className="flex gap-10 w-56  mx-auto relative right-32 -bottom-2 h-[370px]">
+          <div className="flex gap-10 mx-auto relative right-32 lg:-bottom-2 lg:h-[370px] lg:w-56  md:w-10">
             <img src={ipRight} alt="" />
             <img src={ipLeft} alt="" />
           </div>
         </div>
 
         {/* download card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] p-8 rounded-tl-3xl rounded-tr-3xl h-[510px] w-[580px] text-left">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] p-8 rounded-tl-3xl rounded-tr-3xl text-left lg:h-[510px] lg:w-[580px] ">
           <h3 className="text-4xl font-medium pt-2">Get the PDF App</h3>
-          <p className="text-[#727171] py-5">
+          <p className="text-[#727171] py-5 md:tex-sm lg:text-base">
             Access all our tools right from your <br /> mobile device.
           </p>
           <div className="my-5 flex items-center gap-3">

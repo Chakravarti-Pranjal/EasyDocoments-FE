@@ -54,7 +54,7 @@ const faqs = {
     },
   ],
 
-  Data_Privacy: [
+  " Data Privacy": [
     {
       question: "What is Easy docoments' stance on data privacy?",
       answer:
@@ -113,7 +113,7 @@ const faqs = {
     },
   ],
 
-  File_Privacy: [
+  "File Privacy": [
     {
       question: "Are my PDF files stored on Easy docoments' servers? ",
       answer:
@@ -161,7 +161,7 @@ const faqs = {
     },
   ],
 
-  Security_Measures: [
+  "Security Measures": [
     {
       question:
         "What security measures does Easy docoments use to protect my data?",
@@ -218,7 +218,7 @@ const faqs = {
     },
   ],
 
-  Access_Control: [
+  "Access Control": [
     {
       question: "Why does Easy docoments request storage permissions? ",
       answer:
@@ -270,7 +270,7 @@ const faqs = {
     },
   ],
 
-  Lega_Complinces: [
+  "Lega & Complinces": [
     {
       question: "Is Easy docoments compliant with COPPA? ",
       answer:
@@ -325,6 +325,7 @@ const faqs = {
 };
 import React, { useState, useEffect } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa"; // Import icons for dropdown
+import icon from "../assets/faq.svg";
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
   const [active, setActive] = useState(Object.keys(faqs)[0]);
@@ -342,24 +343,66 @@ const Faq = () => {
 
   return (
     <>
-      <div className="bg-[#F9FFFF] w-full h-[450px] text-center pt-48 font-[inter] py-10 mb-20">
-        <h2 className="text-5xl font-bold">Frequently asked questions</h2>
-        <p className="text-[#727171] py-5 text-xl">
-          Explore common questions about Easy Documents, from <br /> file
-          uploads to features.
-        </p>
-        <div className="w-[900px] mx-auto pb-10">
-          <div className="  flex items-center justify-center  gap-4 mt-10 cursor-pointer border">
+      <div className=" w-full text-center font-[inter] mx-auto">
+        <div className="bg-[#F9FFFF]  pt-48 h-[450px] ">
+          <h2 className="text-5xl font-bold">Frequently asked questions</h2>
+          <p className="text-[#727171] pt-5 text-xl">
+            Explore common questions about Easy Documents, from <br /> file
+            uploads to features.
+          </p>
+        </div>
+        <div className="lg:w-[1100px] mx-auto pb-10 ">
+          {/* faq keys  */}
+          <div className="grid lg:grid-cols-4 md:grid-cols-3 items-center justify-center  relative bottom-[76px] cursor-pointer text-center lg:w-[900px] lg:mx-auto  lg:gap-6 md:gap-4 md:mx-10 ">
             {Object.keys(faqs).map((category, index) => {
-              <button
-                key={index}
-                onClick={() => setActive(category)}
-                className={`py-2 px-8 border-[#0CA3A9] border rounded-full text-[#117EAEB5] text-lg hover:bg-[#088A8A] hover:text-white ${
-                  active === category ? "bg-[#088A8A]" : ""
-                }`}
-              >
-                {category}
-              </button>;
+              return (
+                <button
+                  key={index}
+                  onClick={() => setActive(category)}
+                  className={`py-3 px-4  border-[#0CA3A9] border rounded-full text-[#117EAEB5] text-lg hover:bg-[#088A8A] hover:text-white ${
+                    active === category ? "bg-[#088A8A] text-white" : ""
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* faq question and answers */}
+          <div className="bg-[#f5fafb83] pb-20 rounded-3xl border-8 border-white shadow-slate-100 shadow-sm p-12 mb-16 lg:mx-auto md:mx-4 ">
+            {faqs[active].map((item, index) => {
+              return (
+                <div className="cursor-pointer bg-[#FFFFFF] mb-5 py-5 text-2xl p-2 rounded-3xl  h-auto transition-colors font-[inter] text-left">
+                  <div
+                    className="flex items-center "
+                    onClick={() => handleToggle(index)}
+                  >
+                    <span className=" flex-1 flex  items-center text-lg  font-[inter]">
+                      <div className="px-5 text-[#727171]">
+                        <img
+                          src={icon}
+                          className="bg-[#117EAE0D] p-2 rounded-xl "
+                        />
+                      </div>
+                      {item.question}
+                    </span>
+
+                    <span className="ml-2   text-[#117fae69] p-1 rounded-full bg-[#117EAE0D] hover:text-[#117faeec] font-[inter]">
+                      {openIndex === index ? (
+                        <FaChevronUp className=" bg-[#117fae02] p-2 w-10 h-10 " />
+                      ) : (
+                        <FaChevronDown className=" bg-[#117fae04] p-2 w-10 h-10 " />
+                      )}
+                    </span>
+                  </div>
+                  {openIndex === index && (
+                    <p className="font-normal text-left mt-2  text-base font-[inter] px-5 text-[#727171]">
+                      {item.answer}
+                    </p>
+                  )}
+                </div>
+              );
             })}
           </div>
         </div>
