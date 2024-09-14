@@ -14,12 +14,12 @@ const Footer = () => {
             <h2 className="text-lg font-bold mb-4">Home</h2>
             <ul>
               <li className="mb-2">
-                <a href="" className="hover:underline font-Poppins">
+                <a href="" className="hover:underline font-[inter]">
                   Features
                 </a>
               </li>
               <li className="mb-2">
-                <a href="" className="hover:underline font-Poppins">
+                <a href="" className="hover:underline font-[inter]">
                   Tools
                 </a>
               </li>
@@ -40,7 +40,7 @@ const Footer = () => {
               <li className="mb-2">
                 <a
                   href="https://xbinlegal.pandoconsultants.com/"
-                  className="hover:underline font-Poppins"
+                  className="hover:underline font-[inter]"
                   target="_blank"
                 >
                   Xbinlegal
@@ -49,7 +49,7 @@ const Footer = () => {
               <li className="mb-2">
                 <a
                   href="https://studentscorners.com/"
-                  className="hover:underline font-Poppins"
+                  className="hover:underline font-[inter]"
                   target="_blank"
                 >
                   Student Corner
@@ -58,7 +58,7 @@ const Footer = () => {
               <li className="mb-2">
                 <a
                   href="https://kabadijee.com/"
-                  className="hover:underline font-Poppins"
+                  className="hover:underline font-[inter]"
                   target="_blank"
                 >
                   Kabadi Jee
@@ -72,22 +72,22 @@ const Footer = () => {
               <li className="mb-2">
                 <Link
                   to="/privacy-policy"
-                  className="hover:underline font-Poppins"
+                  className="hover:underline font-[inter]"
                 >
                   Privacy
                 </Link>
               </li>
               <li className="mb-2">
-                <Link to="/faq" className="hover:underline font-Poppins">
+                <Link to="" className="hover:underline font-[inter]">
                   FAQ
                 </Link>
               </li>
               <li className="mb-2">
                 <Link
-                  to="/term-and-con"
-                  className="hover:underline font-Poppins"
+                  to="/terms-and-condition"
+                  className="hover:underline font-[inter]"
                 >
-                  Terms and Condition
+                  Terms & Condition
                 </Link>
               </li>
               <li className="flex justify-center space-x-4 mt-4 items-center">
@@ -112,7 +112,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="text-center mt-8">
-          <p className="text-sm font-Poppins font-normal">
+          <p className="text-sm font-[inter] font-normal">
             &copy; copyright {new Date().getFullYear()}, All Rights Reserved by
             Pando India Software Consultants
           </p>

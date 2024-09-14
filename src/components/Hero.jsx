@@ -67,7 +67,7 @@ const Hero = () => {
 
         {/* cards container first*/}
         <div className="flex flex-col relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
-          <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-xl text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-md text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
             <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
               <img src={merge} alt="merge icon" />
             </span>
@@ -78,7 +78,7 @@ const Hero = () => {
               </p>
             </span>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-md text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#EE334F26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={rotate} alt="rotate icon" />
             </span>
@@ -89,7 +89,7 @@ const Hero = () => {
               </p>
             </span>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-md text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={remove} alt="merge icon" />
             </span>
@@ -104,7 +104,7 @@ const Hero = () => {
 
         {/* cards container second*/}
         <div className="flex flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-md text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={split} alt="merge icon" />
             </span>
@@ -115,7 +115,7 @@ const Hero = () => {
               </p>
             </span>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-md text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#F8F2FF] lg:p-4 lg:rounded-xl md:p-2 md:rounded-lg">
               <img src={compress} alt="rotate icon" />
             </span>
@@ -126,7 +126,7 @@ const Hero = () => {
               </p>
             </span>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-xl text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-md text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#7A980126] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={read} alt="merge icon" />
             </span>

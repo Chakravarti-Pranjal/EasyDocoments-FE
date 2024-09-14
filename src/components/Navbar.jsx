@@ -50,8 +50,8 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="sticky w-full lg:py-5 md:py-3">
-        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] mx-auto flex items-center justify-between font-semibold">
+      <div className="sticky w-full lg:py-5 md:py-3 ">
+        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] md:px-1 mx-auto flex items-center justify-between font-semibold">
           <div className="w-38">
             <Link className="lg:w-38 md:h-16" to="/">
               <img src={pdfIcon} alt="logo" className=" h-16" />

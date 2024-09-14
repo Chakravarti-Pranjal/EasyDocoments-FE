@@ -4,24 +4,24 @@ import { Link } from "react-router-dom";
 const Privacy = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
   return (
-    <div className="w-full ">
-      <div className="privacy w-[1080px] shadow-xl mx-auto">
-        <div className="m-4 p-4 text-black  text-base  bg-white text-center ">
+    <div className="w-full font-[inter]">
+      <div className="shadow-xl max-w-4xl mx-auto my-1 border">
+        <div className=" p-2 text-black  text-base  bg-white text-center pt-8">
           <p className="m-0 p-0 font-normal ">
-            <span className="text-2xl leading-8 font-bold ">
-              Privacy Policy for Easy Docoments
+            <span className="text-3xl leading-8 font-bold ">
+              Privacy Policy of Easy Docoments
             </span>
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-center ">
+        <div className=" p-2 text-black  text-base bg-white text-center ">
           <p className="m-0 p-0 font-normal ">
             <span className="text-lg leading-6 font-bold ">Last Updated:</span>
             <span className="text-lg leading-6 mx-1">23/08/2024</span>
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto ">
           <p className="m-0 p-0 ">
             Easy Docoments ("we," "us," or "our") is committed to protecting
             your privacy. This Privacy Policy outlines how we collect, use,
@@ -31,14 +31,14 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto  ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto  ">
           <p className="m-0 p-0 text-xl leading-7 font-bold ">
             1. No Data Collection During PDF Editing
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg leading-6 font-bold ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg leading-6 font-semibold ">
             1.1 PDF Editing and Viewing
           </p>
           <p className="m-0 p-0 ">
@@ -52,8 +52,8 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg leading-6 font-bold ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg leading-6 font-semibold ">
             1.2 Offline Usage
           </p>
           <p className="m-0 p-0 ">
@@ -64,14 +64,14 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto ">
           <p className="m-0 p-0 text-xl leading-7 font-bold ">
             2. Survey Participation and Data Collection
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg leading-6 font-bold ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg leading-6 font-semibold ">
             2.1 Introduction to Surveys
           </p>
           <p className="m-0 p-0 ">
@@ -85,8 +85,8 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black  text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg leading-6 font-bold ">
+        <div className=" p-2 text-black  text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg leading-6 font-semibold ">
             2.2 Types of Data Collected in Surveys
           </p>
           <p className="m-0 p-0 ">
@@ -109,8 +109,10 @@ const Privacy = () => {
           </ul>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-xl font-bold ">2.3 Use of Survey Data</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-xl font-semibold ">
+            2.3 Use of Survey Data
+          </p>
           <p className="m-0 p-0 ">
             The data collected during survey participation is used for the
             following purposes:
@@ -149,8 +151,8 @@ const Privacy = () => {
           </ul>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-xl font-bold ">
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-xl font-semibold ">
             2.4 Review and Verification Process
           </p>
           <p className="m-0 p-0 ">
@@ -161,8 +163,8 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-xl font-bold ">
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg font-semibold ">
             2.5 Data Retention for Surveys
           </p>
           <p className="m-0 p-0 ">
@@ -172,12 +174,12 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-2xl font-bold ">3. Data Security</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-xl font-bold ">3. Data Security</p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg font-bold ">
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg font-semibold ">
             3.1 PDF Editing Data Security
           </p>
           <p className="m-0 p-0 ">
@@ -187,24 +189,24 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg font-bold  ">
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg font-semibold  ">
             3.2 Survey Data Security
           </p>
           <p className="m-0 p-0 ">
             Survey data, including responses and personal information, is{" "}
-            <span className="font-bold ">encrypted</span> and securely stored
-            during the review process. We implement industry-standard security
-            measures to protect your data from unauthorized access, disclosure,
-            alteration, or destruction.
+            <span className="font-semibold ">encrypted</span> and securely
+            stored during the review process. We implement industry-standard
+            security measures to protect your data from unauthorized access,
+            disclosure, alteration, or destruction.
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <div className="mb-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-            <p className="m-0 p-0 text-2xl font-bold ">4. Your Rights</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <div className="mb-4 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+            <p className="m-0 p-0 text-xl font-bold ">4. Your Rights</p>
           </div>
-          <p className="m-0 p-0 text-lg font-bold ">
+          <p className="m-0 p-0 text-lg font-semibold ">
             4.1 Access and Correction
           </p>
           <p className="m-0 p-0 ">
@@ -214,73 +216,76 @@ const Privacy = () => {
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg font-bold ">4.2 Data Deletion</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg font-semibold ">4.2 Data Deletion</p>
           <p className="m-0 p-0 ">
             You have the right to request the deletion of your survey data at
-            any time. If you wish to <span className="font-bold ">delete</span>{" "}
-            your survey data, please contact us through the app or via our
-            website.
+            any time. If you wish to{" "}
+            <span className="font-semibold ">delete</span> your survey data,
+            please contact us through the app or via our website.
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-lg font-bold ">4.3 Opt-Out</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-lg font-semibold ">4.3 Opt-Out</p>
           <p className="m-0 p-0 ">
             Participation in surveys is{" "}
-            <span className="font-bold ">entirely voluntary</span>. If you do
-            not wish to <span className="  font-bold ">participate</span> in
-            surveys, you can simply choose not to engage with this feature. PDF
-            editing and viewing remain unaffected by your choice to{" "}
-            <span className="font-bold">participate</span> in surveys.
+            <span className="font-semibold ">entirely voluntary</span>. If you
+            do not wish to <span className="  font-semibold ">participate</span>{" "}
+            in surveys, you can simply choose not to engage with this feature.
+            PDF editing and viewing remain unaffected by your choice to{" "}
+            <span className="font-semibold">participate</span> in surveys.
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-xl font-bold ">5. Children's Privacy</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-xl font-bold mb-3">
+            5. Children's Privacy
+          </p>
           <p className="m-0 p-0 ">
             Easy Docoments is not intended for use by children under the age of
             13. We do not knowingly collect personal information from children.
             If you believe that we have inadvertently collected information from
             a child under 13, please contact us so we can{" "}
-            <span className="font-bold">delete</span> the information promptly.
+            <span className="font-semibold">delete</span> the information
+            promptly.
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-xl font-bold ">
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto ">
+          <p className="m-0 p-0 text-xl font-bold mb-3">
             6. Changes to This Privacy Policy
           </p>
           <p className="m-0 p-0 ">
             We may update this Privacy Policy from time to time to reflect
             changes in our practices or for other operational, legal, or
             regulatory reasons. We will{" "}
-            <span className="font-bold">notify you</span> of any significant
+            <span className="font-semibold">notify you</span> of any significant
             changes by posting the new Privacy Policy within the app or on our
             website. Your continued use of Easy Docoments after any changes to
             this Privacy Policy will{" "}
-            <span className="font-bold">constitute</span> your acceptance of
+            <span className="font-semibold">constitute</span> your acceptance of
             such changes.
           </p>
         </div>
 
-        <div className="m-4 p-4 text-black font-sans text-base bg-white text-left max-w-2xl mx-auto ">
-          <p className="m-0 p-0 text-xl font-bold ">7. Contact Us</p>
+        <div className=" p-2 text-black font-sans text-base bg-white text-left max-w-3xl mx-auto pb-20">
+          <p className="m-0 p-0 text-xl font-bold mb-3">7. Contact Us</p>
           <ul className="list-disc pl-6 ">
             <li className="m-0 p-0 text-base ">
               <span className="font-bold ">Email:</span>
-              <Link
-                to="mailto: easydocoments@gmail.com"
+              <a
+                href="mailto: easydocoments@gmail.com"
                 className="mx-1 cursor-pointer"
               >
                 easydocoments@gmail.com
-              </Link>
+              </a>
             </li>
             <li className="m-0 p-0 text-base ">
               <span className="font-bold ">Website:</span>{" "}
-              <Link to="https://easydocoments.com/" className="mx-1">
+              <a href="https://easydocoments.com/" className="mx-1">
                 https://easydocoments.com/
-              </Link>
+              </a>
             </li>
           </ul>
         </div>

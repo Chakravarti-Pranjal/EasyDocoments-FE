@@ -15,44 +15,50 @@ const PlayStore = () => {
         Access all our tools right from your mobile device. <br /> Download now
         for free!
       </p>
-      <div className="mt-14  flex justify-between mx-auto lg:w-[1180px] lg:mx-auto md:gap-5 md:w-[60vh]">
+      <div className="mt-14  flex justify-between mx-auto lg:w-[1180px] lg:mx-auto lg:gap-5 md:gap-3 md:w-[60vh]">
         {/* iphone and playStore card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] flex flex-col items-center justify-center">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] flex flex-col items-center justify-center lg:h-auto md:h-[380px]">
           <img src={gPlay} alt="" className="pb-8" />
-          <div className="flex gap-10 mx-auto relative right-32 lg:-bottom-2 lg:h-[370px] lg:w-56  md:w-10">
+          <div className="flex lg:gap-10 mx-auto relative lg:right-32 lg:-bottom-2 lg:h-[370px] lg:w-56  md:w-[9.2rem] md:right-[5.2rem] md:gap-5 ">
             <img src={ipRight} alt="" />
             <img src={ipLeft} alt="" />
           </div>
         </div>
 
         {/* download card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] p-8 rounded-tl-3xl rounded-tr-3xl text-left lg:h-[510px] lg:w-[580px] ">
-          <h3 className="text-4xl font-medium pt-2">Get the PDF App</h3>
-          <p className="text-[#727171] py-5 md:tex-sm lg:text-base">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] lg:p-8 md:p-5 rounded-tl-3xl rounded-tr-3xl text-left lg:h-[510px] lg:w-[580px] md:h-[380px] ">
+          <h3 className="text-4xl font-medium lg:pt-2 md:pt-0">
+            Get the PDF App
+          </h3>
+          <p className="text-[#727171] lg:py-5 md:py-2 md:tex-sm lg:text-base">
             Access all our tools right from your <br /> mobile device.
           </p>
           <div className="my-5 flex items-center gap-3">
             <NavLink
               to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
               target="_blank"
-              className=" py-5 px-10 bg-[#0CA3A9] hover:bg-[#088A8A] rounded-full text-white text-lg"
+              className=" lg:py-5 lg:px-10 md:px-3  md:py-2 bg-[#0CA3A9] hover:bg-[#088A8A] rounded-full text-white text-lg"
             >
               Download Now
             </NavLink>
-            <img src={media} alt="" />
+            <img src={media} alt="media" className="lg:w-64 md:w-36" />
           </div>
-          <p className="mt-10 mb-6">Download Reviews</p>
-          <div className="bg-white rounded-2xl py-4 px-5 flex gap-5 items-center">
+          <p className="lg:mt-10 lg:mb-6 md:my-4">Download Reviews</p>
+          <div className="bg-white rounded-2xl lg:py-4 lg:px-5 md:p-2 flex gap-5 items-center">
             <p className="text-[#3F8F8F] bg-[#BAE2E2] rounded-full p-4 w-20 h-20 flex justify-center items-center text-5xl ">
               S
             </p>
             <div>
-              <p>The PDF Tools App is a lifesaver!</p>
-              <span className="flex gap-3 ">
-                <img src={stars} alt="" />
-                <p className="text-[#727171] text-sm">August 15, 2024</p>
+              <p className="lg:text-base md:text-[12px]">
+                The PDF Tools App is a lifesaver!
+              </p>
+              <span className="flex gap-3 items-center">
+                <img src={stars} alt="stars" className="" />
+                <p className="text-[#727171] lg:text-sm md:text-[9px]">
+                  August 15, 2024
+                </p>
               </span>
-              <p className="text-[#727171] text-sm mt-2">
+              <p className="text-[#727171] lg:text-sm mt-2 md:text-[7px]">
                 An incredibly convenient and user-friendly <br /> app that
                 handles all my PDF needs{" "}
               </p>

@@ -1,38 +1,20 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import addPage from "../assets/addPage.svg";
+import addPage2 from "../assets/addPage2.svg";
 import reorder from "../assets/reorder.svg";
+import reorder2 from "../assets/reorder2.svg";
 import addImg from "../assets/addImg.svg";
+import addImg2 from "../assets/addImg2.svg";
 import allTools from "../assets/all.svg";
 import img2p from "../assets/i2p.svg";
+import img2p2 from "../assets/i2p2.svg";
 import compress from "../assets/compress.svg";
+import compress2 from "../assets/compress2.svg";
 import split from "../assets/split.svg";
+import split2 from "../assets/split2.svg";
 import rotate from "../assets/rotate.svg";
-
-// const tools = [
-//   { name: "Read PDF", icon: img_remove, path: "/file", toolPath: "/read" },
-//   { name: "Merge PDF", icon: img_merge, path: "/merge" },
-//   { name: "Split PDF", icon: img_split, path: "/file", toolPath: "/split" },
-//   { name: "Reorder PDF", icon: img_recorder, path: "/reorder" },
-//   {
-//     name: "Remove Pages",
-//     icon: img_remove,
-//     path: "/file",
-//     toolPath: "/remove",
-//   },
-//   {
-//     name: "Add Blank Page",
-//     icon: img_blankPage,
-//     path: "/file",
-//     toolPath: "/add_blank",
-//   },
-//   { name: "PDF to Docs", icon: img_convert, path: "/convert" },
-//   { name: "Add Signature", icon: add_page, path: "/add-signature" },
-//   { name: "Compress PDF", icon: img_remove, path: "/compress" },
-
-//   { name: "Protect PDF", icon: img_remove, path: "protect" },
-//   { name: "Rotate PDF", icon: img_remove, path: "/rotate" },
-// ];
+import rotate2 from "../assets/rotate2.svg";
 
 function Tools() {
   const navigate = useNavigate();
@@ -53,23 +35,28 @@ function Tools() {
 
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">
         {/* Image to PDf */}
-        <div className="bg-[#FF33BB33] rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2 ">
-          <img
-            src={img2p}
-            alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2 hover:opacity-0 hover:bg-red-300"
-          />
-          <div>
-            <img src="" className="mx-auto w-[64px] h-[64px] mb-2 hidden" />
+        <div className="bg-[#FF33BB33] rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+          <div className="relative w-[64px] h-[64px] mx-auto mb-2">
+            <img
+              src={img2p}
+              alt="image to pdf icon"
+              className="absolute w-[64px] h-[64px] transition-opacity duration-300 ease-in-out opacity-100  hover:opacity-0"
+            />
+            {/* <img
+              src={img2p2}
+              alt="image to pdf icon on hover"
+              className="absolute w-[64px] h-[64px] transition-opacity duration-300 ease-in-out opacity-0 hover:opacity-100 delay-300"
+            /> */}
           </div>
           <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
             Image to Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
-            Combine multiple files <br /> into one seemless PDF <br /> on the
+            Combine multiple files <br /> into one seamless PDF <br /> on the
             go.
-          </p>{" "}
+          </p>
         </div>
+
         {/* Rotate Pdf */}
         <div className="bg-[#EE345033] rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
           <img

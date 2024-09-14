@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Privacy from "./components/Privacy";
+import TermCondition from "./components/TermCondition";
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/privacy-policy" element={<Privacy />} />
+          <Route path="terms-and-condition" element={<TermCondition />} />
         </Routes>
         <Footer />
       </BrowserRouter>
