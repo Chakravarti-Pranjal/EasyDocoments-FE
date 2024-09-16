@@ -19,7 +19,7 @@ const Faq = () => {
 
   return (
     <>
-      <div className=" w-full text-center font-[inter] mx-auto">
+      <div className=" w-full text-center font-[inter] mx-auto relative lg:bottom-[181px]">
         <div className="bg-[#F9FFFF]  pt-48 h-[450px] ">
           <h2 className="text-5xl font-bold">Frequently asked questions</h2>
           <p className="text-[#727171] pt-5 text-xl">

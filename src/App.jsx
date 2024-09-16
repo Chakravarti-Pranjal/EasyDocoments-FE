@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Privacy from "./components/Privacy";
 import TermCondition from "./components/TermCondition";
+import Merge from "./pages/Merge";
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/merge" element={<Merge />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
         </Routes>

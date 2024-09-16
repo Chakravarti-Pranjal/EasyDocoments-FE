@@ -15,18 +15,12 @@ import split from "../assets/split.svg";
 import split2 from "../assets/split2.svg";
 import rotate from "../assets/rotate.svg";
 import rotate2 from "../assets/rotate2.svg";
+import pdf2html from "../assets/p2hl.svg";
+import word2pdf from "../assets/w2p.svg";
+import addPageNum from "../assets/adPageNum.svg";
+import img2pdf from "../assets/img2pdf.svg";
 
 function Tools() {
-  const navigate = useNavigate();
-
-  const handleClick = (path, toolPath) => {
-    if (toolPath) {
-      navigate(path, { state: { toolPath } });
-    } else {
-      navigate(path);
-    }
-  };
-
   return (
     <div className="w-full bg-[#F1FEFF] pb-10 font-[inter]">
       <h2 className="font-bold place-items-center flex justify-center text-black text-4xl pt-32 text-center leading-10 font-[inter]">
@@ -48,7 +42,7 @@ function Tools() {
               className="absolute w-[64px] h-[64px] transition-opacity duration-300 ease-in-out opacity-0 hover:opacity-100 delay-300"
             /> */}
           </div>
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Image to Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -56,7 +50,6 @@ function Tools() {
             go.
           </p>
         </div>
-
         {/* Rotate Pdf */}
         <div className="bg-[#EE345033] rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
           <img
@@ -64,7 +57,7 @@ function Tools() {
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Rotate Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -78,7 +71,7 @@ function Tools() {
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Split Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -92,7 +85,7 @@ function Tools() {
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Compress Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -100,7 +93,6 @@ function Tools() {
             sharing
           </p>{" "}
         </div>
-
         {/* Add Blank Page */}
         <div className="bg-[#2EDE5733] rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
           <img
@@ -108,7 +100,7 @@ function Tools() {
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Add Blank Page
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -123,7 +115,7 @@ function Tools() {
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Reorder Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -138,7 +130,7 @@ function Tools() {
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Add Image
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
@@ -146,19 +138,64 @@ function Tools() {
             sensitive documents
           </p>{" "}
         </div>
-        {/* All Tools */}
+        {/*Image to PDF */}
         <div className="bg-[#117EAE33] rounded-2xl px-4 py-10 hover:border-[#117EAE33] border-2 border-transparent hover:border-2">
           <img
-            src={allTools}
+            src={img2pdf}
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
           />
-          <h3 className="text-[#3F3F3F] text-[24px] leading-[44px] font-medium">
-            All Tools
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            Image to PDF
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
             Mark up your documents <br /> with notes, highlights, and <br />{" "}
             drawings
+          </p>{" "}
+        </div>
+        {/*PDF to HTML */}
+        <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
+          <img
+            src={pdf2html}
+            alt="image to pdf icon"
+            className="mx-auto w-[64px] h-[64px] mb-2"
+          />
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            PDF to HTML
+          </h3>
+          <p className="text-[#3F3F3F] text-[14px]">
+            Quickly convert PDFs to <br /> various formats, including <br />{" "}
+            word
+          </p>{" "}
+        </div>
+        {/* Word to PDF */}
+        <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
+          <img
+            src={word2pdf}
+            alt="image to pdf icon"
+            className="mx-auto w-[64px] h-[64px] mb-2"
+          />
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            Word to PDF
+          </h3>
+          <p className="text-[#3F3F3F] text-[14px]">
+            Make edits to text, images, <br /> and more directly within <br />{" "}
+            your PDFs
+          </p>{" "}
+        </div>
+        {/* add page number */}
+        <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
+          <img
+            src={addPageNum}
+            alt="image to pdf icon"
+            className="mx-auto w-[64px] h-[64px] mb-2"
+          />
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            add page number
+          </h3>
+          <p className="text-[#3F3F3F] text-[14px]">
+            Add passwords and <br /> permissions to protect your <br />{" "}
+            sensitive documents
           </p>{" "}
         </div>
       </div>

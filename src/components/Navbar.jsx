@@ -60,7 +60,7 @@ const Navbar = () => {
           <div className="flex lg:gap-7 lg:ml-28 lg:text-lg md:text-sm md:gap-4 ">
             <NavLink>Compress Pdf</NavLink>
             <NavLink>Convert Pdf</NavLink>
-            <NavLink>Merge Pdf</NavLink>
+            <NavLink to="/merge">Merge Pdf</NavLink>
             <NavLink>Split Pdf</NavLink>
             <NavLink>All Tools</NavLink>
           </div>

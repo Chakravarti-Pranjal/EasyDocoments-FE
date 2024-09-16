@@ -2,7 +2,12 @@
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      backgroundImage: {
+        "custom-radial":
+          "radial-gradient(circle at center, #0ED7FF 10%, #a3eaff 30%)",
+      },
+    },
   },
   plugins: [],
 };
