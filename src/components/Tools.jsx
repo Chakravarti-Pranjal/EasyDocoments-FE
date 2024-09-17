@@ -17,7 +17,7 @@ import rotate from "../assets/rotate.svg";
 import rotate2 from "../assets/rotate2.svg";
 import pdf2html from "../assets/p2hl.svg";
 import word2pdf from "../assets/w2p.svg";
-//import AddPageNum from "../assets/adPageNum.svg";
+import AddPageNum from "../assets/adPageNum.svg";
 import img2pdf from "../assets/img2pdf.svg";
 
 function Tools() {
@@ -30,7 +30,7 @@ function Tools() {
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">
         {/* Image to PDf */}
         <div className="bg-[#FF33BB33] group rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
-          <div className="relative w-[64px] h-[64px] mx-auto mb-2 overflow-hidden">
+          <div className="relative w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
             <img
               src={img2p}
               alt="image to pdf icon"
@@ -56,7 +56,7 @@ function Tools() {
           <img
             src={rotate}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Rotate Pdf
@@ -70,7 +70,7 @@ function Tools() {
           <img
             src={split}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Split Pdf
@@ -84,7 +84,7 @@ function Tools() {
           <img
             src={compress}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Compress Pdf
@@ -99,7 +99,7 @@ function Tools() {
           <img
             src={addPage}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Add Blank Page
@@ -114,7 +114,7 @@ function Tools() {
           <img
             src={reorder}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Reorder Pdf
@@ -129,7 +129,7 @@ function Tools() {
           <img
             src={addImg}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Add Image
@@ -144,7 +144,7 @@ function Tools() {
           <img
             src={img2pdf}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Image to PDF
@@ -159,7 +159,7 @@ function Tools() {
           <img
             src={pdf2html}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             PDF to HTML
@@ -174,7 +174,7 @@ function Tools() {
           <img
             src={word2pdf}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
+            className="mx-auto w-[60px] h-[60px] mb-2"
           />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Word to PDF
@@ -186,11 +186,11 @@ function Tools() {
         </div>
         {/* add page number */}
         <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
-          {/* <img
+          <img
             src={AddPageNum}
             alt="image to pdf icon"
-            className="mx-auto w-[64px] h-[64px] mb-2"
-          /> */}
+            className="mx-auto w-[60px] h-[60px] mb-2"
+          />
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             add page number
           </h3>
