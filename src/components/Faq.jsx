@@ -29,14 +29,16 @@ const Faq = () => {
         </div>
         <div className="lg:w-[1100px] mx-auto pb-10 ">
           {/* faq keys  */}
-          <div className="flex flex-wrap items-center justify-center  relative bottom-[76px] cursor-pointer text-center lg:w-[900px] lg:mx-auto  lg:gap-6 md:gap-4 md:mx-10 ">
+          <div className="flex flex-wrap items-center justify-center  relative bottom-[76px] cursor-pointer text-center lg:w-[900px] lg:mx-auto md:gap-4 md:mx-10 ">
             {Object.keys(faqs).map((category, index) => {
               return (
                 <button
                   key={index}
                   onClick={() => setActive(category)}
-                  className={`py-3 lg:px-10 md:px-6  border-[#0CA3A9] border rounded-full text-[#117EAEB5] text-lg hover:bg-[#088A8A] hover:text-white ${
-                    active === category ? "bg-[#088A8A] text-white" : ""
+                  className={`py-3 lg:px-10 md:px-6  border-[#0CA3A9] border rounded-full text-[#117EAEB5] text-lg hover:bg-[#63c9c93b] ${
+                    active === category
+                      ? "bg-[#088A8A] text-white hover:text-[#117EAEB5]"
+                      : ""
                   }`}
                 >
                   {category}

@@ -51,7 +51,7 @@ const Navbar = () => {
   return (
     <>
       <div className="sticky w-full lg:py-5 md:py-3 ">
-        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] md:px-1 mx-auto flex items-center justify-between font-semibold">
+        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] md:px-1 mx-auto flex items-center justify-between font-medium">
           <div className="w-38">
             <Link className="lg:w-38 md:h-16" to="/">
               <img src={pdfIcon} alt="logo" className=" h-16" />
@@ -66,7 +66,7 @@ const Navbar = () => {
           </div>
           <div className="flex items-center gap-4 md:text-sm lg:text-lg">
             <span>Log In</span>
-            <button className="bg-[#059C9C] py-1 text-white flex items-center rounded-full lg:px-5 md:px-2">
+            <button className="bg-[#059C9C] py-2 text-white flex items-center gap-1 rounded-full lg:px-5 md:px-2">
               <img src={money} alt="money bag h-2 lg:w-full" />
               Earn Money
             </button>

@@ -17,18 +17,18 @@ const PlayStore = () => {
       </p>
       <div className="mt-14  flex justify-between mx-auto lg:w-[1180px] lg:mx-auto lg:gap-5 md:gap-3 md:w-[60vh]">
         {/* iphone and playStore card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] flex flex-col items-center justify-center lg:h-auto md:h-[380px] transition-all duration-300 ease-in-out hover:bg-[radial-gradient(circle,#0ED7FF_10%,#a3eaff_30%,#F5FCFC_60%)] ">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] flex flex-col items-center justify-center lg:h-auto md:h-[380px] transition-all duration-300 ease-in-out hover:bg-[radial-gradient(circle,#a3eaff_10%,#F5FCFC_60%)] ">
           <img src={gPlay} alt="" className="pb-8 md:mt-[90px] lg:mt-0" />
           <div className="flex mx-auto relative lg:w-auto lg:gap-9 lg:left-1 md:w-[9.2rem] md:right-[5.2rem] md:gap-5 group ">
             <img
               src={ipRight}
               alt="iphone"
-              className="transform transition-transform duration-[1.2s] group-hover:rotate-[9deg]"
+              className="transform transition-transform duration-500 group-hover:rotate-[9deg]"
             />
             <img
               src={ipLeft}
               alt="iphone"
-              className="transform transition-transform duration-[1.2s] group-hover:-rotate-[9deg]"
+              className="transform transition-transform duration-500 group-hover:-rotate-[9deg]"
             />
           </div>
         </div>
