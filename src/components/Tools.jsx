@@ -17,7 +17,7 @@ import rotate from "../assets/rotate.svg";
 import rotate2 from "../assets/rotate2.svg";
 import pdf2html from "../assets/p2hl.svg";
 import word2pdf from "../assets/w2p.svg";
-import addPageNum from "../assets/adPageNum.svg";
+//import AddPageNum from "../assets/adPageNum.svg";
 import img2pdf from "../assets/img2pdf.svg";
 
 function Tools() {
@@ -29,18 +29,18 @@ function Tools() {
 
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">
         {/* Image to PDf */}
-        <div className="bg-[#FF33BB33] rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
-          <div className="relative w-[64px] h-[64px] mx-auto mb-2">
+        <div className="bg-[#FF33BB33] group rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+          <div className="relative w-[64px] h-[64px] mx-auto mb-2 overflow-hidden">
             <img
               src={img2p}
               alt="image to pdf icon"
-              className="absolute w-[64px] h-[64px] transition-opacity duration-300 ease-in-out opacity-100  hover:opacity-0"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform group-hover:scale-50 group-hover:rounded-full group-hover:opacity-0"
             />
-            {/* <img
+            <img
               src={img2p2}
               alt="image to pdf icon on hover"
-              className="absolute w-[64px] h-[64px] transition-opacity duration-300 ease-in-out opacity-0 hover:opacity-100 delay-300"
-            /> */}
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform scale-50 rounded-full opacity-0 group-hover:scale-100 group-hover:rounded-none group-hover:opacity-100"
+            />
           </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Image to Pdf
@@ -50,6 +50,7 @@ function Tools() {
             go.
           </p>
         </div>
+
         {/* Rotate Pdf */}
         <div className="bg-[#EE345033] rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
           <img
@@ -185,11 +186,11 @@ function Tools() {
         </div>
         {/* add page number */}
         <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
-          <img
-            src={addPageNum}
+          {/* <img
+            src={AddPageNum}
             alt="image to pdf icon"
             className="mx-auto w-[64px] h-[64px] mb-2"
-          />
+          /> */}
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             add page number
           </h3>
