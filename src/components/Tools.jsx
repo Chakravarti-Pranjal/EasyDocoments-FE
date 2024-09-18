@@ -17,7 +17,7 @@ import rotate from "../../public/assets/rotate.svg";
 import rotate2 from "../../public/assets/rotate2.svg";
 import pdf2html from "../../public/assets/p2hl.svg";
 import word2pdf from "../../public/assets/w2p.svg";
-import AddPageNum from "../../public/assets/adPageNum.svg";
+import AddPageNumicon from "../../public/assets/adPageNum.svg";
 
 import img2pdf from "../../public/assets/img2pdf.svg";
 
@@ -188,7 +188,7 @@ function Tools() {
         {/* add page number */}
         <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
           <img
-            src={AddPageNum}
+            src={AddPageNumicon}
             alt="image to pdf icon"
             className="mx-auto w-[60px] h-[60px] mb-2"
           />
