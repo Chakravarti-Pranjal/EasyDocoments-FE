@@ -1,14 +1,14 @@
 import React from "react";
 import { FaCheck } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import playStore from "../assets/playStore.svg";
-import hero from "../assets/hero.png";
-import merge from "../assets/merge.svg";
-import rotate from "../assets/rotate.svg";
-import remove from "../assets/remove.svg";
-import compress from "../assets/compress.svg";
-import split from "../assets/split.svg";
-import read from "../assets/read.svg";
+import playStore from "../../public/assets/playStore.svg";
+import hero from "../../public/assets/hero.png";
+import merge from "../../public/assets/merge.svg";
+import rotate from "../../public/assets/rotate.svg";
+import remove from "../../public/assets/remove.svg";
+import compress from "../../public/assets/compress.svg";
+import split from "../../public/assets/split.svg";
+import read from "../../public/assets/read.svg";
 
 const Hero = () => {
   return (

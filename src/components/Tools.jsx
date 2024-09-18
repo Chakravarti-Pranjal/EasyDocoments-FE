@@ -1,26 +1,25 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import addPage from "../assets/addPage.svg";
-import addPage2 from "../assets/addPage2.svg";
-import reorder from "../assets/reorder.svg";
-import reorder2 from "../assets/reorder2.svg";
-import addImg from "../assets/addImg.svg";
-import addImg2 from "../assets/addImg2.svg";
-import allTools from "../assets/all.svg";
-import img2p from "../assets/i2p.svg";
-import img2p2 from "../assets/i2p2.svg";
-import compress from "../assets/compress.svg";
-import compress2 from "../assets/compress2.svg";
-import split from "../assets/split.svg";
-import split2 from "../assets/split2.svg";
-import rotate from "../assets/rotate.svg";
-import rotate2 from "../assets/rotate2.svg";
-import pdf2html from "../assets/p2hl.svg";
-import word2pdf from "../assets/w2p.svg";
-// import AddPageNum from "../assets/adPageNum.svg";
-import AddPageNumIcon from '../assets/adPageNum.svg';
+import addPage from "../../public/assets/addPage.svg";
+import addPage2 from "../../public/assets/addPage2.svg";
+import reorder from "../../public/assets/reorder.svg";
+import reorder2 from "../../public/assets/reorder2.svg";
+import addImg from "../../public/assets/addImg.svg";
+import addImg2 from "../../public/assets/addImg2.svg";
+import allTools from "../../public/assets/all.svg";
+import img2p from "../../public/assets/i2p.svg";
+import img2p2 from "../../public/assets/i2p2.svg";
+import compress from "../../public/assets/compress.svg";
+import compress2 from "../../public/assets/compress2.svg";
+import split from "../../public/assets/split.svg";
+import split2 from "../../public/assets/split2.svg";
+import rotate from "../../public/assets/rotate.svg";
+import rotate2 from "../../public/assets/rotate2.svg";
+import pdf2html from "../../public/assets/p2hl.svg";
+import word2pdf from "../../public/assets/w2p.svg";
+import AddPageNum from "../../public/assets/adPageNum.svg";
 
-import img2pdf from "../assets/img2pdf.svg";
+import img2pdf from "../../public/assets/img2pdf.svg";
 
 function Tools() {
   return (
@@ -187,7 +186,7 @@ function Tools() {
           </p>{" "}
         </div>
         {/* add page number */}
-        {/* <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
+        <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
           <img
             src={AddPageNum}
             alt="image to pdf icon"
@@ -200,16 +199,8 @@ function Tools() {
             Add passwords and <br /> permissions to protect your <br />{" "}
             sensitive documents
           </p>{" "}
-        </div> */}
-        <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
-          <AddPageNumIcon className="mx-auto w-[64px] h-[64px] mb-2" />
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            add page number
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Add passwords and <br /> permissions to protect your <br /> sensitive documents
-          </p>
         </div>
+
 
       </div>
     </div>

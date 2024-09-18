@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import pdfIcon from "../assets/logo_easy.svg";
-import money from "../assets/money.png";
+import pdfIcon from "../../public/assets/logo_easy.svg";
+import money from "../../public/assets/money.png";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
