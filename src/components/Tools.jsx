@@ -17,7 +17,9 @@ import rotate from "../assets/rotate.svg";
 import rotate2 from "../assets/rotate2.svg";
 import pdf2html from "../assets/p2hl.svg";
 import word2pdf from "../assets/w2p.svg";
-import AddPageNum from "../assets/adPageNum.svg";
+// import AddPageNum from "../assets/adPageNum.svg";
+import AddPageNumIcon from '../assets/adPageNum.svg';
+
 import img2pdf from "../assets/img2pdf.svg";
 
 function Tools() {
@@ -185,7 +187,7 @@ function Tools() {
           </p>{" "}
         </div>
         {/* add page number */}
-        <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
+        {/* <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
           <img
             src={AddPageNum}
             alt="image to pdf icon"
@@ -198,7 +200,17 @@ function Tools() {
             Add passwords and <br /> permissions to protect your <br />{" "}
             sensitive documents
           </p>{" "}
+        </div> */}
+        <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
+          <AddPageNumIcon className="mx-auto w-[64px] h-[64px] mb-2" />
+          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            add page number
+          </h3>
+          <p className="text-[#3F3F3F] text-[14px]">
+            Add passwords and <br /> permissions to protect your <br /> sensitive documents
+          </p>
         </div>
+
       </div>
     </div>
   );
