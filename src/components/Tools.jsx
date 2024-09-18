@@ -34,13 +34,13 @@ function Tools() {
             <img
               src={img2p}
               alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform group-hover:scale-50 group-hover:rounded-full group-hover:opacity-0"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform "
             />
-            <img
+            {/* <img
               src={img2p2}
               alt="image to pdf icon on hover"
               className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform scale-50 rounded-full opacity-0 group-hover:scale-100 group-hover:rounded-none group-hover:opacity-100"
-            />
+            /> */}
           </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Image to Pdf
