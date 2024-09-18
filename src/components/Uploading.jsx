@@ -10,7 +10,7 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import UploadFile from "./UploadFile";
 
 // Set up pdfjs worker
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
 toastr.options = {
   closeButton: true,
@@ -23,38 +23,40 @@ toastr.options = {
 
 const Uploading = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
-  const [selectedFiles, setSelectedFiles] = useState([]);
-  const [fileURLs, setFileURLs] = useState([]);
+  const [selectedFiles, setSelectedFiles] = useState([]); // Changed to store file details
   const [mergedPDFUrl, setMergedPDFUrl] = useState(null);
+  const [showPreview, setShowPreview] = useState(false); // State for preview mode
+  const [numPages, setNumPages] = useState(null); // State to track the number of pages in the PDF
 
   const onFilesSelected = (files) => {
+    // Handle multiple file selection
     if (selectedFiles.length + files.length > 5) {
       toastr.warning("You can only select up to 5 PDF files.", "Warning");
       return;
     }
 
-    setSelectedFiles((prevFiles) => [...prevFiles, ...files]);
-    const newUrls = files.map((file) => URL.createObjectURL(file));
-    setFileURLs((prevUrls) => [...prevUrls, ...newUrls]);
+    const newFiles = Array.from(files).map((file) => ({
+      file,
+      name: file.name,
+      url: URL.createObjectURL(file),
+    }));
+
+    setSelectedFiles((prevFiles) => [...prevFiles, ...newFiles]);
     setMergedPDFUrl(null); // Clear merged PDF URL when new files are selected
+    setShowPreview(false); // Ensure preview is hidden when new files are selected
   };
 
   const handleRemoveFile = (index) => {
     const newSelectedFiles = [...selectedFiles];
-    const newFileURLs = [...fileURLs];
-
     newSelectedFiles.splice(index, 1);
-    newFileURLs.splice(index, 1);
-
     setSelectedFiles(newSelectedFiles);
-    setFileURLs(newFileURLs);
   };
 
   const handleMerge = async () => {
     try {
       const mergedPdf = await PDFDocument.create();
 
-      for (const file of selectedFiles) {
+      for (const { file } of selectedFiles) {
         const arrayBuffer = await file.arrayBuffer();
         const pdf = await PDFDocument.load(arrayBuffer);
         const copiedPages = await mergedPdf.copyPages(
@@ -70,8 +72,6 @@ const Uploading = () => {
       });
       const mergedPdfUrl = URL.createObjectURL(mergedPdfBlob);
       setMergedPDFUrl(mergedPdfUrl);
-
-      toastr.success("PDF merged successfully!", "Success");
     } catch (error) {
       toastr.error("Failed to merge PDFs.", "Error");
     }
@@ -85,18 +85,24 @@ const Uploading = () => {
     items.splice(result.destination.index, 0, reorderedItem);
 
     setSelectedFiles(items);
+  };
 
-    const urlItems = Array.from(fileURLs);
-    const [reorderedUrlItem] = urlItems.splice(result.source.index, 1);
-    urlItems.splice(result.destination.index, 0, reorderedUrlItem);
+  const handlePreview = () => {
+    if (mergedPDFUrl) {
+      setShowPreview(true); // Enable preview mode
+    } else {
+      toastr.error("No merged PDF available for preview.", "Error");
+    }
+  };
 
-    setFileURLs(urlItems);
+  const onDocumentLoadSuccess = ({ numPages }) => {
+    setNumPages(numPages); // Set the total number of pages in the PDF
   };
 
   return (
     <div className="flex flex-col items-center ">
       {selectedFiles.length < 1 ? (
-        <div className="w-full  py-10">
+        <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Merge your PDF for free
@@ -107,74 +113,114 @@ const Uploading = () => {
               download instantly
             </p>
           </div>
+          {/* Pass multiple file selection capability to UploadFile component */}
           <UploadFile onFilesSelected={onFilesSelected} useIcon={false} />
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[550px]">
-          <div className="flex items-center sm:mt-4">
-            <button
-              className={`bg-gradient-to-r bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold mb-10 py-2 px-10 rounded-full shadow-md transition duration-300 ${
-                selectedFiles.length < 2 ? "opacity-50 cursor-not-allowed" : ""
-              }`}
-              onClick={handleMerge}
-              disabled={selectedFiles.length < 2}
-            >
-              Merge Pdf
-            </button>
-          </div>
-
-          <DragDropContext onDragEnd={onDragEnd}>
-            <Droppable droppableId="pdfs" direction="horizontal">
-              {(provided) => (
-                <div
-                  className="flex flex-wrap justify-center"
-                  {...provided.droppableProps}
-                  ref={provided.innerRef}
+        <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
+          {mergedPDFUrl && showPreview ? (
+            <>
+              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+                {/* PDF Preview Section: Render all pages of the merged PDF */}
+                <Document
+                  file={mergedPDFUrl}
+                  onLoadSuccess={onDocumentLoadSuccess}
                 >
-                  {fileURLs.map((url, index) => (
-                    <Draggable key={url} draggableId={url} index={index}>
-                      {(provided) => (
-                        <div
-                          ref={provided.innerRef}
-                          {...provided.draggableProps}
-                          {...provided.dragHandleProps}
-                          className="relative mb-8 mx-2 bg-white shadow-md rounded-lg p-4"
-                        >
-                          <button
-                            onClick={() => handleRemoveFile(index)}
-                            className="absolute top-0 right-0 hover:text-red-700 bg-[#44B7BC] rounded-full p-1 z-20 text-white"
-                          >
-                            <RxCross2 className="w-5 h-5" />
-                          </button>
-                          <Document file={url}>
-                            <Page pageNumber={1} width={250} />
-                          </Document>
+                  {Array.from(new Array(numPages), (el, index) => (
+                    <Page
+                      key={`page_${index + 1}`}
+                      pageNumber={index + 1}
+                      className="mb-4"
+                    />
+                  ))}
+                </Document>
+              </div>
+            </>
+          ) : mergedPDFUrl ? (
+            <>
+              <p className="text-green-600 font-medium mb-6">
+                Congratulations! Your pdf merged
+              </p>
+              <a
+                href={mergedPDFUrl}
+                className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full mt-4 shadow-md transition duration-300"
+                download="merged.pdf"
+              >
+                Download
+              </a>
+              <button
+                onClick={handlePreview}
+                className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117EAE] text-white font-semibold py-4 px-[4.5rem] mt-5 rounded-full shadow-md transition duration-300"
+              >
+                Preview
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center sm:mt-4 lg:mt-0">
+                <button
+                  className={`bg-gradient-to-r bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold mb-10 py-3 px-10 rounded-full shadow-md transition duration-300 ${
+                    selectedFiles.length < 2
+                      ? "opacity-50 cursor-not-allowed"
+                      : ""
+                  }`}
+                  onClick={handleMerge}
+                  disabled={selectedFiles.length < 2}
+                >
+                  Merge Pdf
+                </button>
+              </div>
+
+              <DragDropContext onDragEnd={onDragEnd}>
+                <Droppable droppableId="pdfs" direction="horizontal">
+                  {(provided) => (
+                    <div
+                      className="flex flex-wrap justify-center"
+                      {...provided.droppableProps}
+                      ref={provided.innerRef}
+                    >
+                      {selectedFiles.map(({ name, url }, index) => (
+                        <Draggable key={url} draggableId={url} index={index}>
+                          {(provided) => (
+                            <div
+                              ref={provided.innerRef}
+                              {...provided.draggableProps}
+                              {...provided.dragHandleProps}
+                              className="relative group"
+                            >
+                              <div className="mx-2 bg-white border w-auto shadow-md rounded-lg p-4">
+                                <button
+                                  onClick={() => handleRemoveFile(index)}
+                                  className="absolute top-0 right-1 opacity-0 group-hover:opacity-100 font-bold bg-[#C6C6C6] rounded-full p-1 z-20 text-white"
+                                >
+                                  <RxCross2 className="w-4 h-4" />
+                                </button>
+
+                                <Document file={url}>
+                                  <Page pageNumber={1} width={250} />
+                                </Document>
+                              </div>
+                              <div className="text-center text-sm mb-2 font-medium">
+                                {name}
+                              </div>
+                            </div>
+                          )}
+                        </Draggable>
+                      ))}
+                      {provided.placeholder}
+                      {selectedFiles.length < 5 && (
+                        <div className="mb-8 mx-2 flex items-center justify-center sm:w-[250px] w-[280px]">
+                          <UploadFile
+                            onFilesSelected={onFilesSelected}
+                            useIcon={true}
+                          />
                         </div>
                       )}
-                    </Draggable>
-                  ))}
-                  {provided.placeholder}
-                  {selectedFiles.length < 5 && (
-                    <div className="mb-8 mx-2 flex items-center justify-center sm:w-[250px] w-[280px]">
-                      <UploadFile
-                        onFilesSelected={onFilesSelected}
-                        useIcon={true} // Ensure this prop is handled in FileInput
-                      />
                     </div>
                   )}
-                </div>
-              )}
-            </Droppable>
-          </DragDropContext>
-
-          {mergedPDFUrl && (
-            <a
-              href={mergedPDFUrl}
-              className="bg-gradient-to-r bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-20 rounded-full mt-4 shadow-md transition duration-300"
-              download="merged.pdf"
-            >
-              Download PDF
-            </a>
+                </Droppable>
+              </DragDropContext>
+            </>
           )}
         </div>
       )}
