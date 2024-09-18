@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import facebook from "../../src/assets/img_fb.svg";
+import facebook from "../../public/assets/img_fb.svg";
 import { BiLogoInstagramAlt } from "react-icons/bi";
 import { TiSocialLinkedinCircular } from "react-icons/ti";
-import playStore from "../assets/img_play_store.png";
+import playStore from "../../public/assets/img_play_store.png";
 
 const Footer = () => {
   return (

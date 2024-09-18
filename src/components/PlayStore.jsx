@@ -1,9 +1,9 @@
 import { NavLink } from "react-router-dom";
-import gPlay from "../assets/Gplay.svg";
-import ipLeft from "../assets/ipLeft.svg";
-import ipRight from "../assets/ipRight.svg";
-import media from "../assets/media.svg";
-import stars from "../assets/stars.svg";
+import gPlay from "../../public/assets/Gplay.svg";
+import ipLeft from "../../public/assets/ipLeft.svg";
+import ipRight from "../../public/assets/ipRight.svg";
+import media from "../../public/assets/media.svg";
+import stars from "../../public/assets/stars.svg";
 
 const PlayStore = () => {
   return (

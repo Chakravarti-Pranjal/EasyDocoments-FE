@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa"; // Import icons for dropdown
-import icon from "../assets/faq.svg";
+import icon from "../../public/assets/faq.svg";
 import { faqs } from "./Faq";
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
