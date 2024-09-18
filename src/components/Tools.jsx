@@ -17,7 +17,7 @@ import rotate from "../../public/assets/rotate.svg";
 import rotate2 from "../../public/assets/rotate2.svg";
 import pdf2html from "../../public/assets/p2hl.svg";
 import word2pdf from "../../public/assets/w2p.svg";
-import AddPageNumicon from "../../public/assets/adPageNum.svg";
+import AddPageNumicon from "../../public/assets/adPagenum.svg";
 
 import img2pdf from "../../public/assets/img2pdf.svg";
 
