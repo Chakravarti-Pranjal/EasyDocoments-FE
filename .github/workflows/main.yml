@@ -70,9 +70,4 @@ jobs:
                       rm -r /var/www/easydocoments.com/${{ github.run_id }}
                       rm -r /var/www/easydocoments.com/${{ github.run_number }}.${{ github.run_attempt }}
 
-            - name: Delete artifact
-              uses: Remagpie/gha-remove-artifact@v1
-              with:
-                 GITHUB_TOKEN: ${{ secrets.TOKEN }} 
-                 only-name: 'node-app'
-                 max-count: 1
+         

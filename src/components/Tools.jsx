@@ -252,7 +252,7 @@ function Tools() {
         {/* add page number */}
         <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
           <img
-            src={AddPageNum}
+            src={AddPageNumicon}
             alt="image to pdf icon"
             className="mx-auto w-[60px] h-[60px] mb-2"
           />
@@ -264,6 +264,8 @@ function Tools() {
             sensitive documents
           </p>{" "}
         </div>
+
+
       </div>
     </div>
   );
