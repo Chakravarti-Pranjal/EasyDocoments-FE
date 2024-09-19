@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PropTypes from "prop-types";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import axios from "axios";
@@ -151,6 +152,12 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
       </div>
     </>
   );
+};
+
+UploadFile.propTypes = {
+  onFilesSelected: PropTypes.func.isRequired,
+  useIcon: PropTypes.bool,
+  tool: PropTypes.string.isRequired,
 };
 
 export default UploadFile;
