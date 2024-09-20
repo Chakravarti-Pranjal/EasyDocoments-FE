@@ -58,11 +58,17 @@ const Navbar = () => {
             </Link>
           </div>
           <div className="flex lg:gap-7 lg:ml-28 lg:text-lg md:text-sm md:gap-4 ">
-            <NavLink>Compress Pdf</NavLink>
-            <NavLink>Convert Pdf</NavLink>
-            <NavLink to="/merge">Merge Pdf</NavLink>
-            <NavLink>Split Pdf</NavLink>
-            <NavLink>All Tools</NavLink>
+            <NavLink to="/compress" className="hover:text-[#30aab1]">
+              Compress Pdf
+            </NavLink>
+            <NavLink className="hover:text-[#30aab1]">Convert Pdf</NavLink>
+            <NavLink to="/merge" className="hover:text-[#30aab1]">
+              Merge Pdf
+            </NavLink>
+            <NavLink to="/split" className="hover:text-[#30aab1]">
+              Split Pdf
+            </NavLink>
+            <NavLink className="hover:text-[#30aab1]">All Tools</NavLink>
           </div>
           <div className="flex items-center gap-4 md:text-sm lg:text-lg">
             <span>Log In</span>

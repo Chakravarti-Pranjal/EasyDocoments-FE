@@ -1,25 +1,25 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import addPage from "../../public/assets/addPage.svg";
-import addPage2 from "../../public/assets/addPage2.svg";
-import reorder from "../../public/assets/reorder.svg";
-import reorder2 from "../../public/assets/reorder2.svg";
-import addImg from "../../public/assets/addImg.svg";
-import addImg2 from "../../public/assets/addImg2.svg";
-import allTools from "../../public/assets/all.svg";
-import img2p from "../../public/assets/i2p.svg";
-import img2p2 from "../../public/assets/i2p2.svg";
-import compress from "../../public/assets/compress.svg";
-import compress2 from "../../public/assets/compress2.svg";
-import split from "../../public/assets/split.svg";
-import split2 from "../../public/assets/split2.svg";
-import rotate from "../../public/assets/rotate.svg";
-import rotate2 from "../../public/assets/rotate2.svg";
-import pdf2html from "../../public/assets/p2hl.svg";
-import word2pdf from "../../public/assets/w2p.svg";
-import AddPageNumicon from "../../public/assets/adPagenum.svg";
-
-import img2pdf from "../../public/assets/img2pdf.svg";
+import { NavLink } from "react-router-dom";
+import addPage from "../assets/addPage.svg";
+import addPage2 from "../assets/addPage2.svg";
+import reorder from "../assets/reorder.svg";
+import reorder2 from "../assets/reorder2.svg";
+import addImg from "../assets/addImg.svg";
+import addImg2 from "../assets/addImg2.svg";
+import allTools from "../assets/all.svg";
+import img2p from "../assets/i2p.svg";
+import img2p2 from "../assets/i2p2.svg";
+import compress from "../assets/compress.svg";
+import compress2 from "../assets/compress2.svg";
+import split from "../assets/split.svg";
+import split2 from "../assets/split2.svg";
+import rotate from "../assets/rotate.svg";
+import rotate2 from "../assets/rotate2.svg";
+import pdf2html from "../assets/p2hl.svg";
+import word2pdf from "../assets/w2p.svg";
+import AddPageNum from "../assets/addPageNum.svg";
+import img2pdf from "../assets/img2pdf.svg";
+import merge from "../assets/merge.svg";
 
 function Tools() {
   return (
@@ -29,36 +29,63 @@ function Tools() {
       </h2>
 
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">
+        {/* Merge PDf */}
+        <NavLink to="/merge">
+          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={merge}
+                alt="Merge"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform "
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Merge Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Combine multiple PDFs <br /> into one seamless PDF <br /> on the
+              go.
+            </p>
+          </div>
+        </NavLink>
+
         {/* Image to PDf */}
-        <div className="bg-[#FF33BB33] group rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
-          <div className="relative w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+        <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
             <img
               src={img2p}
               alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform "
+              className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
             />
-            {/* <img
+            <img
               src={img2p2}
               alt="image to pdf icon on hover"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out transform scale-50 rounded-full opacity-0 group-hover:scale-100 group-hover:rounded-none group-hover:opacity-100"
-            /> */}
+              className="absolute top-1 left-1 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+            />
           </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Image to Pdf
           </h3>
           <p className="text-[#3F3F3F] text-[14px]">
-            Combine multiple files <br /> into one seamless PDF <br /> on the
+            Combine multiple images <br /> into one seamless PDF <br /> on the
             go.
           </p>
         </div>
 
         {/* Rotate Pdf */}
-        <div className="bg-[#EE345033] rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
-          <img
-            src={rotate}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
+        <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
+          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <img
+              src={rotate}
+              alt="image to pdf icon"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+            />
+            <img
+              src={rotate2}
+              alt="image to pdf icon on hover"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-105 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+            />
+          </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Rotate Pdf
           </h3>
@@ -67,12 +94,19 @@ function Tools() {
           </p>{" "}
         </div>
         {/* Split pdf */}
-        <div className="bg-[#09CE1433] rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 ">
-          <img
-            src={split}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
+        <div className="bg-[#09CE1433]  rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 ">
+          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <img
+              src={split}
+              alt="image to pdf icon"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+            />
+            <img
+              src={split2}
+              alt="image to pdf icon on hover"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+            />
+          </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Split Pdf
           </h3>
@@ -81,27 +115,43 @@ function Tools() {
           </p>{" "}
         </div>
         {/* Compress Pdf */}
-        <div className="bg-[#E55F6133] rounded-2xl px-4 py-10 hover:border-[#E55F6133] border-2 border-transparent hover:border-2 ">
-          <img
-            src={compress}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Compress Pdf
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Reduce file size without <br /> losing quality for easier <br />{" "}
-            sharing
-          </p>{" "}
-        </div>
+        <NavLink to="/compress">
+          <div className="bg-[#E55F6133]  rounded-2xl px-4 py-10 hover:border-[#E55F6133] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={compress}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={compress2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-110 rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Compress Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Reduce file size without <br /> losing quality for easier <br />{" "}
+              sharing
+            </p>{" "}
+          </div>
+        </NavLink>
         {/* Add Blank Page */}
-        <div className="bg-[#2EDE5733] rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
-          <img
-            src={addPage}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
+        <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
+          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <img
+              src={addPage}
+              alt="image to pdf icon"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+            />
+            <img
+              src={addPage2}
+              alt="image to pdf icon on hover"
+              className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+            />
+          </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Add Blank Page
           </h3>
@@ -111,12 +161,19 @@ function Tools() {
           </p>{" "}
         </div>
         {/* Reorder Pdf */}
-        <div className="bg-[#7033FF33] rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
-          <img
-            src={reorder}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
+        <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
+          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <img
+              src={reorder}
+              alt="image to pdf icon"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+            />
+            <img
+              src={reorder2}
+              alt="image to pdf icon on hover"
+              className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.15] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+            />
+          </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Reorder Pdf
           </h3>
@@ -126,12 +183,19 @@ function Tools() {
           </p>{" "}
         </div>
         {/*Add images */}
-        <div className="bg-[#33A0FF33] rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 ">
-          <img
-            src={addImg}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
+        <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 ">
+          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <img
+              src={addImg}
+              alt="image to pdf icon"
+              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+            />
+            <img
+              src={addImg2}
+              alt="image to pdf icon on hover"
+              className="absolute top-0 left-1 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.75] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+            />
+          </div>
           <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
             Add Image
           </h3>

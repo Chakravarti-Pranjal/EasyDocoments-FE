@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import Privacy from "./components/Privacy";
 import TermCondition from "./components/TermCondition";
 import MergePDF from "./pages/MergePDF";
+import CompressPDF from "./pages/CompressPDF";
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/merge" element={<MergePDF />} />
+          <Route path="/compress" element={<CompressPDF />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
         </Routes>

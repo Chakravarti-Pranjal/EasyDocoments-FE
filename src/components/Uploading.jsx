@@ -135,11 +135,17 @@ const Uploading = () => {
                   ))}
                 </Document>
               </div>
+              <button
+                onClick={() => setShowPreview(false)}
+                className="mt-4 bg-red-500 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-full"
+              >
+                Close Preview
+              </button>
             </>
           ) : mergedPDFUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6">
-                Congratulations! Your pdf merged
+                Congratulations! Your pdf merged.
               </p>
               <a
                 href={mergedPDFUrl}

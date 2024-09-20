@@ -7,6 +7,12 @@ export default {
         "custom-radial":
           "radial-gradient(circle at center, #0ED7FF 10%, #a3eaff 30%)",
       },
+      scale: {
+        135: "1.38",
+        165: "1.65",
+        120: "1.15",
+        130: "1.26",
+      },
     },
   },
   plugins: [],
