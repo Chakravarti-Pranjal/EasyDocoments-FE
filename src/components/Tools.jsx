@@ -1,25 +1,26 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import addPage from "../assets/addPage.svg";
-import addPage2 from "../assets/addPage2.svg";
-import reorder from "../assets/reorder.svg";
-import reorder2 from "../assets/reorder2.svg";
-import addImg from "../assets/addImg.svg";
-import addImg2 from "../assets/addImg2.svg";
-import allTools from "../assets/all.svg";
-import img2p from "../assets/i2p.svg";
-import img2p2 from "../assets/i2p2.svg";
-import compress from "../assets/compress.svg";
-import compress2 from "../assets/compress2.svg";
-import split from "../assets/split.svg";
-import split2 from "../assets/split2.svg";
-import rotate from "../assets/rotate.svg";
-import rotate2 from "../assets/rotate2.svg";
-import pdf2html from "../assets/p2hl.svg";
-import word2pdf from "../assets/w2p.svg";
-import AddPageNum from "../assets/addPageNum.svg";
-import img2pdf from "../assets/img2pdf.svg";
-import merge from "../assets/merge.svg";
+import { useNavigate } from "react-router-dom";
+import addPage from "../../public/assets/addPage.svg";
+import addPage2 from "../../public/assets/addPage2.svg";
+import reorder from "../../public/assets/reorder.svg";
+import reorder2 from "../../public/assets/reorder2.svg";
+import addImg from "../../public/assets/addImg.svg";
+import addImg2 from "../../public/assets/addImg2.svg";
+import allTools from "../../public/assets/all.svg";
+import img2p from "../../public/assets/i2p.svg";
+import img2p2 from "../../public/assets/i2p2.svg";
+import compress from "../../public/assets/compress.svg";
+import compress2 from "../../public/assets/compress2.svg";
+import split from "../../public/assets/split.svg";
+import split2 from "../../public/assets/split2.svg";
+import rotate from "../../public/assets/rotate.svg";
+import rotate2 from "../../public/assets/rotate2.svg";
+import pdf2html from "../../public/assets/p2hl.svg";
+import word2pdf from "../../public/assets/w2p.svg";
+import AddPageNumicon from "../../public/assets/adPagenum.svg";
+import img2pdf from "../../public/assets/img2pdf.svg";
+import merge from "../../public/assets/merge.svg";
 
 function Tools() {
   return (
@@ -50,70 +51,77 @@ function Tools() {
         </NavLink>
 
         {/* Image to PDf */}
-        <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
-          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-            <img
-              src={img2p}
-              alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-            />
-            <img
-              src={img2p2}
-              alt="image to pdf icon on hover"
-              className="absolute top-1 left-1 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
-            />
+        <NavLink to="">
+          <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={img2p}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={img2p2}
+                alt="image to pdf icon on hover"
+                className="absolute top-1 left-1 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Image to Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Combine multiple images <br /> into one seamless PDF <br /> on the
+              go.
+            </p>
           </div>
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Image to Pdf
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Combine multiple images <br /> into one seamless PDF <br /> on the
-            go.
-          </p>
-        </div>
+        </NavLink>
 
         {/* Rotate Pdf */}
-        <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
-          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-            <img
-              src={rotate}
-              alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-            />
-            <img
-              src={rotate2}
-              alt="image to pdf icon on hover"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-105 opacity-0 group-hover:rounded-none group-hover:opacity-100"
-            />
+        <NavLink to="">
+          {" "}
+          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={rotate}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={rotate2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-105 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Rotate Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Mark up your documents <br /> with notes, highlights,
+            </p>{" "}
           </div>
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Rotate Pdf
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Mark up your documents <br /> with notes, highlights,
-          </p>{" "}
-        </div>
+        </NavLink>
         {/* Split pdf */}
-        <div className="bg-[#09CE1433]  rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 ">
-          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-            <img
-              src={split}
-              alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
-            />
-            <img
-              src={split2}
-              alt="image to pdf icon on hover"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
-            />
+        <NavLink to="/split">
+          <div className="bg-[#09CE1433]  rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={split}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={split2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Split Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Split large documents <br /> into smaller, manageable <br /> files
+            </p>{" "}
           </div>
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Split Pdf
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Split large documents <br /> into smaller, manageable <br /> files
-          </p>{" "}
-        </div>
+        </NavLink>
         {/* Compress Pdf */}
         <NavLink to="/compress">
           <div className="bg-[#E55F6133]  rounded-2xl px-4 py-10 hover:border-[#E55F6133] border-2 border-transparent hover:border-2 ">
@@ -139,133 +147,145 @@ function Tools() {
           </div>
         </NavLink>
         {/* Add Blank Page */}
-        <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
-          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-            <img
-              src={addPage}
-              alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
-            />
-            <img
-              src={addPage2}
-              alt="image to pdf icon on hover"
-              className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
-            />
+        <NavLink to="">
+          <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={addPage}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={addPage2}
+                alt="image to pdf icon on hover"
+                className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Add Blank Page
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Quickly convert PDFs to <br /> various formats, including <br />{" "}
+              Word
+            </p>{" "}
           </div>
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Add Blank Page
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Quickly convert PDFs to <br /> various formats, including <br />{" "}
-            Word
-          </p>{" "}
-        </div>
+        </NavLink>
         {/* Reorder Pdf */}
-        <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
-          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-            <img
-              src={reorder}
-              alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
-            />
-            <img
-              src={reorder2}
-              alt="image to pdf icon on hover"
-              className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.15] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
-            />
+        <NavLink to="">
+          <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={reorder}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={reorder2}
+                alt="image to pdf icon on hover"
+                className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.15] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Reorder Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Make edits to text, images, <br /> and more directly within <br />{" "}
+              your PDFs
+            </p>{" "}
           </div>
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Reorder Pdf
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Make edits to text, images, <br /> and more directly within <br />{" "}
-            your PDFs
-          </p>{" "}
-        </div>
+        </NavLink>
         {/*Add images */}
-        <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 ">
-          <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-            <img
-              src={addImg}
-              alt="image to pdf icon"
-              className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
-            />
-            <img
-              src={addImg2}
-              alt="image to pdf icon on hover"
-              className="absolute top-0 left-1 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.75] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
-            />
+        <NavLink to="">
+          <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={addImg}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={addImg2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-1 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.75] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Add Image
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Add passwords and <br /> permissions to protect your <br />{" "}
+              sensitive documents
+            </p>{" "}
           </div>
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Add Image
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Add passwords and <br /> permissions to protect your <br />{" "}
-            sensitive documents
-          </p>{" "}
-        </div>
+        </NavLink>
         {/*Image to PDF */}
-        <div className="bg-[#117EAE33] rounded-2xl px-4 py-10 hover:border-[#117EAE33] border-2 border-transparent hover:border-2">
-          <img
-            src={img2pdf}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Image to PDF
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Mark up your documents <br /> with notes, highlights, and <br />{" "}
-            drawings
-          </p>{" "}
-        </div>
+        <NavLink to="">
+          <div className="bg-[#117EAE33] rounded-2xl px-4 py-10 hover:border-[#117EAE33] border-2 border-transparent hover:border-2">
+            <img
+              src={img2pdf}
+              alt="image to pdf icon"
+              className="mx-auto w-[60px] h-[60px] mb-2"
+            />
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Image to PDF
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Mark up your documents <br /> with notes, highlights, and <br />{" "}
+              drawings
+            </p>{" "}
+          </div>
+        </NavLink>
         {/*PDF to HTML */}
-        <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
-          <img
-            src={pdf2html}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            PDF to HTML
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Quickly convert PDFs to <br /> various formats, including <br />{" "}
-            word
-          </p>{" "}
-        </div>
+        <NavLink to="">
+          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
+            <img
+              src={pdf2html}
+              alt="image to pdf icon"
+              className="mx-auto w-[60px] h-[60px] mb-2"
+            />
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              PDF to HTML
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Quickly convert PDFs to <br /> various formats, including <br />{" "}
+              word
+            </p>{" "}
+          </div>
+        </NavLink>
         {/* Word to PDF */}
-        <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
-          <img
-            src={word2pdf}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            Word to PDF
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Make edits to text, images, <br /> and more directly within <br />{" "}
-            your PDFs
-          </p>{" "}
-        </div>
+        <NavLink to="">
+          <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
+            <img
+              src={word2pdf}
+              alt="image to pdf icon"
+              className="mx-auto w-[60px] h-[60px] mb-2"
+            />
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Word to PDF
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Make edits to text, images, <br /> and more directly within <br />{" "}
+              your PDFs
+            </p>{" "}
+          </div>
+        </NavLink>
         {/* add page number */}
-        <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
-          <img
-            src={AddPageNumicon}
-            alt="image to pdf icon"
-            className="mx-auto w-[60px] h-[60px] mb-2"
-          />
-          <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-            add page number
-          </h3>
-          <p className="text-[#3F3F3F] text-[14px]">
-            Add passwords and <br /> permissions to protect your <br />{" "}
-            sensitive documents
-          </p>{" "}
-        </div>
-
-
+        <NavLink to="">
+          <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
+            <img
+              src={AddPageNumicon}
+              alt="image to pdf icon"
+              className="mx-auto w-[60px] h-[60px] mb-2"
+            />
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              add page number
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Add passwords and <br /> permissions to protect your <br />{" "}
+              sensitive documents
+            </p>{" "}
+          </div>
+        </NavLink>
       </div>
     </div>
   );
