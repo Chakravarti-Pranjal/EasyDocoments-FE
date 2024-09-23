@@ -30,28 +30,8 @@ function Tools() {
       </h2>
 
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">
-        {/* Merge PDf */}
-        <NavLink to="/merge">
-          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-              <img
-                src={merge}
-                alt="Merge"
-                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform "
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Merge Pdf
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Combine multiple PDFs <br /> into one seamless PDF <br /> on the
-              go.
-            </p>
-          </div>
-        </NavLink>
-
         {/* Image to PDf */}
-        <NavLink to="">
+        <NavLink to="image-to-pdf">
           <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
@@ -78,7 +58,7 @@ function Tools() {
         {/* Rotate Pdf */}
         <NavLink to="">
           {" "}
-          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
+          <div className="bg-[#EE345033]  rounded-2xl px-4 py-[3.2rem] hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={rotate}
@@ -218,8 +198,29 @@ function Tools() {
             </p>{" "}
           </div>
         </NavLink>
+
+        {/* Merge PDf */}
+        <NavLink to="/merge">
+          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={merge}
+                alt="Merge"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform "
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Merge Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Combine multiple PDFs <br /> into one seamless PDF <br /> on the
+              go.
+            </p>
+          </div>
+        </NavLink>
+
         {/*Image to PDF */}
-        <NavLink to="">
+        <NavLink to="image-to-pdf">
           <div className="bg-[#117EAE33] rounded-2xl px-4 py-10 hover:border-[#117EAE33] border-2 border-transparent hover:border-2">
             <img
               src={img2pdf}

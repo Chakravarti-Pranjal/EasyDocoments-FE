@@ -123,7 +123,7 @@ const CompressPDF = () => {
               </a>
               <button
                 onClick={handlePreview}
-                className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117EAE] text-white font-semibold py-3 px-[4.5rem] mt-5 rounded-full shadow-md transition duration-300"
+                className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117fae1e] text-white font-semibold py-3 px-[4.5rem] mt-5 rounded-full shadow-md transition duration-300"
               >
                 Preview
               </button>
