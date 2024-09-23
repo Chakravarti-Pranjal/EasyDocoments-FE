@@ -8,14 +8,6 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
-  //   useEffect(() => {
-  //     const unsubscribe = onAuthStateChanged(auth, (user) => {
-  //       setUser(user);
-  //     });
-
-  //     return () => unsubscribe();
-  //   }, []);
-
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };

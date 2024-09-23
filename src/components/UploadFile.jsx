@@ -3,7 +3,6 @@ import PropTypes from "prop-types";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import axios from "axios";
-import { PDFDocument } from "pdf-lib";
 import { GoPlus } from "react-icons/go";
 import Loader from "./Loader";
 import { pdfjs } from "react-pdf";

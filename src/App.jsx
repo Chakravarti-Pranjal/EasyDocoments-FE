@@ -7,6 +7,8 @@ import Privacy from "./components/Privacy";
 import TermCondition from "./components/TermCondition";
 import MergePDF from "./pages/MergePDF";
 import CompressPDF from "./pages/CompressPDF";
+import { SplitPDF } from "./pages/SplitPDF";
+import ImageToPdf from "./pages/ImageToPdf";
 
 const App = () => {
   return (
@@ -17,6 +19,8 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/merge" element={<MergePDF />} />
           <Route path="/compress" element={<CompressPDF />} />
+          <Route path="/split" element={<SplitPDF />} />
+          <Route path="/image-to-pdf" element={<ImageToPdf />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
         </Routes>
