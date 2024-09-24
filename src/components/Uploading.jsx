@@ -118,31 +118,7 @@ const Uploading = () => {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-          {mergedPDFUrl && showPreview ? (
-            <>
-              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
-                {/* PDF Preview Section: Render all pages of the merged PDF */}
-                <Document
-                  file={mergedPDFUrl}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                >
-                  {Array.from(new Array(numPages), (el, index) => (
-                    <Page
-                      key={`page_${index + 1}`}
-                      pageNumber={index + 1}
-                      className="mb-4"
-                    />
-                  ))}
-                </Document>
-              </div>
-              <button
-                onClick={() => setShowPreview(false)}
-                className="mt-4 bg-red-500 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-full"
-              >
-                Close Preview
-              </button>
-            </>
-          ) : mergedPDFUrl ? (
+          {mergedPDFUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6">
                 Congratulations! Your pdf merged.
@@ -160,6 +136,32 @@ const Uploading = () => {
               >
                 Preview
               </button>
+
+              {showPreview && (
+                <>
+                  <button
+                    onClick={() => setShowPreview(false)}
+                    className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-5 mb-10 rounded-full"
+                  >
+                    Close Preview
+                  </button>
+                  <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+                    {/* PDF Preview Section: Render all pages of the merged PDF */}
+                    <Document
+                      file={mergedPDFUrl}
+                      onLoadSuccess={onDocumentLoadSuccess}
+                    >
+                      {Array.from(new Array(numPages), (el, index) => (
+                        <Page
+                          key={`page_${index + 1}`}
+                          pageNumber={index + 1}
+                          className="mb-4"
+                        />
+                      ))}
+                    </Document>
+                  </div>
+                </>
+              )}
             </>
           ) : (
             <>
