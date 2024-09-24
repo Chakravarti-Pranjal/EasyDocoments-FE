@@ -1,0 +1,285 @@
+import React, { useEffect, useState } from "react";
+import { Document, Page } from "react-pdf";
+import toastr from "toastr";
+import { PDFDocument, degrees } from "pdf-lib";
+import download from "downloadjs";
+import "toastr/build/toastr.min.css";
+import "react-pdf/dist/esm/Page/TextLayer.css";
+import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import UploadFile from "../components/UploadFile";
+
+const RotatePDF = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0); // Scroll to top on mount
+  }, []);
+
+  const [file, setfile] = useState([]);
+  const [fileDataURL, setFileDataURL] = useState(null);
+  const [numPages, setNumPages] = useState(null);
+  const [rotationAngles, setRotationAngles] = useState([]);
+  const [isModified, setIsModified] = useState(false);
+  const [hoveredPageIndex, setHoveredPageIndex] = useState(null);
+  const [preview, setPreview] = useState(null);
+
+  const handleFileSelected = (files) => {
+    if (files.length > 1) {
+      toastr.warning(
+        "You can only select one PDF file for rotation.",
+        "Warning"
+      );
+      return;
+    }
+
+    const newFile = files[0];
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      setfile([{ file: newFile, name: newFile.name, url: e.target.result }]);
+      setFileDataURL(e.target.result);
+      setIsModified(false);
+    };
+    reader.readAsDataURL(newFile);
+  };
+
+  const onDocumentLoadSuccess = ({ numPages }) => {
+    setNumPages(numPages);
+    setRotationAngles(new Array(numPages).fill(0));
+  };
+
+  const rotatePageClockwise = (pageIndex) => {
+    setRotationAngles((prevAngles) => {
+      const newAngles = [...prevAngles];
+      newAngles[pageIndex] = (newAngles[pageIndex] + 90) % 360;
+      return newAngles;
+    });
+    setTimeout(() => {
+      setIsModified(true);
+    }, 4000);
+  };
+
+  const rotatePageCounterClockwise = (pageIndex) => {
+    setRotationAngles((prevAngles) => {
+      const newAngles = [...prevAngles];
+      newAngles[pageIndex] = (newAngles[pageIndex] - 90 + 360) % 360;
+      return newAngles;
+    });
+    setTimeout(() => {
+      setIsModified(true);
+    }, 4000);
+  };
+
+  const rotateAllClockwise = () => {
+    setRotationAngles((prevAngles) =>
+      prevAngles.map((angle) => (angle + 90) % 360)
+    );
+    setTimeout(() => {
+      setIsModified(true);
+    }, 4000);
+  };
+
+  const rotateAllCounterClockwise = () => {
+    setRotationAngles((prevAngles) =>
+      prevAngles.map((angle) => (angle - 90 + 360) % 360)
+    );
+    setTimeout(() => {
+      setIsModified(true);
+    }, 4000);
+  };
+
+  const handleDownload = async () => {
+    if (!file.length) {
+      toastr.error("Please select a file first.", "Error");
+      return;
+    }
+
+    try {
+      // Load the selected file using arrayBuffer
+      const pdfDoc = await PDFDocument.load(await file[0].file.arrayBuffer());
+      const pages = pdfDoc.getPages();
+
+      // Apply rotation to each page
+      pages.forEach((page, index) => {
+        const rotationAngle = rotationAngles[index];
+        if (rotationAngle !== 0) {
+          page.setRotation(degrees(rotationAngle));
+        }
+      });
+
+      // Save the modified PDF and trigger download
+      const pdfBytes = await pdfDoc.save();
+      download(pdfBytes, "easyDocument_rotated.pdf", "application/pdf");
+      toastr.success("File downloaded successfully.", "Success");
+    } catch (error) {
+      toastr.error("Failed to download PDF.", "Error");
+    }
+  };
+
+  const handlePreview = async () => {
+    if (!file.length) {
+      toastr.error("Please select a file for preview.", "Error");
+      return;
+    }
+
+    try {
+      // Load the selected file using arrayBuffer
+      const pdfDoc = await PDFDocument.load(await file[0].file.arrayBuffer());
+      const pages = pdfDoc.getPages();
+
+      // Apply rotation to each page
+      pages.forEach((page, index) => {
+        const rotationAngle = rotationAngles[index];
+        if (rotationAngle !== 0) {
+          page.setRotation(degrees(rotationAngle));
+        }
+      });
+
+      // Save the rotated PDF to a Blob
+      const pdfBytes = await pdfDoc.save();
+      const previewBlob = new Blob([pdfBytes], { type: "application/pdf" });
+
+      // Set the preview URL to display the modified file
+      const state = setPreview(URL.createObjectURL(previewBlob));
+      localStorage.setItem({ state: state });
+
+      toastr.success("Preview generated successfully.", "Success");
+    } catch (error) {
+      toastr.error("Failed to generate preview.", "Error");
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full">
+      {file.length < 1 ? (
+        <div className="w-full py-10 pt-20">
+          <div className="mx-auto text-center mb-10">
+            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+              Rotate your PDF for free
+            </h2>
+            <p className="leading-8 mt-9 text-lg">
+              Rotate your PDFs for free, quickly and effortlessly with our PDF
+              rotation tool. Adjust the <br /> orientation of your PDF pages and
+              download the modified document instantly.
+            </p>
+          </div>
+          <UploadFile onFilesSelected={handleFileSelected} />
+        </div>
+      ) : (
+        <div className="w-full flex flex-col items-center justify-center">
+          {fileDataURL && isModified ? (
+            <>
+              <div className=" flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
+                <p className="text-green-600 font-medium mb-6">
+                  Congratulations! Your pdf rotated.
+                </p>
+                <button
+                  onClick={handleDownload}
+                  className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full mt-4 shadow-md transition duration-300"
+                >
+                  Download
+                </button>
+                <button
+                  onClick={handlePreview}
+                  className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117fae1e] text-white font-semibold py-[0.9rem] px-[4.5rem] mt-5 rounded-full shadow-md transition duration-300"
+                >
+                  Preview
+                </button>
+              </div>
+              {preview && (
+                <>
+                  <button
+                    onClick={() => setPreview(false)}
+                    className="mt-6 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3rem] rounded-full"
+                  >
+                    Close Preview
+                  </button>
+                  <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+                    {/* PDF Preview Section: Render all pages of the merged PDF */}
+                    <Document
+                      file={preview}
+                      onLoadSuccess={onDocumentLoadSuccess}
+                    >
+                      {Array.from(new Array(numPages), (el, index) => (
+                        <Page
+                          key={`page_${index + 1}`}
+                          pageNumber={index + 1}
+                          className="mb-4"
+                        />
+                      ))}
+                    </Document>
+                  </div>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="flex justify-center my-10">
+                <button
+                  onClick={rotateAllCounterClockwise}
+                  className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-10 mx-2 rounded-full"
+                >
+                  Rotate Left
+                </button>
+                <button
+                  onClick={rotateAllClockwise}
+                  className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-10 mx-2 rounded-full"
+                >
+                  Rotate Right
+                </button>
+              </div>
+              <div className="w-full flex flex-col items-center sm:mb-[35px]  justify-center ">
+                <div className=" flex flex-wrap justify-center mb-4 mt-7 mx-auto lg:mx-[5vw] 2xl:mx-[9vw]">
+                  {fileDataURL && (
+                    <Document
+                      file={fileDataURL}
+                      onLoadSuccess={onDocumentLoadSuccess}
+                      className="object-scale-down"
+                    >
+                      {Array.from(new Array(numPages), (el, index) => (
+                        <div
+                          key={`page_${index + 1}`}
+                          className="relative m-2 py-10 border-2 items-center  bg-white inline-block  place-items-center z-20 rounded w-[22.9rem] hover:bg-[#b9e2e43f] "
+                          onMouseEnter={() => setHoveredPageIndex(index)}
+                          onMouseLeave={() => setHoveredPageIndex(null)}
+                        >
+                          <div
+                            className="flex justify-center object-scale-down"
+                            style={{
+                              transform: `rotate(${rotationAngles[index]}deg)`,
+                            }}
+                          >
+                            <Page pageNumber={index + 1} width={250} />
+                          </div>
+                          {hoveredPageIndex === index && (
+                            <div className="absolute top-1 right-2 flex transition-opacity opacity-100">
+                              <button
+                                onClick={() =>
+                                  rotatePageCounterClockwise(index)
+                                }
+                                className="bg-[#44B7BC] text-white font-semibold py-1 px-2 rounded-l-full hover:text-black"
+                                title="Left rotate"
+                              >
+                                &#x21ba; {/* Counter-clockwise rotation icon */}
+                              </button>
+                              <button
+                                onClick={() => rotatePageClockwise(index)}
+                                className="bg-[#44B7BC] text-white font-semibold py-1 px-2 rounded-r-full hover:text-black"
+                                title="Right rotate"
+                              >
+                                &#x21bb; {/* Clockwise rotation icon */}
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </Document>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default RotatePDF;

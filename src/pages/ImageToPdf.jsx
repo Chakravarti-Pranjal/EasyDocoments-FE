@@ -98,7 +98,9 @@ const ImageToPdf = () => {
       {images.length < 1 ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">Images to PDF</h2>
+            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+              Images to PDF for free
+            </h2>
             <p className="leading-8 mt-9 text-lg">
               Convert your images to PDF instantly with our easy-to-use tool.
               Upload multiple images <br /> and merge them into a single PDF

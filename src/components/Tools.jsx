@@ -56,7 +56,7 @@ function Tools() {
         </NavLink>
 
         {/* Rotate Pdf */}
-        <NavLink to="">
+        <NavLink to="/rotate">
           {" "}
           <div className="bg-[#EE345033]  rounded-2xl px-4 py-[3.2rem] hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
@@ -127,7 +127,7 @@ function Tools() {
           </div>
         </NavLink>
         {/* Add Blank Page */}
-        <NavLink to="">
+        <NavLink to="/add-blank-page">
           <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
@@ -151,7 +151,7 @@ function Tools() {
           </div>
         </NavLink>
         {/* Reorder Pdf */}
-        <NavLink to="">
+        <NavLink to="/reorder">
           <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
