@@ -19,7 +19,11 @@ const Faq = () => {
 
   return (
     <>
-      <div className=" w-full text-center font-[inter] mx-auto relative lg:bottom-[181px]">
+      <div
+        className=" w-full text-center font-[inter] mx-auto relative lg:bottom-[181px]"
+        id="faq"
+        name="faq"
+      >
         <div className="bg-[#F9FFFF]  pt-48 h-[450px] ">
           <h2 className="text-5xl font-bold">Frequently asked questions</h2>
           <p className="text-[#727171] pt-5 text-xl">
@@ -48,10 +52,10 @@ const Faq = () => {
           </div>
 
           {/* faq question and answers */}
-          <div className="bg-[#f5fafb83] pb-20 rounded-3xl border-8 border-white shadow-slate-100 shadow-sm p-12 mb-16 lg:mx-auto md:mx-4 ">
+          <div className="bg-[#f5fafb83] pb-20 rounded-3xl border-8 border-white shadow-slate-100 shadow-sm p-12  lg:mx-auto md:mx-4 ">
             {faqs[active].map((item, index) => {
               return (
-                <div className="cursor-pointer bg-[#FFFFFF] mb-5 py-5 text-2xl p-2 rounded-3xl  h-auto transition-colors font-[inter] text-left">
+                <div className="cursor-pointer bg-[#FFFFFF] mb-3 py-5 text-2xl p-2 rounded-3xl  h-auto transition-colors font-[inter] text-left">
                   <div
                     className="flex items-center "
                     onClick={() => handleToggle(index)}

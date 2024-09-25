@@ -110,45 +110,46 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
 
   return (
     <>
-      {loading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+      {loading ? (
+        <div className=" h-[400px] inset-0 flex items-center justify-center bg-opacity-50 z-50">
           <Loader />
         </div>
-      )}
-      <div
-        className={`text-center mx-auto shadow-md px-5 py-40 w-96 rounded-3xl bg-white
+      ) : (
+        <div
+          className={`text-center mx-auto shadow-md px-5 py-40 w-96 rounded-3xl bg-white
           ${
             useIcon
               ? " w-[280px] flex justify-center items-center rounded-lg "
               : ""
           }`}
-        onDrop={handleDrop}
-        onDragOver={handleDragOver}
-        onClick={onChooseFileClick}
-      >
-        <input
-          type="file"
-          id="file-input"
-          accept="application/pdf"
-          multiple // Allow multiple file selection
-          onChange={(event) => handleFileChange(event.target.files)}
-          className="hidden"
-        />
-        {useIcon ? (
-          <div className="text-4xl rounded-full p-4 bg-[#0CA3A9] text-white hover:bg-[#30aab1]">
-            <GoPlus />
-          </div>
-        ) : (
-          <>
-            <button className="bg-[#44B7BC] hover:bg-[#30aab1] mt-5 text-white font-semibold py-3 px-16 rounded-full mb-5">
-              Select Files
-            </button>
-            <p>
-              Drag and drop files directly into the <br /> box to upload.
-            </p>
-          </>
-        )}
-      </div>
+          onDrop={handleDrop}
+          onDragOver={handleDragOver}
+          onClick={onChooseFileClick}
+        >
+          <input
+            type="file"
+            id="file-input"
+            accept="application/pdf"
+            multiple // Allow multiple file selection
+            onChange={(event) => handleFileChange(event.target.files)}
+            className="hidden"
+          />
+          {useIcon ? (
+            <div className="text-4xl rounded-full p-4 bg-[#0CA3A9] text-white hover:bg-[#30aab1]">
+              <GoPlus />
+            </div>
+          ) : (
+            <>
+              <button className="bg-[#44B7BC] hover:bg-[#30aab1] mt-5 text-white font-semibold py-3 px-16 rounded-full mb-5">
+                Select Files
+              </button>
+              <p>
+                Drag and drop files directly into the <br /> box to upload.
+              </p>
+            </>
+          )}
+        </div>
+      )}
     </>
   );
 };

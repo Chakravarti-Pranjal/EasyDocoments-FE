@@ -137,8 +137,7 @@ const RotatePDF = () => {
       const previewBlob = new Blob([pdfBytes], { type: "application/pdf" });
 
       // Set the preview URL to display the modified file
-      const state = setPreview(URL.createObjectURL(previewBlob));
-      localStorage.setItem({ state: state });
+      setPreview(URL.createObjectURL(previewBlob));
 
       toastr.success("Preview generated successfully.", "Success");
     } catch (error) {
@@ -147,7 +146,7 @@ const RotatePDF = () => {
   };
 
   return (
-    <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full">
+    <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full min-h-[600px]">
       {file.length < 1 ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
@@ -166,8 +165,12 @@ const RotatePDF = () => {
         <div className="w-full flex flex-col items-center justify-center">
           {fileDataURL && isModified ? (
             <>
-              <div className=" flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-                <p className="text-green-600 font-medium mb-6">
+              <div
+                className={`flex flex-col items-center justify-center sm:mb-3 ${
+                  !preview ? "min-h-[450px]" : ""
+                }`}
+              >
+                <p className="text-green-600 font-medium mb-6 mt-10">
                   Congratulations! Your pdf rotated.
                 </p>
                 <button
@@ -187,7 +190,7 @@ const RotatePDF = () => {
                 <>
                   <button
                     onClick={() => setPreview(false)}
-                    className="mt-6 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3rem] rounded-full"
+                    className="mt-3 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
                   >
                     Close Preview
                   </button>

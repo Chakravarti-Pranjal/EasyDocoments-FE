@@ -130,7 +130,7 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full h-screen">
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
@@ -148,7 +148,7 @@ const ReorderPdf = () => {
         </div>
       ) : downloadUrl ? (
         <>
-          <p className="text-green-600 font-medium mb-6">
+          <p className="text-green-600 font-medium mb-6 mt-10">
             Congratulations! Your pdf reordered.
           </p>
           <a
@@ -169,7 +169,7 @@ const ReorderPdf = () => {
             <>
               <button
                 onClick={() => setShowPreview(false)}
-                className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-5 mb-10 rounded-full"
+                className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-4 mb-10 rounded-full"
               >
                 Close Preview
               </button>
