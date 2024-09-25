@@ -146,8 +146,12 @@ const AddBlankPage = () => {
         </div>
       ) : isBlankPageAdded ? (
         <>
-          <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-            <p className="text-green-600 font-medium mb-6">
+          <div
+            className={`flex flex-col items-center justify-center sm:mb-3 ${
+              !showPreview ? "min-h-[550px]" : ""
+            }`}
+          >
+            <p className="text-green-600 font-medium mb-6 mt-10">
               Congratulations! Blank page added.
             </p>
             <button
@@ -167,7 +171,7 @@ const AddBlankPage = () => {
             <>
               <button
                 onClick={() => setShowPreview(false)}
-                className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-5 mb-10 rounded-full"
+                className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-3 mb-10 rounded-full"
               >
                 Close Preview
               </button>

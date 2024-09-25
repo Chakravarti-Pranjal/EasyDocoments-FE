@@ -112,31 +112,7 @@ const ImageToPdf = () => {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-          {mergedPDFUrl && showPreview ? (
-            <>
-              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
-                {/* PDF Preview Section */}
-                <Document
-                  file={mergedPDFUrl}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                >
-                  {Array.from(new Array(numPages), (el, index) => (
-                    <Page
-                      key={`page_${index + 1}`}
-                      pageNumber={index + 1}
-                      className="mb-4"
-                    />
-                  ))}
-                </Document>
-              </div>
-              <button
-                onClick={() => setShowPreview(false)}
-                className="mt-4 bg-red-400 hover:bg-red-600 text-white font-semibold py-3 px-10 rounded-full"
-              >
-                Close Preview
-              </button>
-            </>
-          ) : mergedPDFUrl ? (
+          {mergedPDFUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6">
                 Congratulations! Your image converted into Pdf.
@@ -154,6 +130,32 @@ const ImageToPdf = () => {
               >
                 Preview
               </button>
+
+              {showPreview && (
+                <>
+                  <button
+                    onClick={() => setShowPreview(false)}
+                    className="my-5 bg-red-300 hover:bg-red-400 text-white font-semibold py-4 px-[3.3rem] rounded-full"
+                  >
+                    Close Preview
+                  </button>
+                  <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+                    {/* PDF Preview Section */}
+                    <Document
+                      file={mergedPDFUrl}
+                      onLoadSuccess={onDocumentLoadSuccess}
+                    >
+                      {Array.from(new Array(numPages), (el, index) => (
+                        <Page
+                          key={`page_${index + 1}`}
+                          pageNumber={index + 1}
+                          className="mb-4"
+                        />
+                      ))}
+                    </Document>
+                  </div>
+                </>
+              )}
             </>
           ) : (
             <>
@@ -165,7 +167,7 @@ const ImageToPdf = () => {
                   onClick={convertImagesToPdf}
                   disabled={images.length < 1}
                 >
-                  Convert to PDF
+                  Convert
                 </button>
               </div>
 
@@ -197,7 +199,7 @@ const ImageToPdf = () => {
                                 <img
                                   src={url}
                                   alt={name}
-                                  className="w-[250px] h-[355px] object-cover"
+                                  className="max-w-[250px] h-[355px] object-center object-contain"
                                 />
                               </div>
                               <div className="text-center text-sm mb-2 font-medium">

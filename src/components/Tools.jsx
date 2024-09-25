@@ -24,7 +24,11 @@ import merge from "../../public/assets/merge.svg";
 
 function Tools() {
   return (
-    <div className="w-full bg-[#F1FEFF] pb-10 font-[inter]">
+    <div
+      className="w-full bg-[#F1FEFF] pb-10 font-[inter]"
+      id="tools"
+      name="tools"
+    >
       <h2 className="font-bold place-items-center flex justify-center text-black text-4xl pt-32 text-center leading-10 font-[inter]">
         Powerful PDF Tools at Your <br /> Fingertips
       </h2>

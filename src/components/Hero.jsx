@@ -1,6 +1,7 @@
 import React from "react";
 import { FaCheck } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
+import { Link } from "react-scroll";
 import playStore from "../../public/assets/playStore.svg";
 import hero from "../../public/assets/hero.png";
 import merge from "../../public/assets/merge.svg";
@@ -45,17 +46,19 @@ const Hero = () => {
           </span>
         </div>
         <div className="flex items-center justify-center mt-8">
-          <button className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold  hover:bg-[#088A8A]">
-            Get Started Now
-          </button>
-          <button className="ml-3">
-            <NavLink
-              to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
-              target="_blank"
-            >
+          <Link to="tools" spy={true} smooth={true} offset={50} duration={500}>
+            <button className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold  hover:bg-[#088A8A]">
+              Get Started Now
+            </button>
+          </Link>
+          <NavLink
+            to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
+            target="_blank"
+          >
+            <button className="ml-3">
               <img src={playStore} alt="playstore" className="h-12 " />
-            </NavLink>
-          </button>
+            </button>
+          </NavLink>
         </div>
 
         {/* Hero image */}

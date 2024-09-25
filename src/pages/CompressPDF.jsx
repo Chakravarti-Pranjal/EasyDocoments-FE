@@ -7,6 +7,7 @@ import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import UploadFile from "../components/UploadFile";
 import Loader from "../components/Loader";
+import CustomSelect from "../components/Dropdown";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -19,6 +20,7 @@ const CompressPDF = () => {
   const [fileName, setFileName] = useState(""); // State to store the file name
   const [downloadUrl, setDownloadUrl] = useState(null);
   const [showPreview, setShowPreview] = useState(false); // State to control preview visibility
+  const [numPages, setNumPages] = useState(null); // State to store number of pages
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -89,8 +91,13 @@ const CompressPDF = () => {
     }
   };
 
+  // When document loads successfully, set the number of pages
+  const onDocumentLoadSuccess = ({ numPages }) => {
+    setNumPages(numPages);
+  };
+
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
+    <div className="flex flex-col items-center justify-center w-full bg-[#EFEFEF] py-10">
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
@@ -108,7 +115,11 @@ const CompressPDF = () => {
           <UploadFile onFilesSelected={handleFileSelected} />
         </div>
       ) : (
-        <div className="w-full flex flex-col min-h-[300px] items-center sm:mb-[150px] mb-[35px]">
+        <div
+          className={`w-full flex flex-col items-center  ${
+            !showPreview ? "h-[600px]" : ""
+          }`}
+        >
           {downloadUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6 mt-10">
@@ -136,16 +147,22 @@ const CompressPDF = () => {
               ) : (
                 <>
                   {/* Compress PDF button */}
-                  <button
-                    onClick={handleUpload}
-                    className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-16 rounded-full mt-5 mb-2 cursor-pointer"
-                  >
-                    Compress
-                  </button>
+                  <div className="flex gap-4">
+                    <CustomSelect />
+                    <button
+                      onClick={handleUpload}
+                      className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-16 rounded-full mt-5 mb-2 cursor-pointer"
+                    >
+                      Compress
+                    </button>
+                  </div>
 
                   <div className="w-full flex flex-col items-center flex-wrap justify-center mt-7">
                     {fileDataURL && (
-                      <Document file={fileDataURL}>
+                      <Document
+                        file={fileDataURL}
+                        onLoadSuccess={onDocumentLoadSuccess}
+                      >
                         <div
                           key={1}
                           className="m-2 p-4 border-2 border-white bg-white inline-block rounded"
@@ -168,18 +185,26 @@ const CompressPDF = () => {
       )}
       {/* Render PDF preview if requested */}
       {showPreview && (
-        <div className="w-full flex flex-col items-center mt-10">
-          <h3 className="text-2xl font-bold mb-4">Preview of Compressed PDF</h3>
-          <Document file={downloadUrl}>
-            <Page pageNumber={1} width={300} />
-          </Document>
+        <>
           <button
             onClick={() => setShowPreview(false)}
-            className="mt-4 bg-red-500 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-full"
+            className="mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
           >
             Close Preview
           </button>
-        </div>
+          <div className=" h-[500px] flex flex-col items-center mt-2.5 overflow-y-scroll">
+            <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
+              {/* Loop through all pages */}
+              {Array.from(new Array(numPages), (el, index) => (
+                <Page
+                  key={`page_${index + 1}`}
+                  pageNumber={index + 1}
+                  width={700}
+                />
+              ))}
+            </Document>
+          </div>
+        </>
       )}
     </div>
   );

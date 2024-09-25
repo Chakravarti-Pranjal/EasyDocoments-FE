@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 const Privacy = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
   return (
-    <div className="w-full font-[inter]">
-      <div className="shadow-xl max-w-4xl mx-auto my-1 border">
-        <div className=" p-2 text-black  text-base  bg-white text-center pt-8">
+    <div className="w-full font-[inter] bg-[#efefef] py-5">
+      <div className=" max-w-4xl mx-auto my-1  bg-white">
+        <div className=" p-2 text-black  text-base   text-center pt-8">
           <p className="m-0 p-0 font-normal ">
             <span className="text-3xl leading-8 font-bold ">
               Privacy Policy of Easy Docoments
@@ -195,10 +195,9 @@ const Privacy = () => {
           </p>
           <p className="m-0 p-0 ">
             Survey data, including responses and personal information, is{" "}
-            <span className="font-semibold ">encrypted</span> and securely
-            stored during the review process. We implement industry-standard
-            security measures to protect your data from unauthorized access,
-            disclosure, alteration, or destruction.
+            encrypted and securely stored during the review process. We
+            implement industry-standard security measures to protect your data
+            from unauthorized access, disclosure, alteration, or destruction.
           </p>
         </div>
 
@@ -220,9 +219,8 @@ const Privacy = () => {
           <p className="m-0 p-0 text-lg font-semibold ">4.2 Data Deletion</p>
           <p className="m-0 p-0 ">
             You have the right to request the deletion of your survey data at
-            any time. If you wish to{" "}
-            <span className="font-semibold ">delete</span> your survey data,
-            please contact us through the app or via our website.
+            any time. If you wish to delete your survey data, please contact us
+            through the app or via our website.
           </p>
         </div>
 
@@ -231,10 +229,9 @@ const Privacy = () => {
           <p className="m-0 p-0 ">
             Participation in surveys is{" "}
             <span className="font-semibold ">entirely voluntary</span>. If you
-            do not wish to <span className="  font-semibold ">participate</span>{" "}
-            in surveys, you can simply choose not to engage with this feature.
-            PDF editing and viewing remain unaffected by your choice to{" "}
-            <span className="font-semibold">participate</span> in surveys.
+            do not wish to participate in surveys, you can simply choose not to
+            engage with this feature. PDF editing and viewing remain unaffected
+            by your choice to participate in surveys.
           </p>
         </div>
 
@@ -246,8 +243,7 @@ const Privacy = () => {
             Easy Docoments is not intended for use by children under the age of
             13. We do not knowingly collect personal information from children.
             If you believe that we have inadvertently collected information from
-            a child under 13, please contact us so we can{" "}
-            <span className="font-semibold">delete</span> the information
+            a child under 13, please contact us so we can delete the information
             promptly.
           </p>
         </div>
@@ -259,13 +255,10 @@ const Privacy = () => {
           <p className="m-0 p-0 ">
             We may update this Privacy Policy from time to time to reflect
             changes in our practices or for other operational, legal, or
-            regulatory reasons. We will{" "}
-            <span className="font-semibold">notify you</span> of any significant
-            changes by posting the new Privacy Policy within the app or on our
-            website. Your continued use of Easy Docoments after any changes to
-            this Privacy Policy will{" "}
-            <span className="font-semibold">constitute</span> your acceptance of
-            such changes.
+            regulatory reasons. We will notify you of any significant changes by
+            posting the new Privacy Policy within the app or on our website.
+            Your continued use of Easy Docoments after any changes to this
+            Privacy Policy will constitute your acceptance of such changes.
           </p>
         </div>
 
@@ -273,7 +266,7 @@ const Privacy = () => {
           <p className="m-0 p-0 text-xl font-bold mb-3">7. Contact Us</p>
           <ul className="list-disc pl-6 ">
             <li className="m-0 p-0 text-base ">
-              <span className="font-bold ">Email:</span>
+              <span className="font-semibold ">Email:</span>
               <a
                 href="mailto: easydocoments@gmail.com"
                 className="mx-1 cursor-pointer"
@@ -282,10 +275,14 @@ const Privacy = () => {
               </a>
             </li>
             <li className="m-0 p-0 text-base ">
-              <span className="font-bold ">Website:</span>{" "}
+              <span className="font-semibold ">Website:</span>{" "}
               <a href="https://easydocoments.com/" className="mx-1">
                 https://easydocoments.com/
               </a>
+            </li>
+            <li>
+              <span className="font-semibold">Address: </span>
+              A-1, Second floor, Sector 59, Noida UP 201301
             </li>
           </ul>
         </div>

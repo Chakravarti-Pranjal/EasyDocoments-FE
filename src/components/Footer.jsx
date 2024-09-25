@@ -1,9 +1,10 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import { Link } from "react-scroll";
 import facebook from "../../public/assets/img_fb.svg";
 import { BiLogoInstagramAlt } from "react-icons/bi";
-import { TiSocialLinkedinCircular } from "react-icons/ti";
 import playStore from "../../public/assets/img_play_store.png";
+import { FaLinkedin } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -24,13 +25,13 @@ const Footer = () => {
                 </a>
               </li>
               <li className="mb-2">
-                <Link
+                <NavLink
                   to="https://play.google.com/store/apps/details?id=com.pando.easydocuments&hl=en"
                   className="flex flex-col justify-center items-center"
                 >
                   <p className="text-sm">Download App</p>
                   <img src={playStore} alt="" className="w-48" />
-                </Link>
+                </NavLink>
               </li>
             </ul>
           </div>
@@ -70,25 +71,32 @@ const Footer = () => {
             <h2 className="text-lg font-bold mb-4">Our Story</h2>
             <ul>
               <li className="mb-2">
-                <Link
+                <NavLink
                   to="/privacy-policy"
                   className="hover:underline font-[inter]"
                 >
                   Privacy
-                </Link>
+                </NavLink>
               </li>
-              <li className="mb-2">
-                <Link to="" className="hover:underline font-[inter]">
+              <li className="mb-2 cursor-pointer">
+                <Link
+                  to="faq"
+                  spy={true}
+                  smooth={true}
+                  offset={50}
+                  duration={500}
+                  className="hover:underline font-[inter]"
+                >
                   FAQ
                 </Link>
               </li>
               <li className="mb-2">
-                <Link
+                <NavLink
                   to="/terms-and-condition"
                   className="hover:underline font-[inter]"
                 >
                   Terms & Condition
-                </Link>
+                </NavLink>
               </li>
               <li className="flex justify-center space-x-4 mt-4 items-center">
                 <img
@@ -105,7 +113,7 @@ const Footer = () => {
                   </a>
                 </span>
                 <span className="rounded-full bg-white text-[#44B7BC] p-1 text-center flex items-center">
-                  <TiSocialLinkedinCircular className="text-[23px]" />
+                  <FaLinkedin className="text-[23px]" />
                 </span>
               </li>
             </ul>
