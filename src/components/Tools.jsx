@@ -29,8 +29,8 @@ function Tools() {
       id="tools"
       name="tools"
     >
-      <h2 className="font-bold place-items-center flex justify-center text-black text-4xl pt-32 text-center leading-10 font-[inter]">
-        Powerful PDF Tools at Your <br /> Fingertips
+      <h2 className="font-bold place-items-center flex justify-center text-black text-3xl px-5 md:px-0 md:text-4xl pt-32 text-center leading-10 font-[inter]">
+        Powerful PDF Tools at Your <br className="hidden md:block" /> Fingertips
       </h2>
 
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10">

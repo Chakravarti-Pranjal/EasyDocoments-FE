@@ -13,11 +13,11 @@ import read from "../../public/assets/read.svg";
 
 const Hero = () => {
   return (
-    <div className="w-full bg-[#F8FEFE] lg:pt-16 md:pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem]">
+    <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem]">
       <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
-        <h1 className=" font-bold lg:text-7xl text-6xl  ">
+        <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2rem]  ">
           All-in-One{" "}
-          <span className=" bg-[#DFFAE1] px-3 rounded-xl border-[#13C956] border-[1px]">
+          <span className=" bg-[#DFFAE1] px-3 rounded md:rounded-xl border-[#13C956] border-[1px]">
             PDF
           </span>{" "}
           Tools
@@ -27,7 +27,7 @@ const Hero = () => {
           Mege, Split, Compress, and Convert PDFs with Ease
         </p>
 
-        <div className="flex items-center justify-center mt-3 gap-2">
+        <div className="flex flex-wrap items-center justify-center mt-3 gap-2">
           <span className="bg-[#EBF7F7] rounded-full px-2 py-1 flex items-center justify-between text-sm ">
             Ad Free
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
@@ -46,18 +46,22 @@ const Hero = () => {
           </span>
         </div>
         <div className="flex items-center justify-center mt-8">
-          <Link to="tools" spy={true} smooth={true} offset={50} duration={500}>
-            <button className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold  hover:bg-[#088A8A]">
-              Get Started Now
-            </button>
+          <Link
+            to="tools"
+            spy={true}
+            smooth={true}
+            offset={50}
+            duration={500}
+            className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold  hover:bg-[#088A8A]"
+          >
+            Get Started Now
           </Link>
           <NavLink
             to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
             target="_blank"
+            className="ml-3"
           >
-            <button className="ml-3">
-              <img src={playStore} alt="playstore" className="h-12 " />
-            </button>
+            <img src={playStore} alt="playstore" className="h-12 " />
           </NavLink>
         </div>
 
@@ -65,11 +69,11 @@ const Hero = () => {
         <img
           src={hero}
           alt="hero"
-          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52"
+          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full "
         />
 
         {/* cards container first*/}
-        <div className="flex flex-col relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
+        <div className="hidden md:flex md:flex-col relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
           <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
             <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
               <img src={merge} alt="merge icon" />
@@ -106,7 +110,7 @@ const Hero = () => {
         </div>
 
         {/* cards container second*/}
-        <div className="flex flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
+        <div className="hidden md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
           <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={split} alt="merge icon" />

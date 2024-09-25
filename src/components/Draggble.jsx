@@ -36,7 +36,7 @@ const DraggablePage = ({ fileDataURL, pages, setPages }) => {
                       ref={provided.innerRef}
                       {...provided.draggableProps}
                       {...provided.dragHandleProps}
-                      className="m-3 p-0 border-2 border-white bg-white inline-block rounded-md cursor-pointer shadow-lg overflow-hidden w-[250px] h-[300px] relative  items-center justify-center"
+                      className="m-3 p-0 border-2 border-white bg-white inline-block rounded-md cursor-pointer shadow-lg overflow-hidden w-[250px] h-[300px] relative "
                     >
                       <div className="flex items-center justify-center w-full h-full">
                         <Page pageNumber={pageNumber} width={190} />

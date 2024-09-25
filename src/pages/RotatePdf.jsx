@@ -137,8 +137,7 @@ const RotatePDF = () => {
       const previewBlob = new Blob([pdfBytes], { type: "application/pdf" });
 
       // Set the preview URL to display the modified file
-      const state = setPreview(URL.createObjectURL(previewBlob));
-      localStorage.setItem({ state: state });
+      setPreview(URL.createObjectURL(previewBlob));
 
       toastr.success("Preview generated successfully.", "Success");
     } catch (error) {
