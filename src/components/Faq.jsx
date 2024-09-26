@@ -27,7 +27,7 @@ const Faq = () => {
         <div className="bg-[#F9FFFF]  pt-48 h-[450px] ">
           <h2 className="text-5xl font-bold">Frequently asked questions</h2>
           <p className="text-[#727171] pt-5 text-xl">
-            Explore common questions about Easy Documents, from <br /> file
+            Explore common questions about Easy Docoments, from <br /> file
             uploads to features.
           </p>
         </div>

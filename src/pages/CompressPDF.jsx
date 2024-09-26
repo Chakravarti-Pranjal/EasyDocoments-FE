@@ -28,20 +28,24 @@ const CompressPDF = () => {
 
   // Handle file selection and check file type
   const handleFileSelected = (selectedFile) => {
-    if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
-      const reader = new FileReader();
-
-      reader.onload = (e) => {
-        setFile(selectedFile[0]);
-        setFileDataURL(e.target.result); // Base64 for preview
-        setFileName(selectedFile[0].name); // Set the file name
-      };
-
-      // Read the first file as a data URL
-      reader.readAsDataURL(selectedFile[0]);
+    if (selectedFile.length > 1) {
+      toastr.error("Please select only one file");
     } else {
-      setError("Please select a valid PDF file.");
-      toastr.error("Invalid file type. Please select a PDF.", "Error");
+      if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+          setFile(selectedFile[0]);
+          setFileDataURL(e.target.result); // Base64 for preview
+          setFileName(selectedFile[0].name); // Set the file name
+        };
+
+        // Read the first file as a data URL
+        reader.readAsDataURL(selectedFile[0]);
+      } else {
+        setError("Please select a valid PDF file.");
+        toastr.error("Invalid file type. Please select a PDF.", "Error");
+      }
     }
   };
 
