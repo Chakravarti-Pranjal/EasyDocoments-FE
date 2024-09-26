@@ -124,7 +124,31 @@ const CompressPDF = () => {
             !showPreview ? "h-[600px]" : ""
           }`}
         >
-          {downloadUrl ? (
+          {downloadUrl && showPreview ? (
+            <>
+              <button
+                onClick={() => setShowPreview(false)}
+                className="my-5 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
+              >
+                Close Preview
+              </button>
+              <div className=" h-[700px] flex flex-col items-center mt-2.5 overflow-y-scroll">
+                <Document
+                  file={downloadUrl}
+                  onLoadSuccess={onDocumentLoadSuccess}
+                >
+                  {/* Loop through all pages */}
+                  {Array.from(new Array(numPages), (el, index) => (
+                    <Page
+                      key={`page_${index + 1}`}
+                      pageNumber={index + 1}
+                      width={700}
+                    />
+                  ))}
+                </Document>
+              </div>
+            </>
+          ) : downloadUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6 mt-10">
                 Congratulations! Your PDF has been compressed.
@@ -188,28 +212,6 @@ const CompressPDF = () => {
         </div>
       )}
       {/* Render PDF preview if requested */}
-      {showPreview && (
-        <>
-          <button
-            onClick={() => setShowPreview(false)}
-            className="mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
-          >
-            Close Preview
-          </button>
-          <div className=" h-[500px] flex flex-col items-center mt-2.5 overflow-y-scroll">
-            <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
-              {/* Loop through all pages */}
-              {Array.from(new Array(numPages), (el, index) => (
-                <Page
-                  key={`page_${index + 1}`}
-                  pageNumber={index + 1}
-                  width={700}
-                />
-              ))}
-            </Document>
-          </div>
-        </>
-      )}
     </div>
   );
 };
