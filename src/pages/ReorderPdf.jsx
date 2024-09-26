@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import UploadFile from "../components/UploadFile";
 import toastr from "toastr";
 import { PDFDocument } from "pdf-lib";
+import { Document, Page } from "react-pdf";
 import DraggablePage from "../components/Draggble";
 
 const ReorderPdf = () => {
@@ -130,7 +131,7 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full h-screen">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full ">
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">

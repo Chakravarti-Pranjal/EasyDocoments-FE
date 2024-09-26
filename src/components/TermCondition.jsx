@@ -4,7 +4,7 @@ const TermCondition = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
   return (
     <>
-      <div className="flex justify-center items-start p-4 w-full bg-[#efefef]">
+      <div className="flex justify-center items-start p-4 w-full bg-[#efefef] font-[inter]">
         <div className=" mx-auto max-w-4xl p-6 bg-white lg:px-20 ">
           <h1 className="text-3xl text-center  font-bold text-black mb-10">
             Survey Participation Terms and Conditions
