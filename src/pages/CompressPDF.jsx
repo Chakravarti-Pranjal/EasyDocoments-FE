@@ -28,20 +28,24 @@ const CompressPDF = () => {
 
   // Handle file selection and check file type
   const handleFileSelected = (selectedFile) => {
-    if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
-      const reader = new FileReader();
-
-      reader.onload = (e) => {
-        setFile(selectedFile[0]);
-        setFileDataURL(e.target.result); // Base64 for preview
-        setFileName(selectedFile[0].name); // Set the file name
-      };
-
-      // Read the first file as a data URL
-      reader.readAsDataURL(selectedFile[0]);
+    if (selectedFile.length > 1) {
+      toastr.error("Please select only one file");
     } else {
-      setError("Please select a valid PDF file.");
-      toastr.error("Invalid file type. Please select a PDF.", "Error");
+      if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+          setFile(selectedFile[0]);
+          setFileDataURL(e.target.result); // Base64 for preview
+          setFileName(selectedFile[0].name); // Set the file name
+        };
+
+        // Read the first file as a data URL
+        reader.readAsDataURL(selectedFile[0]);
+      } else {
+        setError("Please select a valid PDF file.");
+        toastr.error("Invalid file type. Please select a PDF.", "Error");
+      }
     }
   };
 
@@ -120,7 +124,31 @@ const CompressPDF = () => {
             !showPreview ? "h-[600px]" : ""
           }`}
         >
-          {downloadUrl ? (
+          {downloadUrl && showPreview ? (
+            <>
+              <button
+                onClick={() => setShowPreview(false)}
+                className="my-5 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
+              >
+                Close Preview
+              </button>
+              <div className=" h-[700px] flex flex-col items-center mt-2.5 overflow-y-scroll">
+                <Document
+                  file={downloadUrl}
+                  onLoadSuccess={onDocumentLoadSuccess}
+                >
+                  {/* Loop through all pages */}
+                  {Array.from(new Array(numPages), (el, index) => (
+                    <Page
+                      key={`page_${index + 1}`}
+                      pageNumber={index + 1}
+                      width={700}
+                    />
+                  ))}
+                </Document>
+              </div>
+            </>
+          ) : downloadUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6 mt-10">
                 Congratulations! Your PDF has been compressed.
@@ -184,28 +212,6 @@ const CompressPDF = () => {
         </div>
       )}
       {/* Render PDF preview if requested */}
-      {showPreview && (
-        <>
-          <button
-            onClick={() => setShowPreview(false)}
-            className="mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
-          >
-            Close Preview
-          </button>
-          <div className=" h-[500px] flex flex-col items-center mt-2.5 overflow-y-scroll">
-            <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
-              {/* Loop through all pages */}
-              {Array.from(new Array(numPages), (el, index) => (
-                <Page
-                  key={`page_${index + 1}`}
-                  pageNumber={index + 1}
-                  width={700}
-                />
-              ))}
-            </Document>
-          </div>
-        </>
-      )}
     </div>
   );
 };

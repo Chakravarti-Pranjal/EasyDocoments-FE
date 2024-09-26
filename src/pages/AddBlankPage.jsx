@@ -21,6 +21,7 @@ const AddBlankPage = () => {
   const [isBlankPageAdded, setIsBlankPageAdded] = useState(false);
   const [pageSize, setPageSize] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
+  const [showApply, setShowApply] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -69,9 +70,7 @@ const AddBlankPage = () => {
       pdfDoc.addPage([pageSize.width, pageSize.height]);
       setPages([...pages, `blank_${pages.length + 1}`]);
 
-      setTimeout(() => {
-        setIsBlankPageAdded(true);
-      }, 4000);
+      setShowApply(true);
 
       const pdfBytes = await pdfDoc.save();
       const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
@@ -144,6 +143,29 @@ const AddBlankPage = () => {
           </div>
           <UploadFile onFilesSelected={handleFileSelected} />
         </div>
+      ) : isBlankPageAdded && showPreview ? (
+        <>
+          <button
+            onClick={() => setShowPreview(false)}
+            className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] my-8 rounded-full"
+          >
+            Close Preview
+          </button>
+          <div className=" h-[800px] overflow-y-scroll flex flex-col items-center mt-4">
+            <Document
+              file={modifiedPdfUrl}
+              onLoadSuccess={onDocumentLoadSuccess}
+            >
+              {Array.from(new Array(numPages), (el, index) => (
+                <Page
+                  key={`page_${index + 1}`}
+                  pageNumber={index + 1}
+                  className="mb-4"
+                />
+              ))}
+            </Document>
+          </div>
+        </>
       ) : isBlankPageAdded ? (
         <>
           <div
@@ -167,39 +189,28 @@ const AddBlankPage = () => {
               Preview
             </button>
           </div>
-          {showPreview && (
-            <>
-              <button
-                onClick={() => setShowPreview(false)}
-                className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-3 mb-10 rounded-full"
-              >
-                Close Preview
-              </button>
-              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
-                <Document
-                  file={modifiedPdfUrl}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                >
-                  {Array.from(new Array(numPages), (el, index) => (
-                    <Page
-                      key={`page_${index + 1}`}
-                      pageNumber={index + 1}
-                      className="mb-4"
-                    />
-                  ))}
-                </Document>
-              </div>
-            </>
-          )}
         </>
       ) : (
         <>
           <button
             onClick={handleAddBlankPage}
-            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full my-8 shadow-md transition duration-300"
+            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full mt-8 shadow-md transition duration-300"
           >
             Add Blank Page
           </button>
+
+          {showApply ? (
+            <button
+              onClick={() => setIsBlankPageAdded(true)}
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-[6.5rem] rounded-full my-8 shadow-md transition duration-300"
+            >
+              Apply
+            </button>
+          ) : (
+            <button className="bg-[#44B7BC] hover:bg-[#30aab1] opacity-50 cursor-not-allowed text-white font-semibold py-4 px-[6.5rem] rounded-full mb-8 mt-5 shadow-md transition duration-300">
+              Apply
+            </button>
+          )}
 
           <div className="flex flex-col text-center min-h-[450px]">
             <div className="p-4 flex flex-wrap justify-center">
