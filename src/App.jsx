@@ -12,6 +12,12 @@ import ImageToPdf from "./pages/ImageToPdf";
 import RotatePdf from "./pages/RotatePdf";
 import ReorderPdf from "./pages/ReorderPdf";
 import AddBlankPage from "./pages/AddBlankPage";
+import Addimage from "./pages/Addimage";
+import Downloadpreview from "./pages/Downloadpreview";
+import PdfToDocs from "./pages/PdfTodoc";
+import SuccessPage from "./pages/Success";
+import PdfTohtml from "./pages/PdfTohtml";
+import DownloadPage from "./pages/Downloadhtml";
 
 const App = () => {
   return (
@@ -30,6 +36,12 @@ const App = () => {
 
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
+          <Route path="/add-image" element={<Addimage />} />
+          <Route path="/download" element={<Downloadpreview />} />
+          <Route path="/pdf" element={<PdfToDocs />} />
+          <Route path="/success" element={<SuccessPage />} />
+          {/* <Route path="/html" element={<PdfTohtml />} /> */}
+          {/* <Route path="/htmldownload" element={<DownloadPage />} /> */}
         </Routes>
         <Footer />
       </BrowserRouter>
