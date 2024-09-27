@@ -179,7 +179,7 @@ function Tools() {
           </div>
         </NavLink>
         {/*Add images */}
-        <NavLink to="">
+        <NavLink to="/add-image">
           <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 ">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
@@ -258,7 +258,7 @@ function Tools() {
           </div>
         </NavLink>
         {/* Word to PDF */}
-        <NavLink to="">
+        <NavLink to="/pdf">
           <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
             <img
               src={word2pdf}
@@ -266,7 +266,7 @@ function Tools() {
               className="mx-auto w-[60px] h-[60px] mb-2"
             />
             <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Word to PDF
+              PDF to Doc
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
               Make edits to text, images, <br /> and more directly within <br />{" "}
