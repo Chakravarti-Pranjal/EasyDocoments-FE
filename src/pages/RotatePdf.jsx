@@ -24,9 +24,9 @@ const RotatePDF = () => {
 
   const handleFileSelected = (files) => {
     if (files.length > 1) {
-      toastr.warning(
-        "You can only select one PDF file for rotation.",
-        "Warning"
+      toastr.error(
+        "You can select only one PDF for rotation.",
+        "Error"
       );
       return;
     }

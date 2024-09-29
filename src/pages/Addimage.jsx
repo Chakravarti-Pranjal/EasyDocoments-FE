@@ -21,6 +21,8 @@ const Addimage = () => {
   const [downloadUrl, setDownloadUrl] = useState(null);
   const navigate = useNavigate();
 
+   window.scrollTo(0, 0);
+
   const handleFileSelected = async (file) => {
     if (file) {
       setPdfFile(file);

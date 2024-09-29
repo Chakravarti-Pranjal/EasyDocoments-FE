@@ -282,7 +282,7 @@ function Tools() {
               alt="image to pdf icon"
               className="mx-auto w-[60px] h-[60px] mb-2"
             />
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
               add page number
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">

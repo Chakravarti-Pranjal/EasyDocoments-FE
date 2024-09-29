@@ -114,7 +114,7 @@ const Uploading = () => {
             </p>
           </div>
           {/* Pass multiple file selection capability to UploadFile component */}
-          <UploadFile onFilesSelected={onFilesSelected} useIcon={false} />
+          <UploadFile onFilesSelected={onFilesSelected} useIcon={false} tool="/merge" />
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
