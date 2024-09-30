@@ -45,14 +45,14 @@ const Hero = () => {
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
           </span>
         </div>
-        <div className="flex items-center justify-center mt-8">
+        <div className="relative z-20 flex items-center justify-center mt-8">
           <Link
             to="tools"
             spy={true}
             smooth={true}
             offset={50}
             duration={500}
-            className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold  hover:bg-[#088A8A]"
+            className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A]"
           >
             Get Started Now
           </Link>
@@ -69,11 +69,11 @@ const Hero = () => {
         <img
           src={hero}
           alt="hero"
-          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full bottom-[92px]"
+          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full z-10 pointer-events-none"
         />
 
         {/* cards container first*/}
-        <div className="hidden md:flex md:flex-col relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
+        <div className="hidden md:flex md:flex-col z-20 relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
           <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
             <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
               <img src={merge} alt="merge icon" />
@@ -110,7 +110,7 @@ const Hero = () => {
         </div>
 
         {/* cards container second*/}
-        <div className="hidden md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
+        <div className="hidden z-20 md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
           <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
             <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
               <img src={split} alt="merge icon" />

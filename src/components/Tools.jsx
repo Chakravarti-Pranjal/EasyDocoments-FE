@@ -205,7 +205,7 @@ function Tools() {
 
         {/* Merge PDf */}
         <NavLink to="/merge">
-          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
+          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={merge}

@@ -90,11 +90,16 @@ const AddBlankPage = () => {
       const reorderedPdfDoc = await PDFDocument.create();
       for (const pageNumber of pages) {
         if (typeof pageNumber === "number") {
+          // Copy existing page
           const [copiedPage] = await reorderedPdfDoc.copyPages(pdfDoc, [
             pageNumber - 1,
           ]);
           reorderedPdfDoc.addPage(copiedPage);
-        } else {
+        } else if (
+          typeof pageNumber === "string" &&
+          pageNumber.startsWith("blank")
+        ) {
+          // Add a blank page in the dragged position
           reorderedPdfDoc.addPage([pageSize.width, pageSize.height]);
         }
       }
@@ -216,7 +221,7 @@ const AddBlankPage = () => {
             </button>
           )}
 
-          <div className="flex flex-col text-center min-h-[450px]">
+          <div className="flex flex-col flex-wrap  text-center min-h-[450px]">
             <div className="p-4 flex flex-wrap justify-center">
               {modifiedPdfUrl && pages.length > 0 && (
                 <DraggablePage
