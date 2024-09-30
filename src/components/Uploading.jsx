@@ -114,11 +114,35 @@ const Uploading = () => {
             </p>
           </div>
           {/* Pass multiple file selection capability to UploadFile component */}
-          <UploadFile onFilesSelected={onFilesSelected} useIcon={false} />
+          <UploadFile onFilesSelected={onFilesSelected} useIcon={false} tool="/merge" />
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-          {mergedPDFUrl ? (
+          {mergedPDFUrl && showPreview ? (
+            <>
+              <button
+                onClick={() => setShowPreview(false)}
+                className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-5 mb-10 rounded-full"
+              >
+                Close Preview
+              </button>
+              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+                {/* PDF Preview Section: Render all pages of the merged PDF */}
+                <Document
+                  file={mergedPDFUrl}
+                  onLoadSuccess={onDocumentLoadSuccess}
+                >
+                  {Array.from(new Array(numPages), (el, index) => (
+                    <Page
+                      key={`page_${index + 1}`}
+                      pageNumber={index + 1}
+                      className="mb-4"
+                    />
+                  ))}
+                </Document>
+              </div>
+            </>
+          ) : mergedPDFUrl ? (
             <>
               <p className="text-green-600 font-medium mb-6">
                 Congratulations! Your pdf merged.
@@ -136,32 +160,6 @@ const Uploading = () => {
               >
                 Preview
               </button>
-
-              {showPreview && (
-                <>
-                  <button
-                    onClick={() => setShowPreview(false)}
-                    className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-5 mb-10 rounded-full"
-                  >
-                    Close Preview
-                  </button>
-                  <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
-                    {/* PDF Preview Section: Render all pages of the merged PDF */}
-                    <Document
-                      file={mergedPDFUrl}
-                      onLoadSuccess={onDocumentLoadSuccess}
-                    >
-                      {Array.from(new Array(numPages), (el, index) => (
-                        <Page
-                          key={`page_${index + 1}`}
-                          pageNumber={index + 1}
-                          className="mb-4"
-                        />
-                      ))}
-                    </Document>
-                  </div>
-                </>
-              )}
             </>
           ) : (
             <>
@@ -199,7 +197,7 @@ const Uploading = () => {
                               <div className="mx-2 bg-white border w-auto shadow-md rounded-lg p-4">
                                 <button
                                   onClick={() => handleRemoveFile(index)}
-                                  className="absolute top-0 right-1 opacity-0 group-hover:opacity-100 font-bold bg-[#C6C6C6] rounded-full p-1 z-20 text-white"
+                                  className="absolute top-0 right-1 opacity-0 group-hover:opacity-100 font-bold bg-[#C6C6C6] hover:bg-red-400 rounded-full p-1 z-20 text-white"
                                 >
                                   <RxCross2 className="w-4 h-4" />
                                 </button>

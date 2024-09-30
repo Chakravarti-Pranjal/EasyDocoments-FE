@@ -15,13 +15,13 @@ function CustomSelect() {
     <div className="relative w-full">
       {/* Selected value (button) */}
       <div
-        className="text-[#8E98A8] items-center  font-semibold py-[0.75rem] px-3 w- rounded-full mt-5 mb-1 cursor-pointer border border-gray-300 text-sm  w-full  flex  justify-between"
+        className="text-[#5e6570] items-center  font-semibold py-[0.75rem] px-3 w- rounded-full mt-5 mb-1 cursor-pointer border border-[#8E98A8] text-sm  w-full  flex  justify-between"
         onClick={toggleDropdown}
       >
         <span className=" w-32">{selectedOption}</span>
 
         {/* Chevron icon */}
-        <FaSortDown className="ml-4  text-xl" />
+        <FaSortDown className="ml-4  text-xl relative bottom-1" />
       </div>
 
       {/* Dropdown options */}

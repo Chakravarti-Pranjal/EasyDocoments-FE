@@ -30,6 +30,7 @@ export const SplitPDF = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [active, setActive] = useState("split");
+  const [showPreview, setShowPreview] = useState()
   // Use this for preview
 
   useEffect(() => {
@@ -126,84 +127,6 @@ export const SplitPDF = () => {
     setRanges([...ranges, { from: "", to: "" }]);
   };
 
-  //   const splitPDF = async () => {
-  //     if (!validateRanges(ranges)) return;
-  //     setPdfSplit(true);
-
-  //     try {
-  //       setIsLoading(true);
-
-  //       const reader = new FileReader();
-  //       reader.onload = async () => {
-  //         try {
-  //           const existingPdfBytes = new Uint8Array(reader.result);
-  //           const pdfDoc = await PDFDocument.load(existingPdfBytes, {
-  //             ignoreEncryption: true,
-  //           });
-
-  //           const zip = new JSZip();
-  //           const pageTracker = new Array(numPages).fill(false);
-
-  //           if (active === "split") {
-  //             for (const [index, range] of ranges.entries()) {
-  //               const fromValue = parseInt(range.from);
-  //               const toValue = parseInt(range.to);
-
-  //               const newPdfDoc = await PDFDocument.create();
-  //               for (let i = fromValue - 1; i < toValue; i++) {
-  //                 const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
-  //                 newPdfDoc.addPage(copiedPage);
-  //                 pageTracker[i] = true;
-  //               }
-
-  //               const pdfBytes = await newPdfDoc.save();
-  //               zip.file(`split_${index + 1}.pdf`, pdfBytes);
-  //             }
-
-  //             const nonMentionedPages = pageTracker
-  //               .map((included, index) => (!included ? index + 1 : null))
-  //               .filter((page) => page !== null);
-
-  //             if (nonMentionedPages.length > 0) {
-  //               const newPdfDoc = await PDFDocument.create();
-  //               for (const pageIndex of nonMentionedPages) {
-  //                 const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [
-  //                   pageIndex - 1,
-  //                 ]);
-  //                 newPdfDoc.addPage(copiedPage);
-  //               }
-
-  //               const pdfBytes = await newPdfDoc.save();
-  //               zip.file("non_mentioned_pages.pdf", pdfBytes);
-  //             }
-  //           } else if (active === "extract") {
-  //             for (let i = 0; i < numPages; i++) {
-  //               const newPdfDoc = await PDFDocument.create();
-  //               const [page] = await newPdfDoc.copyPages(pdfDoc, [i]);
-  //               newPdfDoc.addPage(page);
-
-  //               const newPdfBytes = await newPdfDoc.save();
-  //               zip.file(`page_${i + 1}.pdf`, newPdfBytes);
-  //             }
-  //           }
-  //           const zipBlob = await zip.generateAsync({ type: "blob" });
-  //           const zipUrl = URL.createObjectURL(zipBlob);
-  //           setZipUrl(zipUrl);
-  //         } catch (e) {
-  //           toastr.error(
-  //             "Failed to process the PDF. It might be protected.",
-  //             "Error"
-  //           );
-  //         } finally {
-  //           setIsLoading(false);
-  //         }
-  //       };
-  //       reader.readAsArrayBuffer(file);
-  //     } catch (error) {
-  //       toastr.error("Failed to split PDF.", "Error");
-  //     }
-  //   };
-
   const splitPDF = async () => {
     if (!validateRanges(ranges)) return;
     setPdfSplit(true);
@@ -294,6 +217,9 @@ export const SplitPDF = () => {
   };
 
   const handleFileSelected = (selectedFile) => {
+    if (selectedFile.length > 1) {
+      toastr.error("Please select only one file");
+    }else{
     if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
       const reader = new FileReader();
       reader.readAsDataURL(selectedFile[0]); // Read file as data URL for preview
@@ -305,6 +231,7 @@ export const SplitPDF = () => {
     } else {
       setError("Please select a valid PDF file.");
       toastr.error("Invalid file type. Please select a PDF.", "Error");
+    }
     }
   };
 
@@ -333,7 +260,7 @@ export const SplitPDF = () => {
                 download instantly
               </p>
             </div>
-            <UploadFile onFilesSelected={handleFileSelected} useIcon={false} />
+            <UploadFile onFilesSelected={handleFileSelected} useIcon={false} tool="/split" />
           </div>
         </div>
       ) : (

@@ -20,12 +20,13 @@ const RotatePDF = () => {
   const [isModified, setIsModified] = useState(false);
   const [hoveredPageIndex, setHoveredPageIndex] = useState(null);
   const [preview, setPreview] = useState(null);
+  const [showApply, setShowApply] = useState(false);
 
   const handleFileSelected = (files) => {
     if (files.length > 1) {
-      toastr.warning(
-        "You can only select one PDF file for rotation.",
-        "Warning"
+      toastr.error(
+        "You can select only one PDF for rotation.",
+        "Error"
       );
       return;
     }
@@ -51,9 +52,8 @@ const RotatePDF = () => {
       newAngles[pageIndex] = (newAngles[pageIndex] + 90) % 360;
       return newAngles;
     });
-    setTimeout(() => {
-      setIsModified(true);
-    }, 4000);
+
+    setShowApply(true);
   };
 
   const rotatePageCounterClockwise = (pageIndex) => {
@@ -62,27 +62,21 @@ const RotatePDF = () => {
       newAngles[pageIndex] = (newAngles[pageIndex] - 90 + 360) % 360;
       return newAngles;
     });
-    setTimeout(() => {
-      setIsModified(true);
-    }, 4000);
+    setShowApply(true);
   };
 
   const rotateAllClockwise = () => {
     setRotationAngles((prevAngles) =>
       prevAngles.map((angle) => (angle + 90) % 360)
     );
-    setTimeout(() => {
-      setIsModified(true);
-    }, 4000);
+    setShowApply(true);
   };
 
   const rotateAllCounterClockwise = () => {
     setRotationAngles((prevAngles) =>
       prevAngles.map((angle) => (angle - 90 + 360) % 360)
     );
-    setTimeout(() => {
-      setIsModified(true);
-    }, 4000);
+    setShowApply(true);
   };
 
   const handleDownload = async () => {
@@ -163,7 +157,28 @@ const RotatePDF = () => {
         </div>
       ) : (
         <div className="w-full flex flex-col items-center justify-center">
-          {fileDataURL && isModified ? (
+          {fileDataURL && isModified && preview ? (
+            <>
+              <button
+                onClick={() => setPreview(false)}
+                className=" my-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
+              >
+                Close Preview
+              </button>
+              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+                {/* PDF Preview Section: Render all pages of the merged PDF */}
+                <Document file={preview} onLoadSuccess={onDocumentLoadSuccess}>
+                  {Array.from(new Array(numPages), (el, index) => (
+                    <Page
+                      key={`page_${index + 1}`}
+                      pageNumber={index + 1}
+                      className="mb-4"
+                    />
+                  ))}
+                </Document>
+              </div>
+            </>
+          ) : fileDataURL && isModified ? (
             <>
               <div
                 className={`flex flex-col items-center justify-center sm:mb-3 ${
@@ -186,35 +201,22 @@ const RotatePDF = () => {
                   Preview
                 </button>
               </div>
-              {preview && (
-                <>
-                  <button
-                    onClick={() => setPreview(false)}
-                    className="mt-3 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
-                  >
-                    Close Preview
-                  </button>
-                  <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
-                    {/* PDF Preview Section: Render all pages of the merged PDF */}
-                    <Document
-                      file={preview}
-                      onLoadSuccess={onDocumentLoadSuccess}
-                    >
-                      {Array.from(new Array(numPages), (el, index) => (
-                        <Page
-                          key={`page_${index + 1}`}
-                          pageNumber={index + 1}
-                          className="mb-4"
-                        />
-                      ))}
-                    </Document>
-                  </div>
-                </>
-              )}
             </>
           ) : (
             <>
-              <div className="flex justify-center my-10">
+              {!showApply ? (
+                <button className="bg-[#44B7BC] hover:bg-[#30aab1] cursor-not-allowed opacity-50 text-white font-semibold py-4 px-16 rounded-full mt-6 shadow-md transition duration-300">
+                  Apply
+                </button>
+              ) : (
+                <button
+                  onClick={() => setIsModified(true)}
+                  className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full mt-6 shadow-md transition duration-300"
+                >
+                  Apply
+                </button>
+              )}
+              <div className="flex justify-center mb-10 mt-5">
                 <button
                   onClick={rotateAllCounterClockwise}
                   className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-10 mx-2 rounded-full"
@@ -228,6 +230,11 @@ const RotatePDF = () => {
                   Rotate Right
                 </button>
               </div>
+              {isModified && (
+                <button className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-10 mx-2 rounded-full">
+                  Apply
+                </button>
+              )}
               <div className="w-full flex flex-col items-center sm:mb-[35px]  justify-center ">
                 <div className=" flex flex-wrap justify-center mb-4 mt-7 mx-auto lg:mx-[5vw] 2xl:mx-[9vw]">
                   {fileDataURL && (

@@ -23,6 +23,8 @@ const Addimage = () => {
   const [isLoading, setIsLoading] = useState(false); // New loading state
   const navigate = useNavigate();
 
+   window.scrollTo(0, 0);
+
   const handleFileSelected = async (file) => {
     if (file) {
       setIsLoading(true);

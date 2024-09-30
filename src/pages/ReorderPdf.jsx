@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import UploadFile from "../components/UploadFile";
 import toastr from "toastr";
 import { PDFDocument } from "pdf-lib";
+import { Document, Page } from "react-pdf";
 import DraggablePage from "../components/Draggble";
 
 const ReorderPdf = () => {
@@ -130,7 +131,7 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full h-screen">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full ">
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
@@ -146,7 +147,31 @@ const ReorderPdf = () => {
           {/* UploadFile component for selecting PDFs */}
           <UploadFile onFilesSelected={handleFileSelected} useIcon={false} />
         </div>
-      ) : downloadUrl ? (
+      ) : downloadUrl && showPreview ? (
+            <>
+              <button
+                onClick={() => setShowPreview(false)}
+                className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-4 mb-10 rounded-full"
+              >
+                Close Preview
+              </button>
+              <div className="h-[700px] text-center overflow-y-scroll flex flex-col items-center mt-4">
+                {/* PDF Preview Section: Render all pages of the merged PDF */}
+                <Document
+                  file={downloadUrl}
+                  onLoadSuccess={onDocumentLoadSuccess}
+                >
+                  {Array.from(new Array(numPages), (el, index) => (
+                    <Page
+                      key={`page_${index + 1}`}
+                      pageNumber={index + 1}
+                      className="mb-4"
+                    />
+                  ))}
+                </Document>
+              </div>
+            </>
+          ): downloadUrl ? (
         <>
           <p className="text-green-600 font-medium mb-6 mt-10">
             Congratulations! Your pdf reordered.
@@ -165,31 +190,7 @@ const ReorderPdf = () => {
             Preview
           </button>
 
-          {showPreview && (
-            <>
-              <button
-                onClick={() => setShowPreview(false)}
-                className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-4 mb-10 rounded-full"
-              >
-                Close Preview
-              </button>
-              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
-                {/* PDF Preview Section: Render all pages of the merged PDF */}
-                <Document
-                  file={downloadUrl}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                >
-                  {Array.from(new Array(numPages), (el, index) => (
-                    <Page
-                      key={`page_${index + 1}`}
-                      pageNumber={index + 1}
-                      className="mb-4"
-                    />
-                  ))}
-                </Document>
-              </div>
-            </>
-          )}
+        
         </>
       ) : (
         <div className="w-full flex flex-col justify-center sm:[10px] md:mb-[70px]">

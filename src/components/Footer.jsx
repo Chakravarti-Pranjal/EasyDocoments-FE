@@ -99,11 +99,16 @@ const Footer = () => {
                 </NavLink>
               </li>
               <li className="flex justify-center space-x-4 mt-4 items-center">
-                <img
-                  src={facebook}
-                  alt="Facebook"
-                  className="rounded-full p-1"
-                />
+                <a
+                  href="https://www.facebook.com/profile.php?id=61565181114307"
+                  target="_blank"
+                >
+                  <img
+                    src={facebook}
+                    alt="Facebook"
+                    className="rounded-full p-1"
+                  />
+                </a>
                 <span className="rounded-full bg-white text-[#44B7BC] p-1 text-center flex items-center">
                   <a
                     href="https://www.instagram.com/easydocoments/?next=%2F"
