@@ -86,7 +86,7 @@ function PdfToDocs() {
       )}
 
       {!file ? (
-        <div className="w-full bg-[#EFEFEF] py-10">
+        <div className="w-full  py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
               <h2 className="text-5xl font-bold text-[#3F3F3F]">
@@ -109,11 +109,11 @@ function PdfToDocs() {
         <div className="w-full flex flex-col items-center sm:mb-[150px] mb-[35px] mt-4">
           <button
             onClick={handleUpload}
-            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-16 rounded-full mt-4"
+            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3  px-16 rounded-full mt-4"
           >
             Convert
           </button>
-          <div className="w-full flex flex-wrap justify-center mb-4 mt-7">
+          <div className="w-full flex flex-wrap justify-center mb-4 mt-7  text-center">
             {fileDataURL && (
               <Document
                 file={fileDataURL}
@@ -122,7 +122,7 @@ function PdfToDocs() {
                 {Array.from(new Array(numPages), (el, index) => (
                   <div
                     key={`page_${index + 1}`}
-                    className="m-2 p-4 border-2 border-white bg-white inline-block rounded-3xl"
+                    className="m-2 p-4 border-2 border-white bg-white inline-block rounded-sm "
                   >
                     <Page pageNumber={index + 1} width={250} />
                   </div>
