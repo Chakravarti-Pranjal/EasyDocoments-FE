@@ -6,6 +6,7 @@ import { pdfjs } from "react-pdf";
 import { PDFDocument } from "pdf-lib";
 import { useNavigate } from "react-router-dom";
 import DraggableImage from "./ImagePopup";
+import Loader from "../components/Loader";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
@@ -19,12 +20,14 @@ const Addimage = () => {
   const pdfRef = useRef([]);
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [downloadUrl, setDownloadUrl] = useState(null);
+  const [isLoading, setIsLoading] = useState(false); // New loading state
   const navigate = useNavigate();
 
    window.scrollTo(0, 0);
 
   const handleFileSelected = async (file) => {
     if (file) {
+      setIsLoading(true);
       setPdfFile(file);
       setFileDataURL(file);
       const pdfData = await file.arrayBuffer();
@@ -50,6 +53,7 @@ const Addimage = () => {
         return acc;
       }, {});
       setPdfPages(pagesMap);
+      setIsLoading(false);
     }
   };
 
@@ -181,18 +185,18 @@ const Addimage = () => {
       <div className="flex flex-col items-center justify-center  bg-[#F5F5F5]">
         <button
           onClick={downloadPdfWithImage}
-          className={`mt-4 ${
+          className={`mt-10 ${
             !pdfFile ? "hidden" : ""
           } bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-16 rounded-full`}
         >
-          Add Image PDF
+          Apply
         </button>
         {errorMessage && <p className="text-red-500">{errorMessage}</p>}
         {/* PDF preview and image selection */}
 
         {!pdfFile ? (
           <div className="w-full bg-[#EFEFEF] py-10">
-            <div className="w-full py-10">
+            <div className="w-full py-10 ">
               <div className="mx-auto text-center mb-10">
                 <h2 className="text-5xl font-bold text-[#3F3F3F]">
                   Add your image for free
@@ -206,9 +210,12 @@ const Addimage = () => {
               <ValidatedFileInput
                 onFilesSelected={handleFileSelected}
                 useIcon={false}
+                onClick={window.scrollTo(0, 0)}
               />
             </div>
           </div>
+        ) : isLoading ? (
+          <Loader />
         ) : (
           <div className="pdf-preview">
             {Object.keys(pdfPages).map((index) => (
@@ -217,15 +224,22 @@ const Addimage = () => {
                 className="pdf-page"
                 style={{
                   position: "relative",
-                  margin: 40,
+                  margin: 10,
                   textAlign: "center",
                 }}
               >
+                <label
+                  htmlFor={`file-input-${index}`}
+                  className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full my-5 inline-block`}
+                >
+                  Choose Image
+                </label>
                 <img
                   src={pdfPages[index]}
                   alt={`Page ${parseInt(index) + 1}`}
                   ref={(el) => (pdfRef.current[index] = el)}
                 />
+
                 <input
                   type="file"
                   accept="image/*"
@@ -235,12 +249,7 @@ const Addimage = () => {
                   key={`file-input-${index}`} // Ensure the input re-renders
                   multiple
                 />
-                <label
-                  htmlFor={`file-input-${index}`}
-                  className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-14 rounded-full mt-2 inline-block`}
-                >
-                  Choose Image
-                </label>
+
                 {selectedImages[index] &&
                   selectedImages[index].map((image, imgIdx) => (
                     <DndContext

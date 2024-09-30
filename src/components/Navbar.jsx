@@ -55,7 +55,9 @@ const Navbar = () => {
             <NavLink to="/compress" className="hover:text-[#30aab1]">
               Compress Pdf
             </NavLink>
-            <NavLink className="hover:text-[#30aab1]">Convert Pdf</NavLink>
+            <NavLink to="/pdf" className="hover:text-[#30aab1]">
+              Convert Pdf
+            </NavLink>
             <NavLink to="/merge" className="hover:text-[#30aab1]">
               Merge Pdf
             </NavLink>
