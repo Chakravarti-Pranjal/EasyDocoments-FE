@@ -62,7 +62,7 @@ function Tools() {
         {/* Rotate Pdf */}
         <NavLink to="/rotate">
           {" "}
-          <div className="bg-[#EE345033]  rounded-2xl px-4 py-[3.2rem] hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
+          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={rotate}
@@ -79,7 +79,8 @@ function Tools() {
               Rotate Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Mark up your documents <br /> with notes, highlights,
+              Rotate your PDF pages <br /> to the correct orientation <br />{" "}
+              quickly and easily.
             </p>{" "}
           </div>
         </NavLink>
@@ -149,8 +150,8 @@ function Tools() {
               Add Blank Page
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Quickly convert PDFs to <br /> various formats, including <br />{" "}
-              Word
+              Quickly add blank pages <br /> to your PDFs, insert them <br />{" "}
+              anywhere effortlessly.
             </p>{" "}
           </div>
         </NavLink>
@@ -173,8 +174,8 @@ function Tools() {
               Reorder Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Make edits to text, images, <br /> and more directly within <br />{" "}
-              your PDFs
+              Easily reorder pages in <br /> your PDFs, organize them <br />{" "}
+              just the way you need.
             </p>{" "}
           </div>
         </NavLink>
@@ -197,8 +198,8 @@ function Tools() {
               Add Image
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Add passwords and <br /> permissions to protect your <br />{" "}
-              sensitive documents
+              Add images to your PDFs <br /> with ease, enhance your <br />{" "}
+              documents quickly.
             </p>{" "}
           </div>
         </NavLink>
@@ -224,7 +225,7 @@ function Tools() {
         </NavLink>
 
         {/*Image to PDF */}
-        <NavLink to="image-to-pdf">
+        {/* <NavLink to="image-to-pdf">
           <div className="bg-[#117EAE33] rounded-2xl px-4 py-10 hover:border-[#117EAE33] border-2 border-transparent hover:border-2">
             <img
               src={img2pdf}
@@ -239,7 +240,7 @@ function Tools() {
               drawings
             </p>{" "}
           </div>
-        </NavLink>
+        </NavLink> */}
         {/*PDF to HTML */}
         <NavLink to="/html">
           <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
@@ -252,12 +253,12 @@ function Tools() {
               PDF to HTML
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Quickly convert PDFs to <br /> various formats, including <br />{" "}
-              word
+              Quickly convert PDFs to <br /> clean HTML formats for <br /> easy
+              web integration.
             </p>{" "}
           </div>
         </NavLink>
-        {/* Word to PDF */}
+        {/*  PDF to Doc */}
         <NavLink to="/pdf">
           <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
             <img
@@ -266,11 +267,11 @@ function Tools() {
               className="mx-auto w-[60px] h-[60px] mb-2"
             />
             <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Word to PDF
+              PDF to Doc
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Make edits to text, images, <br /> and more directly within <br />{" "}
-              your PDFs
+              Convert PDFs to Word <br /> documents, editable in <br /> just a
+              few clicks.
             </p>{" "}
           </div>
         </NavLink>
@@ -286,8 +287,8 @@ function Tools() {
               add page number
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Add passwords and <br /> permissions to protect your <br />{" "}
-              sensitive documents
+              Easily add page numbers <br /> to your PDFs, customize <br />{" "}
+              placement and style.
             </p>{" "}
           </div>
         </NavLink>

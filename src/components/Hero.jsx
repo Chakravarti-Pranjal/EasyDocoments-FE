@@ -45,14 +45,14 @@ const Hero = () => {
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
           </span>
         </div>
-        <div className="relative z-20 flex items-center justify-center mt-8">
+        <div className="relative z-20 flex items-center justify-center mt-8 cursor-pointer">
           <Link
             to="tools"
             spy={true}
             smooth={true}
             offset={50}
             duration={500}
-            className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A]"
+            className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] "
           >
             Get Started Now
           </Link>
