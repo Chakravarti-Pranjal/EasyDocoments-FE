@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { PDFDocument } from "pdf-lib";
 import UploadFile from "../components/UploadFile";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import toastr from "toastr";
 import DraggablePage from "../components/Draggble";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { Navigate } from "react-router-dom";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -21,6 +22,7 @@ const AddBlankPage = () => {
   const [isBlankPageAdded, setIsBlankPageAdded] = useState(false);
   const [pageSize, setPageSize] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.scrollTo(0, 0);

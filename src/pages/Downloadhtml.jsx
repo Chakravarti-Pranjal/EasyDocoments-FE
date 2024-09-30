@@ -40,12 +40,15 @@ function DownloadPage() {
         <p className="text-green-600 font-medium mb-6">
           Congratulations! Your PDF with Html has been processed.
         </p>
-
         <button
           onClick={togglePreview}
-          className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117fae1e] text-white font-semibold mt-5 rounded-full shadow-md transition duration-300 px-7 py-3"
+          className={`border-2 text-white font-semibold mt-5 rounded-full shadow-md transition duration-300 px-7 py-2 ${
+            showPreview
+              ? "mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold px-7 py-3 rounded-full"
+              : "bg-[#059C9C30] hover:bg-[#30aab1] border-[#117fae1e]"
+          }`}
         >
-          {showPreview ? "Hide PDF Preview" : "Show PDF Preview"}
+          {showPreview ? "Closed" : "Preview"}
         </button>
 
         <button

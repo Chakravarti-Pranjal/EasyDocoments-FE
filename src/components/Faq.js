@@ -270,7 +270,7 @@ export const faqs = {
     },
   ],
 
-  "Lega & Complinces": [
+  "Legal & Complinces": [
     {
       question: "Is Easy docoments compliant with COPPA? ",
       answer:

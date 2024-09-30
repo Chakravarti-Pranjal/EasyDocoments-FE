@@ -18,6 +18,7 @@ import PdfToDocs from "./pages/PdfTodoc";
 import SuccessPage from "./pages/Success";
 import PdfTohtml from "./pages/PdfTohtml";
 import DownloadPage from "./pages/Downloadhtml";
+import Addpagenumber from "./pages/Addpagenumber";
 
 const App = () => {
   return (
@@ -40,8 +41,9 @@ const App = () => {
           <Route path="/download" element={<Downloadpreview />} />
           <Route path="/pdf" element={<PdfToDocs />} />
           <Route path="/success" element={<SuccessPage />} />
-          {/* <Route path="/html" element={<PdfTohtml />} /> */}
-          {/* <Route path="/htmldownload" element={<DownloadPage />} /> */}
+          <Route path="/html" element={<PdfTohtml />} />
+          <Route path="/htmldownload" element={<DownloadPage />} />
+          <Route path="/add" element={<Addpagenumber />} />
         </Routes>
         <Footer />
       </BrowserRouter>

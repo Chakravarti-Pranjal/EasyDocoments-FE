@@ -13,7 +13,7 @@ import read from "../../public/assets/read.svg";
 
 const Hero = () => {
   return (
-    <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem]">
+    <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[525px]">
       <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
         <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2rem]  ">
           All-in-One{" "}
@@ -24,7 +24,7 @@ const Hero = () => {
         </h1>
 
         <p className="pt-5 font-semibold text-xl">
-          Mege, Split, Compress, and Convert PDFs with Ease
+          Merge, Split, Compress, and Convert PDFs with Ease
         </p>
 
         <div className="flex flex-wrap items-center justify-center mt-3 gap-2">
@@ -56,20 +56,20 @@ const Hero = () => {
           >
             Get Started Now
           </Link>
-          <NavLink
-            to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
+          <a
+            href="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
             target="_blank"
-            className="ml-3"
+            className="ml-3 cursor-pointer"
           >
             <img src={playStore} alt="playstore" className="h-12 " />
-          </NavLink>
+          </a>
         </div>
 
         {/* Hero image */}
         <img
           src={hero}
           alt="hero"
-          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full "
+          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full bottom-[92px]"
         />
 
         {/* cards container first*/}
@@ -92,7 +92,7 @@ const Hero = () => {
             <span className="ml-4">
               <p className="font-semibold">Rotate Pdf</p>
               <p className="lg:text-sm md:text-[10px] leading-4">
-                Combine multiple files into one <br /> seamless PDF on the go
+                Fix orientation issues by <br /> rotating PDFs effortlessly.
               </p>
             </span>
           </div>
@@ -103,7 +103,7 @@ const Hero = () => {
             <span className="ml-4">
               <p className="font-semibold">Remove Pdf</p>
               <p className="lg:text-sm md:text-[10px] leading-4">
-                Combine multiple files into one <br /> seamless PDF on the go
+                Remove unnecessary pages from your PDFs in just a few clicks.
               </p>
             </span>
           </div>
@@ -118,7 +118,7 @@ const Hero = () => {
             <span className="ml-4">
               <p className="font-semibold">Split Pdf</p>
               <p className="lg:text-sm md:text-[10px] leading-4">
-                Combine multiple files into one <br /> seamless PDF on the go
+                Easily split large PDFs into <br /> separate, manageable files.
               </p>
             </span>
           </div>
@@ -129,7 +129,7 @@ const Hero = () => {
             <span className="ml-4">
               <p className="font-semibold">Compress Pdf</p>
               <p className="lg:text-sm md:text-[10px] leading-4">
-                Combine multiple files into one <br /> seamless PDF on the go
+                Reduce file sizes without <br /> compromising quality.
               </p>
             </span>
           </div>
@@ -140,7 +140,7 @@ const Hero = () => {
             <span className="ml-4">
               <p className="font-semibold">Read Pdf</p>
               <p className="lg:text-sm md:text-[10px] md:leading-4">
-                Combine multiple files into one <br /> seamless PDF on the go
+                Access and read your PDFs quickly from anywhere
               </p>
             </span>
           </div>

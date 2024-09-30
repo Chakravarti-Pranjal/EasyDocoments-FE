@@ -1,5 +1,4 @@
-import axios from "axios";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
@@ -19,7 +18,10 @@ function PdfToHtml() {
   const [numPages, setNumPages] = useState(null);
   const navigate = useNavigate();
 
-  // Handle file selection
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const handleFileSelected = (selectedFile) => {
     if (selectedFile) {
       const reader = new FileReader();
@@ -31,7 +33,6 @@ function PdfToHtml() {
     }
   };
 
-  // Convert PDF to HTML
   const handleConvert = async () => {
     if (!file) {
       setError("Please select a file first.");
@@ -40,38 +41,92 @@ function PdfToHtml() {
 
     setLoading(true);
     setError(null);
-    const fileReader = new FileReader();
 
-    fileReader.onload = async (e) => {
-      const arrayBuffer = e.target.result;
-
+    if (file.type === "application/pdf") {
       try {
-        const loadingTask = pdfjs.getDocument(arrayBuffer);
-        const pdf = await loadingTask.promise;
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
 
         let html = "";
-        for (let i = 1; i <= pdf.numPages; i++) {
-          const page = await pdf.getPage(i);
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+
+          // Extract text content
           const textContent = await page.getTextContent();
-          const pageHtml = textContent.items.map((item) => item.str).join(" ");
-          html += `<div class="page"><p>${pageHtml}</p></div>`;
+          const textItems = textContent.items.map((item) => item.str).join(" ");
+          html += `<div class="page"><p>${textItems}</p></div>`;
+
+          // Extract images from the page
+          const images = await extractImagesFromPage(page);
+          images.forEach((imgDataUrl, idx) => {
+            html += `<div class="page"><img src="${imgDataUrl}" alt="Image ${pageNum}-${idx}" /></div>`;
+          });
         }
 
-        // Pass the original PDF file along with the HTML content
         navigate("/htmldownload", {
           state: { htmlContent: html, fileName: file.name, pdfFile: file },
         });
 
         toastr.success("PDF converted to HTML successfully!", "Success");
-      } catch (error) {
+      } catch (err) {
+        console.error(err);
         setError("Failed to convert PDF to HTML.");
         toastr.error("Failed to convert PDF to HTML.", "Error");
       } finally {
         setLoading(false);
       }
-    };
+    } else if (file.type.startsWith("image/")) {
+      try {
+        const htmlContent = `<div class="page"><img src="${fileDataURL}" alt="Image PDF" /></div>`;
 
-    fileReader.readAsArrayBuffer(file);
+        navigate("/htmldownload", {
+          state: { htmlContent, fileName: file.name, pdfFile: file },
+        });
+
+        toastr.success("Image converted to HTML successfully!", "Success");
+      } catch (err) {
+        console.error(err);
+        setError("Failed to convert image to HTML.");
+        toastr.error("Failed to convert image to HTML.", "Error");
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      setError("Unsupported file type. Please upload a PDF or an image.");
+      setLoading(false);
+    }
+  };
+
+  // Helper function to extract images from a page
+  const extractImagesFromPage = async (page) => {
+    const operatorList = await page.getOperatorList();
+    const images = [];
+
+    for (let i = 0; i < operatorList.fnArray.length; i++) {
+      if (operatorList.fnArray[i] === pdfjs.OPS.paintImageXObject) {
+        const imgIndex = operatorList.argsArray[i][0]; // Get image index
+        const img = await page.objs.get(imgIndex); // Get the image object
+
+        // Check if the image is valid
+        if (img && img.data) {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width; // Set canvas width
+          canvas.height = img.height; // Set canvas height
+          const ctx = canvas.getContext("2d");
+
+          const imageData = new ImageData(
+            new Uint8ClampedArray(img.data),
+            img.width,
+            img.height
+          );
+          ctx.putImageData(imageData, 0, 0); // Use putImageData to put the image data onto the canvas
+
+          images.push(canvas.toDataURL("image/png")); // Push the base64 image data URL to images array
+        }
+      }
+    }
+    return images;
   };
 
   const onDocumentLoadSuccess = ({ numPages }) => {
@@ -87,7 +142,7 @@ function PdfToHtml() {
       )}
 
       {!file ? (
-        <div className="w-full  py-10">
+        <div className="w-full py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
               <h2 className="text-5xl font-bold text-[#3F3F3F]">
@@ -116,6 +171,11 @@ function PdfToHtml() {
               <Document
                 file={fileDataURL}
                 onLoadSuccess={onDocumentLoadSuccess}
+                onLoadError={(err) => {
+                  console.error(err);
+                  setError("Failed to load PDF.");
+                  toastr.error("Failed to load PDF.", "Error");
+                }}
               >
                 {Array.from(new Array(numPages), (el, index) => (
                   <div
