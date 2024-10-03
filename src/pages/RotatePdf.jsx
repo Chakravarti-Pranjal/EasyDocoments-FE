@@ -144,10 +144,11 @@ const RotatePDF = () => {
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Rotate your PDF for free
             </h2>
-            <p className="leading-8 mt-9 text-lg">
+            <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
               Rotate your PDFs for free, quickly and effortlessly with our PDF
-              rotation tool. Adjust the <br /> orientation of your PDF pages and
-              download the modified document instantly.
+              rotation tool. Adjust the <br className="md:block hidden" />{" "}
+              orientation of your PDF pages and download the modified document
+              instantly.
             </p>
           </div>
           <UploadFile onFilesSelected={handleFileSelected} />
@@ -162,7 +163,7 @@ const RotatePDF = () => {
               >
                 Close Preview
               </button>
-              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
                 {/* PDF Preview Section: Render all pages of the merged PDF */}
                 <Document file={preview} onLoadSuccess={onDocumentLoadSuccess}>
                   {Array.from(new Array(numPages), (el, index) => (

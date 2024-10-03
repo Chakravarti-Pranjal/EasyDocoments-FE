@@ -138,10 +138,10 @@ const ReorderPdf = () => {
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Reorder PDF for free
             </h2>
-            <p className="leading-8 mt-9 text-lg">
+            <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
               Reorder your PDF pages instantly with our easy-to-use tool. Upload
-              a PDF document <br /> and rearrange its pages effortlessly before
-              downloading the modified file.
+              a PDF document <br className="md:block hidden" /> and rearrange
+              its pages effortlessly before downloading the modified file.
             </p>
           </div>
           {/* UploadFile component for selecting PDFs */}
@@ -155,7 +155,7 @@ const ReorderPdf = () => {
           >
             Close Preview
           </button>
-          <div className="h-[700px] text-center overflow-y-scroll flex flex-col items-center mt-4">
+          <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
             {/* PDF Preview Section: Render all pages of the merged PDF */}
             <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
               {Array.from(new Array(numPages), (el, index) => (

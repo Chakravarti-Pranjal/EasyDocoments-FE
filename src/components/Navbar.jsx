@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Link } from "react-scroll";
 import pdfIcon from "../../public/assets/logo_easy.svg";
 import money from "../../public/assets/money.png";
-import { CgMenuRightAlt } from "react-icons/cg";
+import { CgMenuRightAlt, CgClose } from "react-icons/cg"; // Import close icon for mobile menu
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
   const toggleMenu = () => {
@@ -22,36 +21,27 @@ const Navbar = () => {
     }
   };
 
-  const handleGoogleSignIn = async () => {
-    try {
-      const result = await signInWithGoogle();
-      console.log("User signed in:", result.user);
-      navigate("/"); // Navigate to the home page or any other page after successful login
-    } catch (error) {
-      console.error("Error signing in with Google:", error.message);
-    }
-  };
-
-  const handleSignOut = async () => {
-    try {
-      await signOut(auth);
-      console.log("User signed out");
-      navigate("/"); // Navigate to the home page or any other page after successful sign out
-    } catch (error) {
-      console.error("Error signing out:", error.message);
-    }
-  };
-
   return (
     <>
-      <div className="sticky w-full lg:py-5 md:py-3 ">
-        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] md:px-1 px-1 mx-auto flex items-center justify-between font-medium">
-          <div className=" md:w-38">
+      <div className="sticky w-full bg-white lg:py-5 md:py-3 shadow z-50">
+        <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] md:px-1 p-2 mx-auto flex items-center justify-between font-medium">
+          {/* Logo */}
+          <div className="md:w-38">
             <NavLink className="h-2 lg:w-38 md:h-16" to="/">
               <img src={pdfIcon} alt="logo" className="h-12 md:h-16" />
             </NavLink>
           </div>
-          <div className=" hidden md:flex  lg:gap-7 lg:ml-28 lg:text-lg md:text-sm md:gap-4 ">
+
+          {/* Earn Money Button - Centered on mobile */}
+          <div className="md:hidden flex-grow flex justify-center">
+            <button className="bg-[#059C9C] text-white text-sm flex items-center gap-1 px-4 py-2 rounded-full">
+              <img src={money} alt="money bag" />
+              Earn Money
+            </button>
+          </div>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex lg:gap-7 lg:ml-28 lg:text-lg md:text-sm md:gap-4">
             <NavLink to="/compress" className="hover:text-[#30aab1]">
               Compress Pdf
             </NavLink>
@@ -75,7 +65,9 @@ const Navbar = () => {
               All Tools
             </Link>
           </div>
-          <div className="flex items-center gap-4 md:text-sm lg:text-lg">
+
+          {/* Login and Earn Money button on Desktop */}
+          <div className="hidden md:flex items-center gap-4 md:text-sm lg:text-lg">
             <span className="hidden md:block">Log In</span>
             <button className="bg-[#059C9C] text-white text-sm flex items-center md:gap-1 px-2 rounded-full lg:px-5 md:px-2 md:py-2 md:text-lg">
               <img src={money} alt="money bag" />
@@ -83,10 +75,60 @@ const Navbar = () => {
             </button>
           </div>
 
-          <div className="text-4xl font-bold md:hidden">
-            <CgMenuRightAlt />
+          {/* Mobile Menu Icon */}
+          <div
+            className="text-4xl font-bold md:hidden cursor-pointer"
+            onClick={toggleMenu}
+          >
+            {isOpen ? <CgClose /> : <CgMenuRightAlt />}
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        {isOpen && (
+          <div className="md:hidden bg-white text-center text-lg shadow-lg border py-3">
+            <NavLink
+              to="/compress"
+              className="block py-2 hover:bg-gray-100"
+              onClick={toggleMenu}
+            >
+              Compress Pdf
+            </NavLink>
+            <NavLink
+              to="/pdf"
+              className="block py-2 hover:bg-gray-100"
+              onClick={toggleMenu}
+            >
+              Convert Pdf
+            </NavLink>
+            <NavLink
+              to="/merge"
+              className="block py-2 hover:bg-gray-100"
+              onClick={toggleMenu}
+            >
+              Merge Pdf
+            </NavLink>
+            <NavLink
+              to="/split"
+              className="block py-2 hover:bg-gray-100"
+              onClick={toggleMenu}
+            >
+              Split Pdf
+            </NavLink>
+            <Link
+              to="tools"
+              spy={true}
+              smooth={true}
+              offset={50}
+              duration={500}
+              className="block py-2 hover:bg-gray-100 cursor-pointer"
+              onClick={toggleMenu}
+            >
+              All Tools
+            </Link>
+            <span className="">Log In</span>
+          </div>
+        )}
       </div>
     </>
   );

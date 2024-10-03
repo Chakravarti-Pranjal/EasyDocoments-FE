@@ -30,7 +30,7 @@ export const SplitPDF = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [active, setActive] = useState("split");
-  const [showPreview, setShowPreview] = useState()
+  const [showPreview, setShowPreview] = useState();
   // Use this for preview
 
   useEffect(() => {
@@ -219,19 +219,19 @@ export const SplitPDF = () => {
   const handleFileSelected = (selectedFile) => {
     if (selectedFile.length > 1) {
       toastr.error("Please select only one file");
-    }else{
-    if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
-      const reader = new FileReader();
-      reader.readAsDataURL(selectedFile[0]); // Read file as data URL for preview
-      reader.onload = (e) => {
-        setFile(selectedFile[0]); // Store the selected file
-        setFileDataURL(e.target.result); // Set the base64 data URL for preview
-        setSelectedFile(selectedFile); // Keep track of the selected file
-      };
     } else {
-      setError("Please select a valid PDF file.");
-      toastr.error("Invalid file type. Please select a PDF.", "Error");
-    }
+      if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
+        const reader = new FileReader();
+        reader.readAsDataURL(selectedFile[0]); // Read file as data URL for preview
+        reader.onload = (e) => {
+          setFile(selectedFile[0]); // Store the selected file
+          setFileDataURL(e.target.result); // Set the base64 data URL for preview
+          setSelectedFile(selectedFile); // Keep track of the selected file
+        };
+      } else {
+        setError("Please select a valid PDF file.");
+        toastr.error("Invalid file type. Please select a PDF.", "Error");
+      }
     }
   };
 
@@ -254,13 +254,17 @@ export const SplitPDF = () => {
               <h2 className="text-5xl font-bold text-[#3F3F3F]">
                 Split your PDF for free
               </h2>
-              <p className="leading-8 mt-9 text-lg">
+              <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">
                 Split your PDFs for free, on the fly with our PDF Split tool.
-                Combine multiple PDFs <br /> into one seamless document and
-                download instantly
+                Combine multiple PDFs <br className="md:block hidden" /> into
+                one seamless document and download instantly
               </p>
             </div>
-            <UploadFile onFilesSelected={handleFileSelected} useIcon={false} tool="/split" />
+            <UploadFile
+              onFilesSelected={handleFileSelected}
+              useIcon={false}
+              tool="/split"
+            />
           </div>
         </div>
       ) : (

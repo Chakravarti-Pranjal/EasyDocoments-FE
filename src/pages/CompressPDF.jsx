@@ -108,11 +108,11 @@ const CompressPDF = () => {
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Compress your PDF for free
             </h2>
-            <p className="leading-8 mt-9 text-lg">
+            <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto mt-5 text-sm  mx-5">
               Compress your PDFs for free, instantly with our PDF compression
               tool. Reduce file size
-              <br /> without losing quality and download your optimized document
-              immediately.
+              <br className="md:block hidden" /> without losing quality and
+              download your optimized document immediately.
             </p>
           </div>
           {/* File selection via UploadFile component */}
@@ -132,7 +132,7 @@ const CompressPDF = () => {
               >
                 Close Preview
               </button>
-              <div className=" h-[700px] flex flex-col items-center mt-2.5 overflow-y-scroll">
+              <div className=" w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-2.5">
                 <Document
                   file={downloadUrl}
                   onLoadSuccess={onDocumentLoadSuccess}

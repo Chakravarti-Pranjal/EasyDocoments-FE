@@ -24,7 +24,7 @@ const Faq = () => {
         id="faq"
         name="faq"
       >
-        <div className="bg-[#F9FFFF]  pt-48 h-[450px] ">
+        <div className="bg-[#F9FFFF]  md:pt-48 py-10 h-[450px] ">
           <h2 className="text-5xl font-bold">Frequently asked questions</h2>
           <p className="text-[#727171] pt-5 text-xl">
             Explore common questions about Easy Docoments, from <br /> file
@@ -33,13 +33,13 @@ const Faq = () => {
         </div>
         <div className="lg:w-[1100px] mx-auto pb-10 ">
           {/* faq keys  */}
-          <div className="flex flex-wrap items-center justify-center  relative bottom-[76px] cursor-pointer text-center lg:w-[900px] lg:mx-auto md:gap-4 md:mx-10 ">
+          <div className="flex flex-wrap w-full gap-4 items-center justify-center  relative md:bottom-[76px] cursor-pointer text-center lg:w-[900px] lg:mx-auto md:gap-4 md:mx-10 ">
             {Object.keys(faqs).map((category, index) => {
               return (
                 <button
                   key={index}
                   onClick={() => setActive(category)}
-                  className={`py-3 lg:px-10 md:px-6  border-[#0CA3A9] border rounded-full text-[#117EAEB5] text-lg hover:bg-[#63c9c93b] ${
+                  className={`p-2 px-3 lg:px-10 md:px-6  border-[#0CA3A9] border rounded-full text-[#117EAEB5] text-lg hover:bg-[#63c9c93b] ${
                     active === category
                       ? "bg-[#088A8A] text-white hover:text-[#117EAEB5]"
                       : ""
@@ -52,7 +52,7 @@ const Faq = () => {
           </div>
 
           {/* faq question and answers */}
-          <div className="bg-[#f5fafb83] pb-20 rounded-3xl border-8 border-white shadow-slate-100 shadow-sm p-12  lg:mx-auto md:mx-4 ">
+          <div className="bg-[#f5fafb83]  pb-20 rounded-3xl border-8 border-white shadow-slate-100 shadow-sm md:p-12 p-2 mt-2  lg:mx-auto md:mx-4 ">
             {faqs[active].map((item, index) => {
               return (
                 <div className="cursor-pointer bg-[#FFFFFF] mb-3 py-5 text-2xl p-2 rounded-3xl  h-auto transition-colors font-[inter] text-left">
@@ -61,7 +61,7 @@ const Faq = () => {
                     onClick={() => handleToggle(index)}
                   >
                     <span className=" flex-1 flex  items-center text-lg  font-[inter]">
-                      <div className="px-5 text-[#727171]">
+                      <div className="px-5 text-[#727171] ">
                         <img
                           src={icon}
                           className="bg-[#117EAE0D] p-2 rounded-xl "

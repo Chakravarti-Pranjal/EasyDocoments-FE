@@ -29,12 +29,6 @@ const Uploading = () => {
   const [numPages, setNumPages] = useState(null); // State to track the number of pages in the PDF
 
   const onFilesSelected = (files) => {
-    // Handle multiple file selection
-    if (selectedFiles.length + files.length > 5) {
-      toastr.warning("You can only select up to 5 PDF files.", "Warning");
-      return;
-    }
-
     const newFiles = Array.from(files).map((file) => ({
       file,
       name: file.name,
@@ -107,14 +101,18 @@ const Uploading = () => {
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Merge your PDF for free
             </h2>
-            <p className="leading-8 mt-9 text-lg">
+            <p className="md:leading-8 md:mt-9 mt-5 md:mx-0 mx-5  md:text-lg text-[12px]">
               Merge your PDFs for free, on the fly with our PDF merging tool.
-              Combine multiple PDFs <br /> into one seamless document and
-              download instantly
+              Combine multiple PDFs <br className="md:block hidden" /> into one
+              seamless document and download instantly
             </p>
           </div>
           {/* Pass multiple file selection capability to UploadFile component */}
-          <UploadFile onFilesSelected={onFilesSelected} useIcon={false} tool="/merge" />
+          <UploadFile
+            onFilesSelected={onFilesSelected}
+            useIcon={false}
+            tool="/merge"
+          />
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
@@ -137,6 +135,12 @@ const Uploading = () => {
                       key={`page_${index + 1}`}
                       pageNumber={index + 1}
                       className="mb-4"
+                      renderMode="canvas"
+                      width={
+                        document.body.clientWidth > 768
+                          ? 600
+                          : document.body.clientWidth - 40
+                      } // Adjust width based on screen size
                     />
                   ))}
                 </Document>
@@ -214,7 +218,7 @@ const Uploading = () => {
                         </Draggable>
                       ))}
                       {provided.placeholder}
-                      {selectedFiles.length < 5 && (
+                      {selectedFiles && (
                         <div className="mb-8 mx-2 flex items-center justify-center sm:w-[250px] w-[280px]">
                           <UploadFile
                             onFilesSelected={onFilesSelected}

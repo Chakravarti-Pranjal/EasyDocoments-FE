@@ -205,10 +205,10 @@ const Addimage = () => {
                 <h2 className="text-5xl font-bold text-[#3F3F3F]">
                   Add your image for free
                 </h2>
-                <p className="leading-8 mt-9 text-lg">
+                <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
                   Add your free for free, on the fly with our PDF add image
-                  tool. Combine multiple PDFs <br /> into one seamless document
-                  and download instantly
+                  tool. Combine multiple PDFs <br className="md:block hidden" />{" "}
+                  into one seamless document and download instantly
                 </p>
               </div>
               <ValidatedFileInput

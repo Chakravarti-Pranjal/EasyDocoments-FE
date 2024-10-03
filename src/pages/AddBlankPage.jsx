@@ -130,14 +130,6 @@ const AddBlankPage = () => {
     setFile(newFile);
   };
 
-  // const handlePreview = () => {
-  //   if (pdfBlob) {
-  //     setShowPreview(true);
-  //   } else {
-  //     toastr.error("No modified PDF available for preview.", "Error");
-  //   }
-  // };
-
   const handlePreview = async () => {
     if (!pdfDoc) {
       toastr.error("No modified PDF available for preview.", "Error");
@@ -185,14 +177,14 @@ const AddBlankPage = () => {
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-5xl font-bold text-[#3F3F3F] mx-4">
               Add Blank Page for free
             </h2>
-            <p className="leading-8 mt-9 text-lg">
+            <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
               Add blank pages to your PDFs for free, quickly and effortlessly
-              with our PDF editing tool. Adjust the orientation <br /> of your
-              PDF pages, insert blank pages, and download the modified document
-              instantly.
+              with our PDF editing tool. Adjust the orientation{" "}
+              <br className="md:block hidden" /> of your PDF pages, insert blank
+              pages, and download the modified document instantly.
             </p>
           </div>
           <UploadFile onFilesSelected={handleFileSelected} />
@@ -205,7 +197,7 @@ const AddBlankPage = () => {
           >
             Close Preview
           </button>
-          <div className=" h-[800px] overflow-y-scroll flex flex-col items-center mt-4">
+          <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
             <Document
               file={modifiedPdfUrl}
               onLoadSuccess={onDocumentLoadSuccess}

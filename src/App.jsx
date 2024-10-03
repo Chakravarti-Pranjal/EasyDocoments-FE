@@ -20,6 +20,7 @@ import PdfTohtml from "./pages/PdfTohtml";
 import DownloadPage from "./pages/Downloadhtml";
 import Addpagenumber from "./pages/Addpagenumber";
 import AddSuccess from "./pages/Addsuccess";
+import ProtectPdf from "./pages/ProtectPdf";
 
 const App = () => {
   return (
@@ -32,6 +33,7 @@ const App = () => {
           <Route path="/compress" element={<CompressPDF />} />
           <Route path="/split" element={<SplitPDF />} />
           <Route path="/rotate" element={<RotatePdf />} />
+          <Route path="/protect" element={<ProtectPdf />} />
           <Route path="/image-to-pdf" element={<ImageToPdf />} />
           <Route path="/reorder" element={<ReorderPdf />} />
           <Route path="/add-blank-page" element={<AddBlankPage />} />

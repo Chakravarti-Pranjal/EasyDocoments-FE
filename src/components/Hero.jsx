@@ -13,9 +13,9 @@ import read from "../../public/assets/read.svg";
 
 const Hero = () => {
   return (
-    <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[525px]">
+    <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[505px]">
       <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
-        <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2rem]  ">
+        <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2.3rem]  ">
           All-in-One{" "}
           <span className=" bg-[#DFFAE1] px-3 rounded md:rounded-xl border-[#13C956] border-[1px]">
             PDF
@@ -23,24 +23,24 @@ const Hero = () => {
           Tools
         </h1>
 
-        <p className="pt-5 font-semibold text-xl">
+        <p className="pt-5 font-semibold md:text-xl md:px-0 px-8 text-lg">
           Merge, Split, Compress, and Convert PDFs with Ease
         </p>
 
-        <div className="flex flex-wrap items-center justify-center mt-3 gap-2">
-          <span className="bg-[#EBF7F7] rounded-full px-2 py-1 flex items-center justify-between text-sm ">
+        <div className="flex flex-wrap items-center justify-center mt-3 md:gap-2 gap-1">
+          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px]">
             Ad Free
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
           </span>
-          <span className="bg-[#EBF7F7] rounded-full px-2 py-1 flex items-center justify-between text-sm ">
+          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px]">
             100% Free
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
           </span>
-          <span className="bg-[#EBF7F7] rounded-full px-2 py-1 flex items-center justify-between text-sm ">
+          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px] ">
             Secure
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
           </span>
-          <span className="bg-[#EBF7F7] rounded-full px-2 py-1 flex items-center justify-between text-sm ">
+          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px] ">
             User-Friendly
             <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
           </span>
@@ -69,7 +69,7 @@ const Hero = () => {
         <img
           src={hero}
           alt="hero"
-          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full z-10 pointer-events-none"
+          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full z-10 pointer-events-none bottom-28"
         />
 
         {/* cards container first*/}

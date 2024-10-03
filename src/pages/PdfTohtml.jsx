@@ -150,7 +150,7 @@ function PdfToHtml() {
               <h2 className="text-5xl font-bold text-[#3F3F3F]">
                 Convert PDF to HTML for free
               </h2>
-              <p className="leading-8 mt-9 text-lg">
+              <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">
                 Convert your PDF to an HTML format instantly.
               </p>
             </div>
