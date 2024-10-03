@@ -20,7 +20,7 @@ import pdf2html from "../../public/assets/p2hl.svg";
 import pdf2html1 from "../../public/assets/pdfTohtml.svg";
 import word2pdf from "../../public/assets/w2p.svg";
 import AddPageNum1 from "../../public/assets/addPageNum.svg";
-import AddPageNum2 from "../../public/assets/adPageNum (2).svg";
+import AddPageNum2 from "../../public/assets/adPageNum2.svg";
 import img2pdf from "../../public/assets/img2pdf.svg";
 import merge from "../../public/assets/merge.svg";
 import merge1 from "../../public/assets/merge1.svg";
