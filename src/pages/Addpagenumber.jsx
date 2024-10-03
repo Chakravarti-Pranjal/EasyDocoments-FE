@@ -18,10 +18,9 @@ function Addpagenumber() {
   const [file, setFile] = useState(null);
   const [fileDataURL, setFileDataURL] = useState(null);
   const [numPages, setNumPages] = useState(null);
-  const [location, setLocation] = useState("bottom-right"); // New state for dropdown
+  const [location, setLocation] = useState("bottom-right");
   const navigate = useNavigate();
 
-  // Handle file selection
   const handleFileSelected = (selectedFile) => {
     if (selectedFile) {
       const reader = new FileReader();
@@ -33,7 +32,6 @@ function Addpagenumber() {
     }
   };
 
-  // Function to calculate x and y based on the location selection
   const getPageNumberCoordinates = (page, width, height) => {
     let x = 0;
     let y = 0;
@@ -59,8 +57,7 @@ function Addpagenumber() {
     return { x, y };
   };
 
-  // Add page numbers to PDF and prepare for download
-  const addPageNumbersAndDownload = async () => {
+  const addPageNumbersAndNavigate = async () => {
     if (!file) {
       setError("Please select a file first.");
       return;
@@ -78,35 +75,33 @@ function Addpagenumber() {
         const pdfDoc = await PDFDocument.load(arrayBuffer);
         const totalPages = pdfDoc.getPageCount();
 
-        // Add page numbers
-        const font = await pdfDoc.embedFont(StandardFonts.Helvetica); // Ensure font is embedded correctly
+        const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
         const fontSize = 12;
 
         for (let i = 0; i < totalPages; i++) {
           const page = pdfDoc.getPage(i);
           const { width, height } = page.getSize();
-          const { x, y } = getPageNumberCoordinates(page, width, height); // Get coordinates based on location
+          const { x, y } = getPageNumberCoordinates(page, width, height);
 
           page.drawText(`Page ${i + 1} of ${totalPages}`, {
-            x: x,
-            y: y,
+            x,
+            y,
             size: fontSize,
-            font: font,
+            font,
             color: rgb(0, 0, 0),
           });
         }
 
-        // Serialize the PDFDocument to bytes (a Uint8Array)
         const pdfBytes = await pdfDoc.save();
-
-        // Create a Blob and download the PDF
         const blob = new Blob([pdfBytes], { type: "application/pdf" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `Modified_${file.name}`;
-        link.click();
+        const downloadUrl = URL.createObjectURL(blob);
 
-        toastr.success("PDF downloaded successfully!", "Success");
+        toastr.success("PDF modified successfully!", "Success");
+
+        // Navigate to the download page and pass the file and download URL as state
+        navigate("/add-download", {
+          state: { file: fileDataURL, downloadUrl },
+        });
       } catch (error) {
         setError("Failed to modify and download PDF.");
         toastr.error("Failed to modify and download PDF.", "Error");
@@ -123,7 +118,7 @@ function Addpagenumber() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-[#F5F5F5] relative min-h-screen">
+    <div className="flex flex-col items-center justify-center bg-[#F5F5F5]  min-h-screen">
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <Loader />
@@ -131,11 +126,11 @@ function Addpagenumber() {
       )}
 
       {!file ? (
-        <div className="w-full  py-10">
+        <div className="w-full  py-10 ">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
               <h2 className="text-5xl font-bold text-[#3F3F3F]">
-                Preview and Download PDF
+                Add Page Number in your pdf
               </h2>
               <p className="leading-8 mt-9 text-lg">
                 Preview your PDF and add page numbers for download.
@@ -149,8 +144,7 @@ function Addpagenumber() {
           </div>
         </div>
       ) : (
-        <div className="w-full flex flex-col items-center sm:mb-[150px] mb-[35px] mt-4">
-          {/* Dropdown to select page number location */}
+        <div className="w-full flex flex-col items-center sm:mb-[150px] mb-[35px] mt-4 relative  left-11">
           <div className="relative right-60 top-[41px]  rounded-full ml-24">
             <label htmlFor="location" className=" "></label>
             <select
@@ -167,12 +161,12 @@ function Addpagenumber() {
           </div>
 
           <button
-            onClick={addPageNumbersAndDownload}
+            onClick={addPageNumbersAndNavigate}
             className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-16 rounded-full "
           >
             Apply
           </button>
-          <div className="w-full flex flex-wrap justify-center mb-4 mt-7">
+          <div className="w-full flex flex-wrap justify-center mb-4 mt-7  mr-16">
             {fileDataURL && (
               <Document
                 file={fileDataURL}

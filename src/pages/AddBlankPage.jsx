@@ -10,7 +10,7 @@ import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { Navigate } from "react-router-dom";
 
 // Set up pdfjs worker
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
+// pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
 const AddBlankPage = () => {
   const { state } = useLocation();
@@ -87,30 +87,37 @@ const AddBlankPage = () => {
 
   const handleDownloadPdf = async () => {
     if (pdfDoc) {
+      // Create a new PDF document to store the reordered pages
       const reorderedPdfDoc = await PDFDocument.create();
+
+      // Iterate over the pages array, which now reflects the dragged order
       for (const pageNumber of pages) {
         if (typeof pageNumber === "number") {
-          // Copy existing page
+          // Copy the existing page from the original document
           const [copiedPage] = await reorderedPdfDoc.copyPages(pdfDoc, [
-            pageNumber - 1,
+            pageNumber - 1, // Adjust index (0-based)
           ]);
           reorderedPdfDoc.addPage(copiedPage);
         } else if (
           typeof pageNumber === "string" &&
           pageNumber.startsWith("blank")
         ) {
-          // Add a blank page in the dragged position
+          // Add a blank page at the correct position
           reorderedPdfDoc.addPage([pageSize.width, pageSize.height]);
         }
       }
+
+      // Save the reordered PDF document
       const pdfBytes = await reorderedPdfDoc.save();
       const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
       const pdfUrl = URL.createObjectURL(pdfBlob);
+
+      // Trigger download
       const link = document.createElement("a");
       link.href = pdfUrl;
       link.download = "modified_pdf_with_blank_pages.pdf";
       link.click();
-      URL.revokeObjectURL(pdfUrl);
+      URL.revokeObjectURL(pdfUrl); // Clean up the URL
     }
   };
 
@@ -123,11 +130,49 @@ const AddBlankPage = () => {
     setFile(newFile);
   };
 
-  const handlePreview = () => {
-    if (modifiedPdfUrl) {
-      setShowPreview(true);
-    } else {
+  // const handlePreview = () => {
+  //   if (pdfBlob) {
+  //     setShowPreview(true);
+  //   } else {
+  //     toastr.error("No modified PDF available for preview.", "Error");
+  //   }
+  // };
+
+  const handlePreview = async () => {
+    if (!pdfDoc) {
       toastr.error("No modified PDF available for preview.", "Error");
+      return;
+    }
+
+    try {
+      // Create a new PDF document for preview based on the reordered pages
+      const reorderedPdfDoc = await PDFDocument.create();
+
+      // Loop through the pages array and add the correct pages (including blank pages) to the new document
+      for (const pageNumber of pages) {
+        if (typeof pageNumber === "number") {
+          const [copiedPage] = await reorderedPdfDoc.copyPages(pdfDoc, [
+            pageNumber - 1,
+          ]);
+          reorderedPdfDoc.addPage(copiedPage);
+        } else if (
+          typeof pageNumber === "string" &&
+          pageNumber.startsWith("blank")
+        ) {
+          reorderedPdfDoc.addPage([pageSize.width, pageSize.height]);
+        }
+      }
+
+      // Save the newly ordered PDF document
+      const pdfBytes = await reorderedPdfDoc.save();
+      const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
+      const pdfUrl = URL.createObjectURL(pdfBlob);
+
+      // Set the new PDF for preview
+      setModifiedPdfUrl(pdfUrl);
+      setShowPreview(true);
+    } catch (error) {
+      toastr.error("Failed to generate PDF for preview.", "Error");
     }
   };
 
@@ -165,13 +210,24 @@ const AddBlankPage = () => {
               file={modifiedPdfUrl}
               onLoadSuccess={onDocumentLoadSuccess}
             >
-              {Array.from(new Array(numPages), (el, index) => (
-                <Page
-                  key={`page_${index + 1}`}
-                  pageNumber={index + 1}
-                  className="mb-4"
-                />
-              ))}
+              {pages.map((page, index) =>
+                typeof page === "string" && page.startsWith("blank") ? (
+                  <div
+                    key={`blank_page_${index}`}
+                    className="w-full h-[800px] flex items-center justify-center border border-dashed border-gray-400 mb-4"
+                  >
+                    <p className="text-gray-500 font-semibold text-2xl">
+                      Blank Page
+                    </p>
+                  </div>
+                ) : (
+                  <Page
+                    key={`page_${index + 1}`}
+                    pageNumber={index + 1}
+                    className="mb-4"
+                  />
+                )
+              )}
             </Document>
           </div>
         </>

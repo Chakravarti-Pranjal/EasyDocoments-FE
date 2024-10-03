@@ -10,67 +10,73 @@ function AddSuccess() {
   const { file, downloadUrl } = state || {};
 
   const [showPreview, setShowPreview] = useState(false);
-  const [numPages, setNumPages] = useState(null); // State to store the number of pages
+  const [numPages, setNumPages] = useState(null);
 
+  // If no file or download URL is provided, display an error message
   if (!file || !downloadUrl) {
     return <p>Error: No file to preview or download!</p>;
   }
 
-  // Handle DOCX download
+  // Function to handle downloading the PDF
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = downloadUrl;
-    link.download = "converted_file.docx"; // You can customize the filename here
+    link.download = "modified_file.pdf"; // Custom filename for download
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
-  // Toggle PDF preview visibility
+  // Toggle the preview display
   const togglePreview = () => {
     setShowPreview(!showPreview);
   };
 
-  // Function called when the PDF is successfully loaded to set the number of pages
+  // Load success callback for the PDF document
   const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages);
   };
-
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-        <p className="text-green-600 font-medium mb-6">
-          Congratulations! Your PDF with images has been processed.
-        </p>
-        <div className="flex flex-col items-center">
-          {showPreview && file && (
-            <div className="flex flex-col items-center">
-              <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
-                {/* Loop through all pages and render them */}
-                {Array.from(new Array(numPages), (el, index) => (
-                  <Page
-                    key={`page_${index + 1}`}
-                    pageNumber={index + 1}
-                    width={600}
-                  />
-                ))}
-              </Document>
-            </div>
-          )}
-        </div>
+        {!showPreview && (
+          <>
+            <p className="text-green-600 font-medium mb-6">
+              Your PDF has been add Page Number.
+            </p>
+            <button
+              onClick={handleDownload}
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-8 rounded-full mt-4 shadow-md transition duration-300 relative left"
+            >
+              Download
+            </button>
+          </>
+        )}
 
         <button
-          onClick={handleDownload}
-          className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold rounded-full mt-4 px-7 py-3"
-        >
-          Download DOCX
-        </button>
-        <button
           onClick={togglePreview}
-          className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117fae1e] text-white font-semibold  mt-5 rounded-full shadow-md transition duration-300 px-7 py-3"
+          className={`border-2 text-white font-semibold mt-5 rounded-full transition duration-300 ${
+            showPreview
+              ? "mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold px-12 py-3 rounded-full"
+              : "bg-[#059C9C30] hover:bg-[#30aab1] border-[#117fae1e] px-10 py-3"
+          }`}
         >
-          {showPreview ? "Hide PDF Preview" : "Show PDF Preview"}
+          {showPreview ? "Close" : "Preview"}
         </button>
+
+        {showPreview && (
+          <div className="flex flex-col items-center">
+            <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
+              {Array.from(new Array(numPages), (el, index) => (
+                <Page
+                  key={`page_${index + 1}`}
+                  pageNumber={index + 1}
+                  width={600} // Set the width for rendering the PDF
+                />
+              ))}
+            </Document>
+          </div>
+        )}
       </div>
     </div>
   );

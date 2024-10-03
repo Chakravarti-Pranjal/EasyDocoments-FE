@@ -276,7 +276,7 @@ function Tools() {
           </div>
         </NavLink>
         {/* add page number */}
-        <NavLink to="">
+        <NavLink to="/add">
           <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
             <img
               src={AddPageNumicon}

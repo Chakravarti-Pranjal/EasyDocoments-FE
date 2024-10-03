@@ -120,9 +120,8 @@ function PdfToHtml() {
             img.width,
             img.height
           );
-          ctx.putImageData(imageData, 0, 0); // Use putImageData to put the image data onto the canvas
-
-          images.push(canvas.toDataURL("image/png")); // Push the base64 image data URL to images array
+          ctx.putImageData(imageData, 0, 0);
+          images.push(canvas.toDataURL("image/png"));
         }
       }
     }
@@ -133,10 +132,13 @@ function PdfToHtml() {
     setNumPages(numPages);
   };
 
+  // <div className="fixed inset-0 flex items-center justify-center bg-[#F5F5F5] bg-opacity-75 z-50 ">
+  //   <Loader />
+  // </div>;
   return (
     <div className="flex flex-col items-center justify-center bg-[#F5F5F5] relative min-h-screen">
       {loading && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+        <div className="fixed inset-0 flex items-center justify-center bg-[#F5F5F5] bg-opacity-75 z-50">
           <Loader />
         </div>
       )}
