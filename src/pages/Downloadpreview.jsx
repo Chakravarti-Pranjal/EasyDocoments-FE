@@ -34,25 +34,30 @@ const DownloadPreview = () => {
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-        <p className="text-green-600 font-medium mb-6">
-          Congratulations! Your PDF with images has been processed.
-        </p>
+        {/* Conditionally render the message and download button when preview is closed */}
+        {!showPreview && (
+          <>
+            <p className="text-green-600 font-medium mb-6">
+              Congratulations! Your PDF with images has been processed.
+            </p>
+            <button
+              onClick={handleDownloadClick}
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-8 rounded-full mt-4 shadow-md transition duration-300"
+            >
+              Download
+            </button>
+          </>
+        )}
 
         <button
-          onClick={handleDownloadClick}
-          className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-8 rounded-full mt-4 shadow-md transition duration-300"
-        >
-          Download
-        </button>
-        <button
           onClick={togglePreview}
-          className={`border-2 text-white font-semibold mt-5 rounded-full  transition duration-300 ${
+          className={`border-2 text-white font-semibold mt-5 rounded-full transition duration-300 ${
             showPreview
               ? "mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold px-12 py-3 rounded-full"
               : "bg-[#059C9C30] hover:bg-[#30aab1] border-[#117fae1e] px-10 py-3"
           }`}
         >
-          {showPreview ? "Closed" : "Preview"}
+          {showPreview ? "Close Preview" : "Preview"}
         </button>
 
         {showPreview && (

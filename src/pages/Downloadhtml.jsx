@@ -37,25 +37,29 @@ function DownloadPage() {
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-        <p className="text-green-600 font-medium mb-6">
-          Congratulations! Your PDF with Html has been processed.
-        </p>
+        {!showPreview && (
+          <>
+            <p className="text-green-600 font-medium mb-6">
+              Congratulations! Your PDF with Html has been processed.
+            </p>
+
+            <button
+              onClick={handleDownload}
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold rounded-full mt-4 px-7 py-3"
+            >
+              Download
+            </button>
+          </>
+        )}
         <button
           onClick={togglePreview}
-          className={`border-2 text-white font-semibold mt-5 rounded-full shadow-md transition duration-300 px-7 py-2 ${
+          className={`border-2 text-white font-semibold mt-5 rounded-full transition duration-300 px-7 py-2 ${
             showPreview
               ? "mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold px-7 py-3 rounded-full"
               : "bg-[#059C9C30] hover:bg-[#30aab1] border-[#117fae1e]"
           }`}
         >
           {showPreview ? "Closed" : "Preview"}
-        </button>
-
-        <button
-          onClick={handleDownload}
-          className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold rounded-full mt-4 px-7 py-3"
-        >
-          Download HTML
         </button>
 
         {/* Preview Section for Uploaded PDF */}

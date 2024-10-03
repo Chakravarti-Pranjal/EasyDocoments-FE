@@ -12,9 +12,6 @@ function SuccessPage() {
   const [showPreview, setShowPreview] = useState(false);
   const [numPages, setNumPages] = useState(null); // State to store the number of pages
 
-  console.log("Received file:", file);
-  console.log("Received downloadUrl:", downloadUrl);
-
   if (!file || !downloadUrl) {
     return <p>Error: No file to preview or download!</p>;
   }
@@ -42,17 +39,22 @@ function SuccessPage() {
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-        <p className="text-green-600 font-medium mb-6">
-          Congratulations! Your PDF has been converted into Docs.
-        </p>
-        <div className="flex flex-col items-center">
-          <button
-            onClick={handleDownload}
-            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold rounded-full mt-4 px-7 py-3"
-          >
-            Download
-          </button>
+        {!showPreview && (
+          <>
+            <p className="text-green-600 font-medium mb-6">
+              Congratulations! Your PDF has been converted into Doc's.
+            </p>
 
+            <button
+              onClick={handleDownload}
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold rounded-full mt-4 px-7 py-3"
+            >
+              Download
+            </button>
+          </>
+        )}
+
+        <div className="flex flex-col items-center">
           <button
             onClick={togglePreview}
             className={`border-2 text-white font-semibold mt-5 rounded-full transition duration-300 px-7 py-2 ${

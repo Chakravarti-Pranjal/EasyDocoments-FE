@@ -23,7 +23,7 @@ const Addimage = () => {
   const [isLoading, setIsLoading] = useState(false); // New loading state
   const navigate = useNavigate();
 
-   window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 
   const handleFileSelected = async (file) => {
     if (file) {
@@ -71,6 +71,7 @@ const Addimage = () => {
       key: `${file.name}-${Date.now()}-${Math.random()}`,
     }));
 
+    // Set the image position to the top-left corner (x: 0, y: 0)
     setSelectedImages((prevState) => ({
       ...prevState,
       [pageIndex]: [...(prevState[pageIndex] || []), ...newImages],
@@ -80,7 +81,10 @@ const Addimage = () => {
       ...prevState,
       [pageIndex]: [
         ...(prevState[pageIndex] || []),
-        ...newImages.map(() => ({ x: 0, y: 0 })),
+        ...newImages.map(() => ({
+          x: 0, // Top-left corner
+          y: 81, // Top-left corner
+        })),
       ],
     }));
 
