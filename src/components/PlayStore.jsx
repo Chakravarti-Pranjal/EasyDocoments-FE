@@ -57,9 +57,10 @@ const PlayStore = () => {
           </div>
           <p className="mt-4 lg:mt-10 mb-4">Download Reviews</p>
           <div className="bg-white rounded-2xl py-4 px-5 flex gap-5 items-center">
-            <p className="text-[#3F8F8F] bg-[#BAE2E2] rounded-full md:p-4 md:w-20 md:h-20 flex justify-center items-center md:text-5xl text-xl p-2 w-10 h-10">
+            <p className="text-[#3F8F8F] bg-[#BAE2E2] rounded-full flex justify-center items-center text-xl md:text-5xl w-10 h-10 md:w-20 md:h-20 ">
               S
             </p>
+
             <div>
               <p className="text-sm md:text-base">
                 The PDF Tools App is a lifesaver!

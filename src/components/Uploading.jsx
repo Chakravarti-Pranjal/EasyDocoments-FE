@@ -8,18 +8,10 @@ import "toastr/build/toastr.min.css";
 import { RxCross2 } from "react-icons/rx";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import UploadFile from "./UploadFile";
+import Loader from "./Loader";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
-
-toastr.options = {
-  closeButton: true,
-  progressBar: true,
-  timeOut: "3000",
-  extendedTimeOut: "1000",
-  preventDuplicates: true,
-  newestOnTop: true,
-};
 
 const Uploading = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -27,6 +19,7 @@ const Uploading = () => {
   const [mergedPDFUrl, setMergedPDFUrl] = useState(null);
   const [showPreview, setShowPreview] = useState(false); // State for preview mode
   const [numPages, setNumPages] = useState(null); // State to track the number of pages in the PDF
+  const [loading, setLoading] = useState(false); // State for loading indicator
 
   const onFilesSelected = (files) => {
     const newFiles = Array.from(files).map((file) => ({
@@ -91,6 +84,7 @@ const Uploading = () => {
 
   const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages); // Set the total number of pages in the PDF
+    setLoading(false); // Hide loader once PDF is loaded
   };
 
   return (
@@ -124,11 +118,13 @@ const Uploading = () => {
               >
                 Close Preview
               </button>
+
               <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
                 {/* PDF Preview Section: Render all pages of the merged PDF */}
                 <Document
                   file={mergedPDFUrl}
                   onLoadSuccess={onDocumentLoadSuccess}
+                  onLoadStart={() => setLoading(true)} // Show loader when starting to load
                 >
                   {Array.from(new Array(numPages), (el, index) => (
                     <Page
@@ -165,6 +161,8 @@ const Uploading = () => {
                 Preview
               </button>
             </>
+          ) : loading ? (
+            <Loader />
           ) : (
             <>
               <div className="flex items-center sm:mt-4 lg:mt-0">
