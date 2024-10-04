@@ -25,7 +25,7 @@ import merge from "../../public/assets/merge.svg";
 import merge1 from "../../public/assets/merge1.svg";
 import protect1 from "../../public/assets/protect1.svg";
 import protect2 from "../../public/assets/protect2.svg";
-import remove from "../../public/assets/vector.svg";
+import remove from "../../public/assets/Vector.svg";
 
 function Tools() {
   return (
