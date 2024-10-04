@@ -23,7 +23,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="sticky w-full bg-white lg:py-5 md:py-3 shadow z-50">
+      <div className="sticky w-full bg-white lg:py-5 md:py-3 md:shadow-none shadow z-50">
         <div className="2xl:w-[1280px] lg:w-[1150px] md:w-[800px] md:px-1 p-2 mx-auto flex items-center justify-between font-medium">
           {/* Logo */}
           <div className="md:w-38">

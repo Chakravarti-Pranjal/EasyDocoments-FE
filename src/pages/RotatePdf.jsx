@@ -9,9 +9,7 @@ import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import UploadFile from "../components/UploadFile";
 
 const RotatePDF = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0); // Scroll to top on mount
-  }, []);
+  window.scrollTo(0, 0); // Scroll to top on mount
 
   const [file, setfile] = useState([]);
   const [fileDataURL, setFileDataURL] = useState(null);
@@ -21,6 +19,14 @@ const RotatePDF = () => {
   const [hoveredPageIndex, setHoveredPageIndex] = useState(null);
   const [preview, setPreview] = useState(null);
   const [showApply, setShowApply] = useState(false);
+  const [angle, setAngle] = useState([]);
+
+  useEffect(() => {
+    // Ensure the angle state only updates if rotationAngles contain non-zero values
+    if (rotationAngles.some((angle) => angle !== 0)) {
+      setAngle(rotationAngles);
+    }
+  }, [rotationAngles]);
 
   const handleFileSelected = (files) => {
     if (files.length > 1) {
@@ -89,7 +95,7 @@ const RotatePDF = () => {
 
       // Apply rotation to each page
       pages.forEach((page, index) => {
-        const rotationAngle = rotationAngles[index];
+        const rotationAngle = angle[index];
         if (rotationAngle !== 0) {
           page.setRotation(degrees(rotationAngle));
         }
@@ -118,7 +124,9 @@ const RotatePDF = () => {
       // Apply rotation to each page
       pages.forEach((page, index) => {
         const rotationAngle = rotationAngles[index];
-        if (rotationAngle !== 0) {
+        if (rotationAngle == 0) {
+          page.setRotation(degrees(angle[index]));
+        } else {
           page.setRotation(degrees(rotationAngle));
         }
       });
@@ -135,7 +143,8 @@ const RotatePDF = () => {
       toastr.error("Failed to generate preview.", "Error");
     }
   };
-
+  console.log(rotationAngles);
+  console.log(angle);
   return (
     <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full min-h-[600px]">
       {file.length < 1 ? (
