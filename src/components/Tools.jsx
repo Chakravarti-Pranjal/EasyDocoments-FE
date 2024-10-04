@@ -19,7 +19,7 @@ import rotate2 from "../../public/assets/rotate2.svg";
 import pdf2html from "../../public/assets/p2hl.svg";
 import pdf2html1 from "../../public/assets/pdfTohtml.svg";
 import word2pdf from "../../public/assets/w2p.svg";
-import AddPageNum1 from "../../public/assets/addPageNum.svg";
+import AddPageNum from "../../public/assets/addPageNum.svg";
 import AddPageNum2 from "../../public/assets/adPageNum2.svg";
 import img2pdf from "../../public/assets/img2pdf.svg";
 import merge from "../../public/assets/merge.svg";
@@ -334,7 +334,7 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
               />
               <img
-                src={AddPageNum1}
+                src={AddPageNum}
                 alt="image to pdf icon on hover"
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
