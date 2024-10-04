@@ -19,6 +19,7 @@ function Addpagenumber() {
   const [fileDataURL, setFileDataURL] = useState(null);
   const [numPages, setNumPages] = useState(null);
   const [location, setLocation] = useState("bottom-right");
+  const [pageNumberFormat, setPageNumberFormat] = useState("page-of-total"); // Added page number format state
   const navigate = useNavigate();
 
   const handleFileSelected = (selectedFile) => {
@@ -36,6 +37,10 @@ function Addpagenumber() {
     let x = 0;
     let y = 0;
     switch (location) {
+      case "center":
+        x = width / 2 - 20;
+        y = 30;
+        break;
       case "top-left":
         x = 20;
         y = height - 30;
@@ -49,6 +54,7 @@ function Addpagenumber() {
         y = 30;
         break;
       case "bottom-right":
+
       default:
         x = width - 80;
         y = 30;
@@ -83,7 +89,14 @@ function Addpagenumber() {
           const { width, height } = page.getSize();
           const { x, y } = getPageNumberCoordinates(page, width, height);
 
-          page.drawText(`Page ${i + 1} of ${totalPages}`, {
+          // Determine the page numbering format
+          const pageNumberText =
+            pageNumberFormat === "page-of-total"
+              ? `Page ${i + 1} of ${totalPages}`
+              : `${i + 1}`; // Simple page number
+
+          // Add the page number text to the page
+          page.drawText(pageNumberText, {
             x,
             y,
             size: fontSize,
@@ -118,7 +131,7 @@ function Addpagenumber() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-[#F5F5F5]  min-h-screen">
+    <div className="flex flex-col items-center justify-center bg-[#F5F5F5] min-h-screen">
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <Loader />
@@ -126,47 +139,60 @@ function Addpagenumber() {
       )}
 
       {!file ? (
-        <div className="w-full  py-10 ">
-          <div className="w-full py-10">
-            <div className="mx-auto text-center mb-10">
-              <h2 className="text-5xl font-bold text-[#3F3F3F]">
-                Add Page Number in your pdf
-              </h2>
-              <p className="leading-8 mt-9 text-lg">
-                Preview your PDF and add page numbers for download.
-              </p>
-            </div>
-            <ValidatedFileInput
-              onFilesSelected={handleFileSelected}
-              onClick={window.scrollTo(0, 0)}
-              useIcon={false}
-            />
+        <div className="w-full py-10">
+          <div className="mx-auto text-center mb-10">
+            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+              Add Page Number in your pdf
+            </h2>
+            <p className="leading-8 mt-9 text-lg">
+              Preview your PDF and add page numbers for download.
+            </p>
           </div>
+          <ValidatedFileInput
+            onFilesSelected={handleFileSelected}
+            onClick={window.scrollTo(0, 0)}
+            useIcon={false}
+          />
         </div>
       ) : (
-        <div className="w-full flex flex-col items-center sm:mb-[150px] mb-[35px] mt-4 relative  left-11">
-          <div className="relative right-60 top-[41px]  rounded-full ml-24">
-            <label htmlFor="location" className=" "></label>
+        <div className="w-full flex flex-col items-center mt-4">
+          <div className=" rounded-full ml-24 relative top-11  left-[-250px]">
+            <label htmlFor="location">Position:</label>
             <select
               id="location"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="text-[#8E98A8] items-center  font-semibold py-[0.75rem] px-3 rounded-full  cursor-pointer border border-gray-300 text-sm"
+              className="text-[#8E98A8] items-center font-semibold py-[0.75rem] px-3 rounded-full cursor-pointer border border-gray-300 text-sm outline-none"
             >
               <option value="top-left">Top-Left</option>
               <option value="top-right">Top-Right</option>
               <option value="bottom-left">Bottom-Left</option>
               <option value="bottom-right">Bottom-Right</option>
+              <option value="center">Center</option>
+            </select>
+          </div>
+
+          <div className="rounded-full ml-24 mt-4 relative top-[-17px] left-[-40px]">
+            <label htmlFor="pageNumberFormat">Format:</label>
+            <select
+              id="pageNumberFormat"
+              value={pageNumberFormat}
+              onChange={(e) => setPageNumberFormat(e.target.value)}
+              className="text-[#8E98A8] items-center font-semibold py-3 px-3 rounded-full cursor-pointer border border-gray-300 text-sm outline-none"
+            >
+              <option value="page-of-total">Page X of N</option>
+              <option value="simple-number">p(n)</option>
             </select>
           </div>
 
           <button
             onClick={addPageNumbersAndNavigate}
-            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-16 rounded-full "
+            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-16  rounded-full relative bottom-[58px] left-56"
           >
             Apply
           </button>
-          <div className="w-full flex flex-wrap justify-center mb-4 mt-7  mr-16">
+
+          <div className="w-full flex flex-wrap justify-center mb-4 mt-7">
             {fileDataURL && (
               <Document
                 file={fileDataURL}

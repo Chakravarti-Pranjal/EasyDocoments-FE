@@ -21,6 +21,8 @@ import DownloadPage from "./pages/Downloadhtml";
 import Addpagenumber from "./pages/Addpagenumber";
 import AddSuccess from "./pages/Addsuccess";
 import ProtectPdf from "./pages/ProtectPdf";
+import RemovePage from "./pages/RemovePage";
+import Removedownlad from "./pages/Removedownlad";
 
 const App = () => {
   return (
@@ -48,6 +50,8 @@ const App = () => {
           <Route path="/htmldownload" element={<DownloadPage />} />
           <Route path="/add" element={<Addpagenumber />} />
           <Route path="/add-download" element={<AddSuccess />} />
+          <Route path="/remove" element={<RemovePage />} />
+          <Route path="/Removedownload" element={<Removedownlad />} />
         </Routes>
         <Footer />
       </BrowserRouter>

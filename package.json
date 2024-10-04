@@ -23,6 +23,7 @@
     "dnd-kit": "^0.0.2",
     "download": "^8.0.0",
     "downloadjs": "^1.4.7",
+    "file-saver": "^2.0.5",
     "js": "^0.1.0",
     "jspdf": "^2.5.2",
     "jszip": "^3.10.1",
