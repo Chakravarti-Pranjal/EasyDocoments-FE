@@ -28,10 +28,10 @@ const ImageToPdf = () => {
   }, []);
 
   const handleFilesSelected = (files) => {
-    if (images.length + files.length > 5) {
-      toastr.warning("You can only select up to 5 images.", "Warning");
-      return;
-    }
+    // if (images.length + files.length > 5) {
+    //   toastr.warning("You can only select up to 5 images.", "Warning");
+    //   return;
+    // }
 
     const newFiles = Array.from(files).map((file) => ({
       file,
@@ -208,7 +208,7 @@ const ImageToPdf = () => {
                         </Draggable>
                       ))}
                       {provided.placeholder}
-                      {images.length < 5 && (
+                      {images.length && (
                         <div className="mb-8 mx-2 flex items-center justify-center sm:w-[250px] w-[280px]">
                           <UploadImage
                             onFilesSelected={handleFilesSelected}

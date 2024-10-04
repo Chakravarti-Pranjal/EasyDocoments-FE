@@ -25,6 +25,7 @@ import merge from "../../public/assets/merge.svg";
 import merge1 from "../../public/assets/merge1.svg";
 import protect1 from "../../public/assets/protect1.svg";
 import protect2 from "../../public/assets/protect2.svg";
+import remove from "../../public/assets/vector.svg";
 
 function Tools() {
   return (
@@ -344,6 +345,23 @@ function Tools() {
             <p className="text-[#3F3F3F] text-[14px]">
               Easily add page numbers <br /> to your PDFs, customize <br />{" "}
               placement and style.
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        <NavLink to="/remove">
+          <div className="bg-[#CC16AB26] rounded-2xl px-4 py-10 hover:border-[#CC16AB26] border-2 border-transparent hover:border-2">
+            <img
+              src={remove}
+              alt="image to pdf icon"
+              className="mx-auto w-[60px] h-[60px] mb-2"
+            />
+            <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
+              Remove Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Combine multiple files <br /> Into one seamless PDF on <br /> the
+              go
             </p>{" "}
           </div>
         </NavLink>
