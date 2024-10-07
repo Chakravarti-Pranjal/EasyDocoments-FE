@@ -66,7 +66,7 @@ function SuccessPage() {
             {showPreview ? "Closed" : "Preview"}
           </button>
           {showPreview && file && (
-            <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-col items-center gap-3 overflow-y-scroll h-[700px]">
               <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
                 {/* Loop through all pages and render them */}
                 {Array.from(new Array(numPages), (el, index) => (

@@ -63,7 +63,7 @@ function DownloadPage() {
         </button>
 
         {/* Preview Section for Uploaded PDF */}
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center h-[700px] overflow-y-scroll ">
           {showPreview && pdfFile && (
             <div className="flex flex-col items-center">
               <Document file={pdfFile} onLoadSuccess={onDocumentLoadSuccess}>

@@ -18,7 +18,6 @@ import rotate from "../../public/assets/rotate.svg";
 import rotate2 from "../../public/assets/rotate2.svg";
 import pdf2html from "../../public/assets/p2hl.svg";
 import pdf2html1 from "../../public/assets/pdfTohtml.svg";
-import word2pdf from "../../public/assets/w2p.svg";
 import AddPageNum from "../../public/assets/addPagenum.svg";
 import AddPageNum2 from "../../public/assets/adPageNum2.svg";
 import merge from "../../public/assets/merge.svg";
@@ -26,6 +25,9 @@ import merge1 from "../../public/assets/merge1.svg";
 import protect1 from "../../public/assets/protect1.svg";
 import protect2 from "../../public/assets/protect2.svg";
 import remove from "../../public/assets/Vector.svg";
+import remove2 from "../../public/assets/remove2.svg";
+import pdf2word1 from "../../public/assets/pdf2word1.svg";
+import pdf2word2 from "../../public/assets/pdf2word2.svg";
 
 function Tools() {
   return (
@@ -61,32 +63,6 @@ function Tools() {
               Combine multiple PDFs <br /> into one seamless PDF <br /> on the
               go.
             </p>
-          </div>
-        </NavLink>
-
-        {/* Rotate Pdf */}
-        <NavLink to="/rotate">
-          {" "}
-          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-              <img
-                src={rotate}
-                alt="image to pdf icon"
-                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-              />
-              <img
-                src={rotate2}
-                alt="image to pdf icon on hover"
-                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-105 opacity-0 group-hover:rounded-none group-hover:opacity-100"
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Rotate Pdf
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Rotate your PDF pages <br /> to the correct orientation <br />{" "}
-              quickly and easily.
-            </p>{" "}
           </div>
         </NavLink>
 
@@ -139,6 +115,57 @@ function Tools() {
           </div>
         </NavLink>
 
+        {/*  PDF to Doc */}
+        <NavLink to="/pdf">
+          <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={pdf2word1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={pdf2word2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              PDF to Doc
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Convert PDFs to Word <br /> documents, editable in <br /> just a
+              few clicks.
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        {/* Rotate Pdf */}
+        <NavLink to="/rotate">
+          {" "}
+          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={rotate}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={rotate2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-105 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Rotate Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Rotate your PDF pages <br /> to the correct orientation <br />{" "}
+              quickly and easily.
+            </p>{" "}
+          </div>
+        </NavLink>
+
         {/* Protect Pdf */}
         <NavLink to="/protect">
           <div className="bg-[#059C9C33]  rounded-2xl px-4 py-10 hover:border-[#059C9C33] border-2 border-transparent hover:border-2 ">
@@ -164,31 +191,6 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/* Add Blank Page */}
-        <NavLink to="/add-blank-page">
-          <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-              <img
-                src={addPage}
-                alt="image to pdf icon"
-                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
-              />
-              <img
-                src={addPage2}
-                alt="image to pdf icon on hover"
-                className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Add Blank Page
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Quickly add blank pages <br /> to your PDFs, insert them <br />{" "}
-              anywhere effortlessly.
-            </p>{" "}
-          </div>
-        </NavLink>
-
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
           <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
@@ -210,6 +212,56 @@ function Tools() {
             <p className="text-[#3F3F3F] text-[14px]">
               Easily reorder pages in <br /> your PDFs, organize them <br />{" "}
               just the way you need.
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        {/* remove page */}
+        <NavLink to="/remove">
+          <div className="bg-[#CC16AB26] rounded-2xl px-4 py-10 hover:border-[#CC16AB26] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={remove}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={remove2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
+              Remove Page
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Remove unwanted <br /> pages from your PDF <br /> seamlessly on
+              the go.
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        {/* Add Blank Page */}
+        <NavLink to="/add-blank-page">
+          <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={addPage}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={addPage2}
+                alt="image to pdf icon on hover"
+                className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Add Blank Page
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Quickly add blank pages <br /> to your PDFs, insert them <br />{" "}
+              anywhere effortlessly.
             </p>{" "}
           </div>
         </NavLink>
@@ -307,24 +359,6 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/*  PDF to Doc */}
-        <NavLink to="/pdf">
-          <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
-            <img
-              src={word2pdf}
-              alt="image to pdf icon"
-              className="mx-auto w-[60px] h-[60px] mb-2"
-            />
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              PDF to Doc
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Convert PDFs to Word <br /> documents, editable in <br /> just a
-              few clicks.
-            </p>{" "}
-          </div>
-        </NavLink>
-
         {/* add page number */}
         <NavLink to="/add">
           <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
@@ -346,23 +380,6 @@ function Tools() {
             <p className="text-[#3F3F3F] text-[14px]">
               Easily add page numbers <br /> to your PDFs, customize <br />{" "}
               placement and style.
-            </p>{" "}
-          </div>
-        </NavLink>
-
-        <NavLink to="/remove">
-          <div className="bg-[#CC16AB26] rounded-2xl px-4 py-10 hover:border-[#CC16AB26] border-2 border-transparent hover:border-2">
-            <img
-              src={remove}
-              alt="image to pdf icon"
-              className="mx-auto w-[60px] h-[60px] mb-2"
-            />
-            <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
-              Remove Pdf
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Combine multiple files <br /> Into one seamless PDF on <br /> the
-              go
             </p>{" "}
           </div>
         </NavLink>

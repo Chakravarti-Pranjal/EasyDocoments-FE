@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { PDFDocument } from "pdf-lib";
 import UploadFile from "../components/UploadFile";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import toastr from "toastr";
+import { CiCirclePlus } from "react-icons/ci";
+
 import DraggablePage from "../components/Draggble";
-import { Document, Page, pdfjs } from "react-pdf";
+import { Document, Page } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
-import { Navigate } from "react-router-dom";
-
-// Set up pdfjs worker
-// pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
 const AddBlankPage = () => {
   const { state } = useLocation();
@@ -22,8 +20,6 @@ const AddBlankPage = () => {
   const [isBlankPageAdded, setIsBlankPageAdded] = useState(false);
   const [pageSize, setPageSize] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
-
-  const navigate = useNavigate();
 
   const [showApply, setShowApply] = useState(false);
 
@@ -197,7 +193,7 @@ const AddBlankPage = () => {
           >
             Close Preview
           </button>
-          <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+          <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
             <Document
               file={modifiedPdfUrl}
               onLoadSuccess={onDocumentLoadSuccess}
@@ -272,11 +268,13 @@ const AddBlankPage = () => {
           <div className="flex flex-col flex-wrap  text-center min-h-[450px]">
             <div className="p-4 flex flex-wrap justify-center">
               {modifiedPdfUrl && pages.length > 0 && (
-                <DraggablePage
-                  fileDataURL={modifiedPdfUrl}
-                  pages={pages}
-                  setPages={setPages}
-                />
+                <>
+                  <DraggablePage
+                    fileDataURL={modifiedPdfUrl}
+                    pages={pages}
+                    setPages={setPages}
+                  />
+                </>
               )}
             </div>
           </div>

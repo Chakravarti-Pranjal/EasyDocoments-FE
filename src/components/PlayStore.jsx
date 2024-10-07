@@ -56,22 +56,22 @@ const PlayStore = () => {
             />
           </div>
           <p className="mt-4 lg:mt-10 mb-4">Download Reviews</p>
-          <div className="bg-white rounded-2xl py-4 px-5 flex gap-5 items-center">
+          <div className="bg-white rounded-2xl py-4 md:px-5 px-2 flex gap-5 items-center">
             <p className="text-[#3F8F8F] bg-[#BAE2E2] rounded-full flex justify-center items-center text-xl md:text-5xl w-10 h-10 md:w-20 md:h-20 ">
               S
             </p>
 
             <div>
-              <p className="text-sm md:text-base">
+              <p className="text-xs md:text-base">
                 The PDF Tools App is a lifesaver!
               </p>
               <span className="flex gap-3 items-center">
                 <img src={stars} alt="stars" />
-                <p className="text-[#727171] text-xs md:text-sm">
+                <p className="text-[#727171] text-[10px] md:text-sm">
                   August 15, 2024
                 </p>
               </span>
-              <p className="text-[#727171] mt-2 text-xs md:text-sm">
+              <p className="text-[#727171] mt-2 text-[10px] md:text-sm">
                 An incredibly convenient and user-friendly app that handles all
                 my PDF needs
               </p>

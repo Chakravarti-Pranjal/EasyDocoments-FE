@@ -72,7 +72,7 @@ function Removedownlad() {
             {showPreview ? "Close Preview" : "Preview"}
           </button>
           {showPreview && pdfFile && (
-            <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-col items-center gap-3 h-[700px] overflow-y-scroll">
               <Document
                 file={pdfFile} // Use the blob URL for the Document component
                 onLoadSuccess={onDocumentLoadSuccess}
