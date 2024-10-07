@@ -65,7 +65,7 @@ function AddSuccess() {
         </button>
 
         {showPreview && (
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center h-[700px] overflow-y-scroll">
             <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
               {Array.from(new Array(numPages), (el, index) => (
                 <Page

@@ -184,7 +184,7 @@ const ProtectPdf = () => {
               >
                 Close Preview
               </button>
-              <div className=" w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
                 <Document
                   file={downloadUrl}
                   onLoadSuccess={onDocumentLoadSuccess}

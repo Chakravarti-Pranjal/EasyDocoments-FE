@@ -24,11 +24,13 @@ const Faq = () => {
         id="faq"
         name="faq"
       >
-        <div className="bg-[#F9FFFF]  md:pt-48 py-10 h-[450px] ">
-          <h2 className="text-5xl font-bold">Frequently asked questions</h2>
-          <p className="text-[#727171] pt-5 text-xl">
-            Explore common questions about Easy Docoments, from <br /> file
-            uploads to features.
+        <div className="bg-[#F9FFFF]  md:pt-48 py-10 md:h-[450px] ">
+          <h2 className="md:text-5xl font-bold text-4xl">
+            Frequently asked questions
+          </h2>
+          <p className="text-[#727171] pt-5 md:text-xl md:px-0 px-5">
+            Explore common questions about Easy Docoments, from{" "}
+            <br className="md:block hidden" /> file uploads to features.
           </p>
         </div>
         <div className="lg:w-[1100px] mx-auto pb-10 ">
@@ -64,7 +66,7 @@ const Faq = () => {
                       <div className="px-5 text-[#727171] ">
                         <img
                           src={icon}
-                          className="bg-[#117EAE0D] p-2 rounded-xl "
+                          className="bg-[#117EAE0D] md:p-2 p-1 rounded-xl "
                         />
                       </div>
                       {item.question}
@@ -72,9 +74,9 @@ const Faq = () => {
 
                     <span className="ml-2   text-[#117fae69] p-1 rounded-full bg-[#117EAE0D] hover:text-[#117faeec] font-[inter]">
                       {openIndex === index ? (
-                        <FaChevronUp className=" bg-[#117fae02] p-2 w-10 h-10 " />
+                        <FaChevronUp className=" bg-[#117fae02] md:p-2 md:w-10 md:h-10 " />
                       ) : (
-                        <FaChevronDown className=" bg-[#117fae04] p-2 w-10 h-10 " />
+                        <FaChevronDown className=" bg-[#117fae04] md:p-2 md:w-10 md:h-10 " />
                       )}
                     </span>
                   </div>

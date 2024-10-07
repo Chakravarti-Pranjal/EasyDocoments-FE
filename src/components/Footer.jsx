@@ -28,6 +28,7 @@ const Footer = () => {
                 <NavLink
                   to="https://play.google.com/store/apps/details?id=com.pando.easydocuments&hl=en"
                   className="flex flex-col justify-center items-center"
+                  target="_blank"
                 >
                   <p className="text-sm">Download App</p>
                   <img src={playStore} alt="" className="w-48" />

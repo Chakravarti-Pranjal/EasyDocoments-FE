@@ -61,7 +61,7 @@ const DownloadPreview = () => {
         </button>
 
         {showPreview && (
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center h-[700px] overflow-y-scroll">
             <Document
               file={file}
               onLoadSuccess={onDocumentLoadSuccess}

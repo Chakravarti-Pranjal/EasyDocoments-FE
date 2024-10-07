@@ -43,11 +43,11 @@ const ReorderPdf = () => {
         return;
       }
 
-      if (numPages > 10) {
-        toastr.error("Selected PDF has more than 10 pages.");
-        resetState();
-        return;
-      }
+      // if (numPages > 10) {
+      //   toastr.error("Selected PDF has more than 10 pages.");
+      //   resetState();
+      //   return;
+      // }
 
       setNumPages(numPages);
 
@@ -155,7 +155,7 @@ const ReorderPdf = () => {
           >
             Close Preview
           </button>
-          <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+          <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
             {/* PDF Preview Section: Render all pages of the merged PDF */}
             <Document file={downloadUrl} onLoadSuccess={onDocumentLoadSuccess}>
               {Array.from(new Array(numPages), (el, index) => (

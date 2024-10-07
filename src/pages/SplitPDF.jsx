@@ -7,8 +7,6 @@ import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import { useLocation } from "react-router-dom";
 
-// pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
-
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 toastr.options = {
@@ -33,7 +31,6 @@ export const SplitPDF = () => {
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [active, setActive] = useState("split");
   const [showPreview, setShowPreview] = useState();
-  // Use this for preview
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -245,8 +242,6 @@ export const SplitPDF = () => {
     }
   };
 
-  console.log(zipUrl);
-
   return (
     <>
       {selectedFiles.length < 1 ? (
@@ -323,6 +318,26 @@ export const SplitPDF = () => {
 
                 {active === "split" && (
                   <>
+                    <div className="flex items-center justify-center mb-8">
+                      <div className="mx-auto  border-2 border-gray-400 rounded-full py-3 text-lg">
+                        <span
+                          onClick={() => setActive("split")}
+                          className={`px-6 border-r border-gray-500 py-4 rounded-tl-full rounded-bl-full cursor-pointer ${
+                            active === "split" ? "text-[#42b7bb] " : "bg-white"
+                          }`}
+                        >
+                          Custom
+                        </span>
+                        <span
+                          onClick={() => setActive("fixed")}
+                          className={`px-8 py-4  rounded-tr-full rounded-br-full cursor-pointer ${
+                            active === "fixed" ? "text-[#42b7bb]  " : ""
+                          }`}
+                        >
+                          Fixed
+                        </span>
+                      </div>
+                    </div>
                     {/* Split PDF Options Section */}
                     <div className="p-4 font-Poppins flex flex-col items-center justify-center">
                       {ranges.map((range, index) => (

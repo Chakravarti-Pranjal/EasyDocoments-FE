@@ -28,7 +28,8 @@ const RemovePage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  });
+  }, [pdfDoc]);
+
   useEffect(() => {
     const loadPdf = async () => {
       if (file) {
@@ -50,6 +51,11 @@ const RemovePage = () => {
 
   const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages);
+    if (numPages === 1) {
+      toastr.error("PDF must contain more than 1 page.");
+      setFile(null);
+      setFileDataURL(null);
+    }
     setCheckedPages(new Set());
   };
 
