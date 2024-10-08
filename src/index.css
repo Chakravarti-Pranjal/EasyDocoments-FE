@@ -8,7 +8,8 @@
   font-family: "Inter", sans-serif;
 }
 
-body {
+body,
+html {
   overflow-x: hidden;
 }
 

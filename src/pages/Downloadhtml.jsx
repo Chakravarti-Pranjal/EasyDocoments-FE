@@ -59,22 +59,35 @@ function DownloadPage() {
               : "bg-[#059C9C30] hover:bg-[#30aab1] border-[#117fae1e]"
           }`}
         >
-          {showPreview ? "Closed" : "Preview"}
+          {showPreview ? "Close" : "Preview"}
         </button>
 
-        {/* Preview Section for Uploaded PDF */}
-        <div className="flex flex-col items-center h-[700px] overflow-y-scroll ">
-          {showPreview && pdfFile && (
-            <div className="flex flex-col items-center">
-              <Document file={pdfFile} onLoadSuccess={onDocumentLoadSuccess}>
-                {Array.from(new Array(numPages), (el, index) => (
-                  <Page
-                    key={`page_${index + 1}`}
-                    pageNumber={index + 1}
-                    width={600}
-                  />
-                ))}
-              </Document>
+        {/* Preview Section */}
+        <div className="flex flex-col items-center   ">
+          {showPreview && (
+            <div className="flex flex-col items-center lg:w-[50vw] w-full mx-10  bg-white md:mx-auto h-[700px]  overflow-y-scroll p-5">
+              {/* Render HTML content if available */}
+              {htmlContent ? (
+                <div
+                  className="html-preview p-4"
+                  dangerouslySetInnerHTML={{ __html: htmlContent }}
+                />
+              ) : (
+                pdfFile && (
+                  <Document
+                    file={pdfFile}
+                    onLoadSuccess={onDocumentLoadSuccess}
+                  >
+                    {Array.from(new Array(numPages), (el, index) => (
+                      <Page
+                        key={`page_${index + 1}`}
+                        pageNumber={index + 1}
+                        width={600}
+                      />
+                    ))}
+                  </Document>
+                )
+              )}
             </div>
           )}
         </div>

@@ -255,7 +255,7 @@ const AddBlankPage = () => {
           {showApply ? (
             <button
               onClick={() => setIsBlankPageAdded(true)}
-              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-[6.5rem] rounded-full my-8 shadow-md transition duration-300"
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-[6.5rem] rounded-full mb-8 mt-5 shadow-md transition duration-300"
             >
               Apply
             </button>
