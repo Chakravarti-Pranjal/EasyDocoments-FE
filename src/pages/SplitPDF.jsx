@@ -30,7 +30,9 @@ export const SplitPDF = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [active, setActive] = useState("split");
+  const [subActive, setSubActive] = useState("custom");
   const [showPreview, setShowPreview] = useState();
+  const [userInput, setUserInput] = useState(1);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -146,37 +148,59 @@ export const SplitPDF = () => {
 
           if (active === "split") {
             // Split PDF according to ranges
-            for (const [index, range] of ranges.entries()) {
-              const fromValue = parseInt(range.from);
-              const toValue = parseInt(range.to);
+            if (subActive === "custom") {
+              for (const [index, range] of ranges.entries()) {
+                const fromValue = parseInt(range.from);
+                const toValue = parseInt(range.to);
 
-              const newPdfDoc = await PDFDocument.create();
-              for (let i = fromValue - 1; i < toValue; i++) {
-                const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
-                newPdfDoc.addPage(copiedPage);
-                pageTracker[i] = true;
+                const newPdfDoc = await PDFDocument.create();
+                for (let i = fromValue - 1; i < toValue; i++) {
+                  const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
+                  newPdfDoc.addPage(copiedPage);
+                  pageTracker[i] = true;
+                }
+
+                const pdfBytes = await newPdfDoc.save();
+                zip.file(`split_${index + 1}.pdf`, pdfBytes);
               }
 
-              const pdfBytes = await newPdfDoc.save();
-              zip.file(`split_${index + 1}.pdf`, pdfBytes);
-            }
+              // Handle non-mentioned pages
+              const nonMentionedPages = pageTracker
+                .map((included, index) => (!included ? index + 1 : null))
+                .filter((page) => page !== null);
 
-            // Handle non-mentioned pages
-            const nonMentionedPages = pageTracker
-              .map((included, index) => (!included ? index + 1 : null))
-              .filter((page) => page !== null);
+              if (nonMentionedPages.length > 0) {
+                const newPdfDoc = await PDFDocument.create();
+                for (const pageIndex of nonMentionedPages) {
+                  const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [
+                    pageIndex - 1,
+                  ]);
+                  newPdfDoc.addPage(copiedPage);
+                }
 
-            if (nonMentionedPages.length > 0) {
-              const newPdfDoc = await PDFDocument.create();
-              for (const pageIndex of nonMentionedPages) {
-                const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [
-                  pageIndex - 1,
-                ]);
-                newPdfDoc.addPage(copiedPage);
+                const pdfBytes = await newPdfDoc.save();
+                zip.file("non_mentioned_pages.pdf", pdfBytes);
               }
+            } else if (subActive === "fixed") {
+              const pagesPerPdf = Number(userInput);
+              const totalPages = numPages;
+              const numPdfs = Math.ceil(totalPages / pagesPerPdf);
 
-              const pdfBytes = await newPdfDoc.save();
-              zip.file("non_mentioned_pages.pdf", pdfBytes);
+              for (let i = 0; i < numPdfs; i++) {
+                const newPdfDoc = await PDFDocument.create();
+                const start = i * pagesPerPdf; // Starting index for the current PDF
+                const end = Math.min(start + pagesPerPdf, totalPages); // Ending index (exclusive)
+
+                for (let j = start; j < end; j++) {
+                  const [page] = await newPdfDoc.copyPages(pdfDoc, [j]);
+                  if (page) {
+                    newPdfDoc.addPage(page);
+                  }
+                }
+
+                const newPdfBytes = await newPdfDoc.save();
+                zip.file(`part_${i + 1}.pdf`, newPdfBytes); // Save the split PDF with a sequential name
+              }
             }
           } else if (active === "extract") {
             // Extract each page as a single PDF
@@ -321,17 +345,21 @@ export const SplitPDF = () => {
                     <div className="flex items-center justify-center mb-8">
                       <div className="mx-auto  border-2 border-gray-400 rounded-full py-3 text-lg">
                         <span
-                          onClick={() => setActive("split")}
+                          onClick={() => setSubActive("custom")}
                           className={`px-6 border-r border-gray-500 py-4 rounded-tl-full rounded-bl-full cursor-pointer ${
-                            active === "split" ? "text-[#42b7bb] " : "bg-white"
+                            subActive === "custom"
+                              ? "text-[#42b7bb] "
+                              : "bg-white"
                           }`}
                         >
                           Custom
                         </span>
                         <span
-                          onClick={() => setActive("fixed")}
+                          onClick={() => setSubActive("fixed")}
                           className={`px-8 py-4  rounded-tr-full rounded-br-full cursor-pointer ${
-                            active === "fixed" ? "text-[#42b7bb]  " : ""
+                            subActive === "fixed"
+                              ? "text-[#42b7bb]  "
+                              : "bg-white"
                           }`}
                         >
                           Fixed
@@ -339,78 +367,121 @@ export const SplitPDF = () => {
                       </div>
                     </div>
                     {/* Split PDF Options Section */}
-                    <div className="p-4 font-Poppins flex flex-col items-center justify-center">
-                      {ranges.map((range, index) => (
-                        <div
-                          key={index}
-                          className="mb-4 flex flex-col md:flex-row gap-4 items-center"
-                        >
-                          <div className="flex justify-center items-center gap-1">
-                            <p className="block font-Poppins">
-                              {" "}
-                              Select Range {index + 1}
-                            </p>
+                    {subActive === "custom" && (
+                      <div className="p-4 font-Poppins flex flex-col items-center justify-center">
+                        {ranges.map((range, index) => (
+                          <div
+                            key={index}
+                            className="mb-4 flex flex-col md:flex-row gap-4 items-center"
+                          >
+                            <div className="flex justify-center items-center gap-1">
+                              <p className="block font-Poppins">
+                                {" "}
+                                Select Range {index + 1}
+                              </p>
+                            </div>
+                            <div className="flex items-center border-2 border-[#117EAE] rounded-xl p-2 w-[230px] sm:w-fit ">
+                              <span className="ml-2">From Page</span>
+                              <hr className="rotate-90 border-[1px] border-[#117EAE] w-[60px]" />
+                              <input
+                                type="number"
+                                value={range.from}
+                                onChange={(e) =>
+                                  handleRangeChange(
+                                    index,
+                                    "from",
+                                    e.target.value
+                                  )
+                                }
+                                className="border-none p-2 w-16 text-center bg-[#F5F5F5]"
+                                min="1"
+                                max={numPages - 1}
+                                required
+                                disabled={pdfSplit} // Disable input if PDF is split
+                              />
+                            </div>
+
+                            <div className="flex items-center border-2 border-[#117EAE] rounded-xl p-2 w-[230px] sm:w-fit ">
+                              <span className="ml-2">to</span>
+                              <hr className="rotate-90 border-[1px] border-[#117EAE] w-[60px]" />
+                              <input
+                                type="number"
+                                value={range.to}
+                                onChange={(e) =>
+                                  handleRangeChange(index, "to", e.target.value)
+                                }
+                                className="border-none p-2 w-16 text-center bg-[#F5F5F5]"
+                                min="2"
+                                max={numPages}
+                                required
+                                disabled={pdfSplit} // Disable input if PDF is split
+                              />
+                            </div>
+                            <div className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE] text-[#117EAE] w-[230px] sm:w-fit">
+                              <button
+                                onClick={addRange}
+                                className="font-semibold"
+                                disabled={pdfSplit} // Disable button if PDF is split
+                              >
+                                Add Range
+                              </button>
+                            </div>
+                            <div className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  cursor-pointer bg-[#44b6bc3d] w-[230px] sm:w-fit">
+                              <button
+                                onClick={splitPDF}
+                                className="font-semibold"
+                                disabled={pdfSplit} // Disable button if PDF is split
+                              >
+                                Apply
+                              </button>
+                            </div>
                           </div>
+                        ))}
+
+                        {error && (
+                          <div className="text-red-600 font-semibold mt-4">
+                            {error}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {subActive === "fixed" && (
+                      <div className="p-4 font-Poppins flex flex-col items-center justify-center">
+                        <div className="mb-4 flex flex-col md:flex-row gap-4 items-center">
                           <div className="flex items-center border-2 border-[#117EAE] rounded-xl p-2 w-[230px] sm:w-fit ">
-                            <span className="ml-2">From Page</span>
+                            <span className="ml-2">Page Range</span>
                             <hr className="rotate-90 border-[1px] border-[#117EAE] w-[60px]" />
                             <input
                               type="number"
-                              value={range.from}
-                              onChange={(e) =>
-                                handleRangeChange(index, "from", e.target.value)
-                              }
-                              className="border-none p-2 w-16 text-center bg-[#F5F5F5]"
+                              value={userInput}
+                              onChange={(e) => setUserInput(e.target.value)} // Capture user input
+                              className="border-none p-2 w-16 text-center bg-[#F5F5F5] outline-none"
                               min="1"
-                              max={numPages - 1}
+                              max={numPages}
                               required
-                              disabled={pdfSplit} // Disable input if PDF is split
+                              disabled={pdfSplit}
                             />
                           </div>
 
-                          <div className="flex items-center border-2 border-[#117EAE] rounded-xl p-2 w-[230px] sm:w-fit ">
-                            <span className="ml-2">to</span>
-                            <hr className="rotate-90 border-[1px] border-[#117EAE] w-[60px]" />
-                            <input
-                              type="number"
-                              value={range.to}
-                              onChange={(e) =>
-                                handleRangeChange(index, "to", e.target.value)
-                              }
-                              className="border-none p-2 w-16 text-center bg-[#F5F5F5]"
-                              min="2"
-                              max={numPages}
-                              required
-                              disabled={pdfSplit} // Disable input if PDF is split
-                            />
-                          </div>
-                          <div className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE] text-[#117EAE] w-[230px] sm:w-fit">
-                            <button
-                              onClick={addRange}
-                              className="font-semibold"
-                              disabled={pdfSplit} // Disable button if PDF is split
-                            >
-                              Add Range
-                            </button>
-                          </div>
-                          <div className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  cursor-pointer bg-[#44b6bc3d] w-[230px] sm:w-fit">
+                          <div className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE] cursor-pointer bg-[#44b6bc3d] w-[230px] sm:w-fit">
                             <button
                               onClick={splitPDF}
-                              className="font-semibold"
+                              className="font-semibold outline-none"
                               disabled={pdfSplit} // Disable button if PDF is split
                             >
                               Apply
                             </button>
                           </div>
                         </div>
-                      ))}
 
-                      {error && (
-                        <div className="text-red-600 font-semibold mt-4">
-                          {error}
-                        </div>
-                      )}
-                    </div>
+                        {error && (
+                          <div className="text-red-600 font-semibold mt-4">
+                            {error}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </>
                 )}
 

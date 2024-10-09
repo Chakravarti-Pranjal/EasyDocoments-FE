@@ -3,12 +3,12 @@ import { PDFDocument } from "pdf-lib";
 import UploadFile from "../components/UploadFile";
 import { useLocation } from "react-router-dom";
 import toastr from "toastr";
-import { CiCirclePlus } from "react-icons/ci";
-
-import DraggablePage from "../components/Draggble";
+import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { Document, Page } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { GoPlusCircle } from "react-icons/go";
+import { FiMinusCircle } from "react-icons/fi";
 
 const AddBlankPage = () => {
   const { state } = useLocation();
@@ -20,7 +20,7 @@ const AddBlankPage = () => {
   const [isBlankPageAdded, setIsBlankPageAdded] = useState(false);
   const [pageSize, setPageSize] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
-
+  const [blankPageCount, setBlankPageCount] = useState(0);
   const [showApply, setShowApply] = useState(false);
 
   useEffect(() => {
@@ -79,6 +79,49 @@ const AddBlankPage = () => {
 
       toastr.success("Blank page added successfully!", "Success");
     }
+  };
+
+  const blankPage = async (pageIndex) => {
+    if (pdfDoc && pageSize) {
+      // Create a new PDF document to add pages beside the existing ones
+      const newPdfDoc = await PDFDocument.create();
+
+      // Iterate over all the pages in the existing PDF
+      const totalPages = pdfDoc.getPageCount();
+
+      for (let i = 0; i < totalPages; i++) {
+        const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
+        // Add the copied page to the new PDF
+        newPdfDoc.addPage(copiedPage);
+
+        // Only add a blank page after the page at pageIndex
+        if (i === pageIndex) {
+          newPdfDoc.addPage([pageSize.width, pageSize.height]);
+          // Increment the blank page count and add to the pages array
+          setBlankPageCount((prevCount) => prevCount + 1);
+          setPages((prevPages) => [
+            ...prevPages.slice(0, pageIndex + 1),
+            `blank_${blankPageCount + 1}`,
+            ...prevPages.slice(pageIndex + 1),
+          ]);
+        }
+      }
+
+      // Save the updated PDF with the blank page inserted
+      const pdfBytes = await newPdfDoc.save();
+      const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
+      const pdfUrl = URL.createObjectURL(pdfBlob);
+
+      setModifiedPdfUrl(pdfUrl);
+      setShowApply(true);
+      toastr.success("Blank page added successfully!", "Success");
+    }
+  };
+
+  const removeBlankPage = (index) => {
+    setBlankPageCount((prevCount) => Math.max(prevCount - 1, 0)); // Decrease the blank page count
+    setPages((prevPages) => prevPages.filter((_, i) => i !== index)); // Remove the blank page from the pages array
+    toastr.success("Blank page removed successfully!", "Success");
   };
 
   const handleDownloadPdf = async () => {
@@ -164,6 +207,18 @@ const AddBlankPage = () => {
     }
   };
 
+  const handleOnDragEnd = (result) => {
+    const { destination, source } = result;
+
+    if (!destination || destination.index === source.index) return;
+
+    const reorderedPages = Array.from(pages);
+    const [removed] = reorderedPages.splice(source.index, 1);
+    reorderedPages.splice(destination.index, 0, removed);
+
+    setPages(reorderedPages);
+  };
+
   const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages);
   };
@@ -202,12 +257,8 @@ const AddBlankPage = () => {
                 typeof page === "string" && page.startsWith("blank") ? (
                   <div
                     key={`blank_page_${index}`}
-                    className="w-full h-[800px] flex items-center justify-center border border-dashed border-gray-400 mb-4"
-                  >
-                    <p className="text-gray-500 font-semibold text-2xl">
-                      Blank Page
-                    </p>
-                  </div>
+                    className="w-full h-[800px] bg-white flex items-center justify-center border border-dashed border-gray-400 mb-4"
+                  ></div>
                 ) : (
                   <Page
                     key={`page_${index + 1}`}
@@ -268,13 +319,56 @@ const AddBlankPage = () => {
           <div className="flex flex-col flex-wrap  text-center min-h-[450px]">
             <div className="p-4 flex flex-wrap justify-center">
               {modifiedPdfUrl && pages.length > 0 && (
-                <>
-                  <DraggablePage
-                    fileDataURL={modifiedPdfUrl}
-                    pages={pages}
-                    setPages={setPages}
-                  />
-                </>
+                <DragDropContext onDragEnd={handleOnDragEnd}>
+                  <Droppable droppableId="droppable" direction="horizontal">
+                    {(provided) => (
+                      <div
+                        ref={provided.innerRef}
+                        {...provided.droppableProps}
+                        className="text-center"
+                      >
+                        <Document file={modifiedPdfUrl}>
+                          {pages.map((pageNumber, index) => (
+                            <Draggable
+                              key={pageNumber}
+                              draggableId={pageNumber.toString()}
+                              index={index}
+                            >
+                              {(provided) => (
+                                <div
+                                  ref={provided.innerRef}
+                                  {...provided.draggableProps}
+                                  {...provided.dragHandleProps}
+                                  className="m-3 p-0 border-2 border-white bg-white inline-block rounded-md cursor-pointer shadow-lg overflow-hidden w-[250px] h-[300px] relative "
+                                >
+                                  <div className="flex items-center justify-center w-full h-full">
+                                    <Page pageNumber={pageNumber} width={190} />
+                                    {typeof pageNumber === "string" &&
+                                    pageNumber.startsWith("blank") ? (
+                                      <FiMinusCircle
+                                        className="text-3xl absolute right-0 text-[#7A7A7A] cursor-pointer"
+                                        onClick={() => removeBlankPage(index)} // Remove page on click
+                                      />
+                                    ) : (
+                                      <GoPlusCircle
+                                        className="text-3xl absolute right-0 text-[#7A7A7A] cursor-pointer"
+                                        onClick={() => blankPage(index)} // Keep for adding blank pages
+                                      />
+                                    )}
+                                  </div>
+                                  <div className="absolute bottom-1 w-full text-center text-sm">
+                                    {pageNumber}
+                                  </div>
+                                </div>
+                              )}
+                            </Draggable>
+                          ))}
+                        </Document>
+                        {provided.placeholder}
+                      </div>
+                    )}
+                  </Droppable>
+                </DragDropContext>
               )}
             </div>
           </div>
