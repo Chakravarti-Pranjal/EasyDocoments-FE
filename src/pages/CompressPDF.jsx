@@ -65,11 +65,13 @@ const CompressPDF = () => {
     try {
       // Upload file for compression
       const response = await axios.post(
-        "https://feasibility.azurewebsites.net/compress-pdf/",
+        "https://api.easydocoments.com/v1/compress/pdf",
         formData,
         {
           headers: {
             "Content-Type": "multipart/form-data",
+            "api-key":
+              "V9dlnpPotY4NzJWB9cwhdLeAba1Zc4UyFlmwq9df2PrH0KquXBu9e7hJuAa5jxPR",
           },
           responseType: "blob", // Expecting a compressed PDF blob as a response
         }
@@ -132,7 +134,7 @@ const CompressPDF = () => {
               >
                 Close Preview
               </button>
-              <div className=" w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-2.5">
+              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-2.5">
                 <Document
                   file={downloadUrl}
                   onLoadSuccess={onDocumentLoadSuccess}

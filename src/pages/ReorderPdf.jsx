@@ -131,7 +131,7 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full ">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] ">
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
@@ -198,14 +198,12 @@ const ReorderPdf = () => {
             </button>
           </div>
 
-          {fileDataURL ? (
+          {fileDataURL && (
             <DraggablePage
               fileDataURL={fileDataURL} // Check here if fileDataURL is not null
               pages={pages}
               setPages={setPages}
             />
-          ) : (
-            <div className="w-full h-[350px] bg-[#efefef] py-24"></div>
           )}
         </div>
       )}
