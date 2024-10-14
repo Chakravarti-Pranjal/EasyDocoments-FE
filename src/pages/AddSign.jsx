@@ -1,11 +1,12 @@
 import ValidatedFileInput from "./ValidateFileInput";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { DndContext } from "@dnd-kit/core";
 import { pdfjs } from "react-pdf";
 import { PDFDocument } from "pdf-lib";
 import { useNavigate } from "react-router-dom";
 import DraggableImage from "./ImagePopup";
 import Loader from "../components/Loader";
+import axios from 'axios';
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
@@ -22,9 +23,14 @@ const AddSign = () => {
   const [isLoading, setIsLoading] = useState(false); // New loading state
   const [selectedImageForPopup, setSelectedImageForPopup] = useState(null);
   const [popupPageIndex, setPopupPageIndex] = useState(null);
+  const [selectedOption, setSelectedOption] = useState(null); // Track image option (original/transparent)
+  const [isImageLoading, setIsImageLoading] = useState(false);
+
   const navigate = useNavigate();
 
-  window.scrollTo(0, 0);
+useEffect(()=> {
+    window.scrollTo(0, 0);
+}, [selectedImages])
 
   const handleFileSelected = async (file) => {
     if (file) {
@@ -58,67 +64,110 @@ const AddSign = () => {
     }
   };
 
-  const handleImageSelection = (e, pageIndex) => {
-    const files = Array.from(e.target.files);
-    const invalidFiles = files.filter(
-      (file) => file.type !== "image/png" && file.type !== "image/jpg"
+const handleImageSelection = (e, pageIndex) => {
+  const files = Array.from(e.target.files);
+  const invalidFiles = files.filter((file) => file.type === "image/svg+xml");
+
+  if (invalidFiles.length > 0) {
+    alert("SVG files are not supported.");
+    return;
+  }
+
+  const newImage = {
+    src: URL.createObjectURL(files[0]), // Take the first selected image
+    key: `${files[0].name}-${Date.now()}-${Math.random()}`,
+    file: files[0], // Store the file for transparency processing
+  };
+
+  setSelectedImageForPopup(newImage);
+  setPopupPageIndex(pageIndex);
+
+  e.target.value = ""; // Reset file input
+};
+
+
+const makeImageTransparent = async (imageFile) => {
+  setIsImageLoading(true); // Start loader
+  try {
+    const img = new Image();
+    img.src = URL.createObjectURL(imageFile);
+    
+    return new Promise((resolve, reject) => {
+      img.onload = () => {
+        // Set up canvas
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+        
+        // Draw the image on canvas
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+
+        // Remove background (e.g., set white pixels to transparent)
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > 200 && data[i + 1] > 200 && data[i + 2] > 200) {
+            data[i + 3] = 0; // Set alpha to 0 (transparent)
+          }
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+        // Create a new Blob URL for the modified image
+        const blob = canvas.toDataURL("image/png");
+        resolve(blob);
+      };
+
+      img.onerror = (error) => {
+        console.error("Error loading image:", error);
+        alert("Failed to process image. Please try again.");
+        reject(error);
+      };
+    });
+  } catch (error) {
+    console.error("Error removing background:", error);
+    alert("Failed to remove background. Please try again.");
+    return null;
+  } finally {
+    setIsImageLoading(false); // Stop loader
+  }
+};
+
+const handleApplyImage = async (option) => {
+  let appliedImage = { ...selectedImageForPopup };
+
+  if (option === "transparent") {
+    const transparentImageUrl = await makeImageTransparent(
+      selectedImageForPopup.file
     );
 
-    if (invalidFiles.length > 0) {
-      setErrorMessage(alert("Please select only PNG & JPG files."));
+    if (transparentImageUrl) {
+      appliedImage.src = transparentImageUrl;
+    } else {
+      alert("Failed to apply transparent background.");
       return;
     }
+  }
 
-    const newImages = files.map((file) => ({
-      src: URL.createObjectURL(file),
-      key: `${file.name}-${Date.now()}-${Math.random()}`,
-    }));
+  // Store the final image URL
+  setSelectedImages((prevState) => ({
+    ...prevState,
+    [popupPageIndex]: [...(prevState[popupPageIndex] || []), appliedImage],
+  }));
 
-    // Set the selected image for the popup
-    setSelectedImageForPopup(newImages[0]); // Show the first image in popup
-    setPopupPageIndex(pageIndex); // Set the page index for the popup
+  setImagePositions((prevState) => ({
+    ...prevState,
+    [popupPageIndex]: [
+      ...(prevState[popupPageIndex] || []),
+      { x: 0, y: 81 },
+    ],
+  }));
 
-    // Set the image position to the top-left corner (x: 0, y: 0)
-    setSelectedImages((prevState) => ({
-      ...prevState,
-      [pageIndex]: [...(prevState[pageIndex] || []), ...newImages],
-    }));
+  setSelectedImageForPopup(null);
+  setPopupPageIndex(null);
+};
 
-    setImagePositions((prevState) => ({
-      ...prevState,
-      [pageIndex]: [
-        ...(prevState[pageIndex] || []),
-        ...newImages.map(() => ({
-          x: 0, // Top-left corner
-          y: 81, // Top-left corner
-        })),
-      ],
-    }));
 
-    setErrorMessage(null);
-    e.target.value = "";
-  };
-
-  const handleApplyImage = (option) => {
-    const appliedImage = { ...selectedImageForPopup };
-
-    if (option === "transparent") {
-      appliedImage.transparent = true;
-    }
-
-    setSelectedImages((prevState) => ({
-      ...prevState,
-      [popupPageIndex]: [...(prevState[popupPageIndex] || []), appliedImage],
-    }));
-
-    setImagePositions((prevState) => ({
-      ...prevState,
-      [popupPageIndex]: [...(prevState[popupPageIndex] || []), { x: 0, y: 81 }],
-    }));
-
-    setSelectedImageForPopup(selectedImages);
-    setPopupPageIndex(pageIndex);
-  };
 
   const handleDragEnd = (event, pageIndex, imageIndex) => {
     const pageElement = pdfRef.current[pageIndex];
@@ -147,70 +196,73 @@ const AddSign = () => {
     });
   };
 
-  const downloadPdfWithImage = async () => {
-    if (!pdfFile) return;
+ const downloadPdfWithImage = async () => {
+  if (!pdfFile) return;
 
-    const noImagesAdded = Object.values(selectedImages).every(
-      (pageImages) => pageImages.length === 0
-    );
+  const noImagesAdded = Object.values(selectedImages).every(
+    (pageImages) => pageImages.length === 0
+  );
 
-    if (noImagesAdded) {
-      setErrorMessage("No images have been added to the PDF.");
-      return;
-    }
+  if (noImagesAdded) {
+    setErrorMessage("No images have been added to the PDF.");
+    return;
+  }
 
-    const pdfDoc = await PDFDocument.load(await pdfFile.arrayBuffer());
+  const pdfDoc = await PDFDocument.load(await pdfFile.arrayBuffer());
 
-    for (let i = 0; i < pdfDoc.getPageCount(); i++) {
-      if (selectedImages[i]) {
-        const page = pdfDoc.getPage(i);
-        const { width, height } = page.getSize();
+  for (let i = 0; i < pdfDoc.getPageCount(); i++) {
+    if (selectedImages[i]) {
+      const page = pdfDoc.getPage(i);
+      const { width, height } = page.getSize();
 
-        const pageElement = pdfRef.current[i];
-        const pageWidth = pageElement.offsetWidth;
-        const pageHeight = pageElement.offsetHeight;
+      const pageElement = pdfRef.current[i];
+      const pageWidth = pageElement.offsetWidth;
+      const pageHeight = pageElement.offsetHeight;
 
-        for (let j = 0; j < selectedImages[i].length; j++) {
-          const posXPercent = imagePositions[i][j]?.x / pageWidth;
-          const posYPercent = imagePositions[i][j]?.y / pageHeight;
-          const widthPercent = imageSize.width / pageWidth;
-          const heightPercent = imageSize.height / pageHeight;
+      for (let j = 0; j < selectedImages[i].length; j++) {
+        const posXPercent = imagePositions[i][j]?.x / pageWidth;
+        const posYPercent = imagePositions[i][j]?.y / pageHeight;
+        const widthPercent = imageSize.width / pageWidth;
+        const heightPercent = imageSize.height / pageHeight;
 
-          const adjustedX = posXPercent * width;
-          const adjustedY = posYPercent * height;
-          const adjustedWidth = widthPercent * width;
-          const adjustedHeight = heightPercent * height;
+        const adjustedX = posXPercent * width;
+        const adjustedY = posYPercent * height;
+        const adjustedWidth = widthPercent * width;
+        const adjustedHeight = heightPercent * height;
 
-          const imageBytes = await fetch(selectedImages[i][j].src).then((res) =>
-            res.arrayBuffer()
-          );
-          const image = await pdfDoc.embedPng(imageBytes);
+        // Fetch the final image to embed
+        const imageBytes = await fetch(selectedImages[i][j].src).then((res) =>
+          res.arrayBuffer()
+        );
+        const image = await pdfDoc.embedPng(imageBytes);
 
-          page.drawImage(image, {
-            x: adjustedX,
-            y: height - adjustedY - adjustedHeight,
-            width: adjustedWidth,
-            height: adjustedHeight,
-          });
-        }
+        // Draw the image on the page
+        page.drawImage(image, {
+          x: adjustedX,
+          y: height - adjustedY - adjustedHeight,
+          width: adjustedWidth,
+          height: adjustedHeight,
+        });
       }
     }
+  }
 
-    const pdfBytes = await pdfDoc.save();
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    setDownloadUrl(link.href);
+  const pdfBytes = await pdfDoc.save();
+  const blob = new Blob([pdfBytes], { type: "application/pdf" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  setDownloadUrl(link.href);
 
-    navigate("/download", {
-      state: {
-        file: fileDataUrl,
-        downloadUrl: link.href,
-        selectedImages,
-        imagePositions,
-      },
-    });
-  };
+  navigate("/download", {
+    state: {
+      file: fileDataUrl,
+      downloadUrl: link.href,
+      selectedImages,
+      imagePositions,
+    },
+  });
+};
+
 
   const removeImage = (pageIndex, imageKey) => {
     setSelectedImages((prevImages) => {
@@ -236,61 +288,82 @@ const AddSign = () => {
   return (
     <>
       <div className="flex flex-col items-center justify-center  bg-[#F5F5F5] relative">
-        {selectedImageForPopup && (
-          <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
-              <h3 className="text-xl font-semibold text-gray-700 mb-4">
-                Select Image
-              </h3>
+      {isImageLoading && (
+  <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
+    <Loader /> 
+  </div>
+)}
+     {selectedImageForPopup && (
+  <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
+    <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
+      <h3 className="text-xl font-semibold text-gray-700 mb-4">Select Image</h3>
 
-              {/* Image preview */}
-              <div className="w-full flex justify-center mb-4">
-                <img
-                  src={selectedImageForPopup.src}
-                  alt="Preview"
-                  className="object-contain h-40 w-full"
-                />
-              </div>
+      {/* Image Preview */}
+      <div className="w-full flex justify-center mb-4">
+        <img
+          src={selectedImageForPopup.src}
+          alt="Preview"
+          className="object-contain h-40 w-full"
+        />
+      </div>
 
-              {/* Buttons for original/transparent selection */}
-              <div className="flex justify-between">
-                <button
-                  onClick={() => handleApplyImage("original")}
-                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300"
-                >
-                  Original
-                </button>
-                <button
-                  onClick={() => handleApplyImage("transparent")}
-                  className="bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300"
-                >
-                  Transparent
-                </button>
-              </div>
+      {/* Buttons for selecting original or transparent */}
+      <div className="flex justify-between mb-4">
+        <button
+          onClick={() => setSelectedOption("original")}
+          className={`${
+            selectedOption === "original" ? "bg-blue-700" : "bg-blue-500"
+          } hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300`}
+        >
+          Original
+        </button>
+        <button
+          onClick={() => setSelectedOption("transparent")}
+          className={`${
+            selectedOption === "transparent" ? "bg-teal-700" : "bg-teal-500"
+          } hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300`}
+        >
+          Transparent
+        </button>
+      </div>
 
-              {/* Close button */}
-              <button
-                onClick={() => setSelectedImageForPopup(null)} // Close modal when clicking X
-                className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
-        )}
+      {/* Apply Button */}
+      <div className="flex justify-center">
+        <button
+          onClick={async () => {
+            if (selectedOption) await handleApplyImage(selectedOption); // Apply selected image
+          }}
+          className="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-300"
+        >
+          Apply
+        </button>
+      </div>
+
+      {/* Close Button */}
+      <button
+        onClick={() => setSelectedImageForPopup(null)} // Close modal on X click
+        className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+)}
+
+
 
         <button
           onClick={downloadPdfWithImage}
