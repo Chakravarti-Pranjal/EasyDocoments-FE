@@ -1,4 +1,3 @@
-import UploadFile from "../components/UploadFile";
 import ValidatedFileInput from "./ValidateFileInput";
 import React, { useState, useRef } from "react";
 import { DndContext } from "@dnd-kit/core";

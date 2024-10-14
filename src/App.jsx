@@ -23,6 +23,7 @@ import AddSuccess from "./pages/Addsuccess";
 import ProtectPdf from "./pages/ProtectPdf";
 import RemovePage from "./pages/RemovePage";
 import Removedownlad from "./pages/Removedownlad";
+import AddSign from "./pages/AddSign";
 
 const App = () => {
   return (
@@ -39,19 +40,21 @@ const App = () => {
           <Route path="/image-to-pdf" element={<ImageToPdf />} />
           <Route path="/reorder" element={<ReorderPdf />} />
           <Route path="/add-blank-page" element={<AddBlankPage />} />
+          <Route path="/add-image" element={<Addimage />} />
+          <Route path="/html" element={<PdfTohtml />} />
+          <Route path="/add" element={<Addpagenumber />} />
+          <Route path="/remove" element={<RemovePage />} />
+          <Route path="/pdf" element={<PdfToDocs />} />
+          <Route path="/add-sign" element={<AddSign />} />
+
+          <Route path="/download" element={<Downloadpreview />} />
+          <Route path="/success" element={<SuccessPage />} />
+          <Route path="/htmldownload" element={<DownloadPage />} />
+          <Route path="/add-download" element={<AddSuccess />} />
+          <Route path="/Removedownload" element={<Removedownlad />} />
 
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
-          <Route path="/add-image" element={<Addimage />} />
-          <Route path="/download" element={<Downloadpreview />} />
-          <Route path="/pdf" element={<PdfToDocs />} />
-          <Route path="/success" element={<SuccessPage />} />
-          <Route path="/html" element={<PdfTohtml />} />
-          <Route path="/htmldownload" element={<DownloadPage />} />
-          <Route path="/add" element={<Addpagenumber />} />
-          <Route path="/add-download" element={<AddSuccess />} />
-          <Route path="/remove" element={<RemovePage />} />
-          <Route path="/Removedownload" element={<Removedownlad />} />
         </Routes>
         <Footer />
       </BrowserRouter>
