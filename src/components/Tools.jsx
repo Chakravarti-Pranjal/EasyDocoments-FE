@@ -28,6 +28,8 @@ import remove from "../../public/assets/Vector.svg";
 import remove2 from "../../public/assets/remove2.svg";
 import pdf2word1 from "../../public/assets/pdf2word1.svg";
 import pdf2word2 from "../../public/assets/pdf2word2.svg";
+import addSign1 from "../../public/assets/addSign1.svg";
+import addSign2 from "../../public/assets/addSign2.svg";
 
 function Tools() {
   return (
@@ -140,6 +142,31 @@ function Tools() {
           </div>
         </NavLink>
 
+        {/*  Add sign */}
+        <NavLink to="/add-sign">
+          <div className="bg-[#CE650933] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={addSign1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={addSign2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Add Sign
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Sign your documents <br /> quickly and easily in <br /> just a few
+              steps.
+            </p>{" "}
+          </div>
+        </NavLink>
+
         {/* Rotate Pdf */}
         <NavLink to="/rotate">
           {" "}
@@ -168,7 +195,7 @@ function Tools() {
 
         {/*  PDF to Doc */}
         <NavLink to="/pdf">
-          <div className="bg-[#FF9C3333] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
+          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={pdf2word1}

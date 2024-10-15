@@ -243,6 +243,7 @@ export const SplitPDF = () => {
     if (selectedFile.length > 1) {
       toastr.error("Please select only one file");
     } else {
+      console.log(selectedFile);
       if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
         const reader = new FileReader();
         reader.readAsDataURL(selectedFile[0]); // Read file as data URL for preview
