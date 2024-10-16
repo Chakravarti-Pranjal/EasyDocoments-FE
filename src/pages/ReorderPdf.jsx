@@ -43,12 +43,6 @@ const ReorderPdf = () => {
         return;
       }
 
-      // if (numPages > 10) {
-      //   toastr.error("Selected PDF has more than 10 pages.");
-      //   resetState();
-      //   return;
-      // }
-
       setNumPages(numPages);
 
       const pageArray = Array.from(

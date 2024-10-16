@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import { useState } from "react";
+import { saveAs } from "file-saver"; // Ensure you install file-saver for downloading
 
 const DownloadPreview = () => {
   const location = useLocation();
@@ -23,9 +24,10 @@ const DownloadPreview = () => {
   };
 
   const handleDownloadClick = () => {
+    // Here we can modify the logic to apply the resized images to the downloaded PDF
     const link = document.createElement("a");
     link.href = downloadUrl;
-    link.download = "updated_pdf.pdf";
+    link.download = "updated_pdf_with_resized_images.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -34,11 +36,10 @@ const DownloadPreview = () => {
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
-        {/* Conditionally render the message and download button when preview is closed */}
         {!showPreview && (
           <>
             <p className="text-green-600 font-medium mb-6">
-              Congratulations! Your PDF with images has been processed.
+              Congratulations! Your PDF with resized images has been processed.
             </p>
             <button
               onClick={handleDownloadClick}
@@ -70,7 +71,7 @@ const DownloadPreview = () => {
               {Array.from(new Array(numPages), (el, index) => (
                 <div key={index} className="relative mb-4">
                   <Page pageNumber={index + 1} />
-                  {/* Render selected images for each page */}
+                  {/* Render selected images with resized dimensions for each page */}
                   {selectedImages &&
                     selectedImages[index] &&
                     selectedImages[index].map((image, imgIdx) => (
@@ -80,12 +81,12 @@ const DownloadPreview = () => {
                         alt={`Selected Image ${imgIdx + 1} on Page ${
                           index + 1
                         }`}
-                        className="absolute" // Adjust styles as needed
+                        className="absolute"
                         style={{
-                          left: `${imagePositions[index][imgIdx].x}px`, // Use positions for x
-                          top: `${imagePositions[index][imgIdx].y}px`, // Use positions for y
-                          width: "50px", // Adjust width and height as needed
-                          height: "50px",
+                          left: `${imagePositions[index][imgIdx].x}px`,
+                          top: `${imagePositions[index][imgIdx].y}px`,
+                          width: `${imagePositions[index][imgIdx].width}px`, // Dynamically use the resized width
+                          height: `${imagePositions[index][imgIdx].height}px`, // Dynamically use the resized height
                         }}
                       />
                     ))}
