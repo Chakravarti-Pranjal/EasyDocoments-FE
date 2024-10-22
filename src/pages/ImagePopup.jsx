@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
 
-function DraggableImage({ image, position, size, onRemove}) {
+function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove }) {
   const [width, setWidth] = useState(size.width || 200);
   const [height, setHeight] = useState(size.height || 200);
   const [isDragging, setIsDragging] = useState(false);
@@ -12,22 +12,27 @@ function DraggableImage({ image, position, size, onRemove}) {
     id: "draggable-image",
     disabled: isDragging,
   });
-  
-    let {key,src} = image
 
-    const onResize = (event, { size }) => {
-    
-    setWidth(size.width);
-    setHeight(size.height);
+  const onResize = (event, { size }) => {
+    // Ensure the resized image stays within the PDF page boundaries
+    const newWidth = Math.min(size.width, pdfWidth - position.x);
+    const newHeight = Math.min(size.height, pdfHeight - position.y);
+
+    setWidth(newWidth);
+    setHeight(newHeight);
   };
+
+  // Clamp position so the image stays within the PDF page
+  const clampedX = Math.min(Math.max(0, position.x), pdfWidth - width);
+  const clampedY = Math.min(Math.max(0, position.y), pdfHeight - height);
 
   return (
     <div
       ref={setNodeRef}
       style={{
         position: "absolute",
-        left: `${Math.min(position.x, 400)}px`,
-        top: `${position.y}px`,
+        left: `${clampedX}px`,
+        top: `${clampedY}px`,
         cursor: "move",
       }}
       {...listeners}
@@ -38,29 +43,32 @@ function DraggableImage({ image, position, size, onRemove}) {
           width={width}
           height={height}
           minConstraints={[100, 100]}
-          maxConstraints={[200, 200]}
+          maxConstraints={[
+            pdfWidth - clampedX, // Restrict maximum width to the remaining space in the PDF
+            pdfHeight - clampedY, // Restrict maximum height to the remaining space in the PDF
+          ]}
           onResize={onResize}
-          resizeHandles={["se"]}
-          className="hover:border-2 border-blue-400 "
+          resizeHandles={["se", "sw", "nw", "nw"]}
+          className="hover:border-2 border-blue-400"
         >
           <img
-            src={src}
+            src={image.src}
             alt="Draggable"
-            className="w-[100%] h-[100%] object-cover "
+            className="w-[100%] h-[100%] object-cover"
           />
         </ResizableBox>
 
         {/* Cross Icon for Removing Image */}
         <button
-                     onPointerDown={(e) => {
-                      e.stopPropagation(); // Prevent drag interaction while clicking the button
-                      setIsDragging(true); // Disable drag
-                    }}
-                    onPointerUp={(e) => {
-                      e.stopPropagation();  // Prevent drag on pointer release
-                      setIsDragging(false); // Re-enable drag after the click
-                      onRemove(key);        // Remove image
-                    }}
+          onPointerDown={(e) => {
+            e.stopPropagation(); // Prevent drag interaction while clicking the button
+            setIsDragging(true); // Disable drag
+          }}
+          onPointerUp={(e) => {
+            e.stopPropagation(); // Prevent drag on pointer release
+            setIsDragging(false); // Re-enable drag after the click
+            onRemove(image.key); // Remove image
+          }}
           className="absolute -top-2 -right-2 bg-red-400 text-white rounded-full cursor-pointer border-none w-[3vh] h-[3vh] opacity-0 group-hover:opacity-100 flex items-center justify-center"
         >
           X
