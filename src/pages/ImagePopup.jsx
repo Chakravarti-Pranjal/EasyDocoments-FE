@@ -26,7 +26,7 @@ function DraggableImage({ image, position, size, onRemove}) {
       ref={setNodeRef}
       style={{
         position: "absolute",
-        left: `${Math.min(position.x, 480)}px`,
+        left: `${Math.min(position.x, 400)}px`,
         top: `${position.y}px`,
         cursor: "move",
       }}
@@ -38,7 +38,7 @@ function DraggableImage({ image, position, size, onRemove}) {
           width={width}
           height={height}
           minConstraints={[100, 100]}
-          maxConstraints={[500, 500]}
+          maxConstraints={[200, 200]}
           onResize={onResize}
           resizeHandles={["se"]}
           className="hover:border-2 border-blue-400 "

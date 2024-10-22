@@ -163,7 +163,7 @@ const AddSign = () => {
 
     setImagePositions((prevState) => ({
       ...prevState,
-      [popupPageIndex]: [...(prevState[popupPageIndex] || []), { x: 0, y: 80 }],
+      [popupPageIndex]: [...(prevState[popupPageIndex] || []), { x: 0, y: 0 }],
     }));
     setErrorMessage(null);
     setSelectedImageForPopup(null);
