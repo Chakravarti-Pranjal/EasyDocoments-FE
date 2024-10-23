@@ -4,6 +4,7 @@ import { Document, Page } from "react-pdf";
 import { saveAs } from "file-saver";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { analytics, logEvent } from "../Firebase";
 
 function Removedownlad() {
   const location = useLocation();
@@ -21,6 +22,13 @@ function Removedownlad() {
       setPdfFile(URL.createObjectURL(blob));
     }
   }, [pdfBytes]);
+
+  useEffect(() => {
+    logEvent(analytics, "Removedownloadpage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   if (!pdfBytes) {
     return <p>Error: No PDF data available for preview or download!</p>;

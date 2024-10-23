@@ -10,143 +10,156 @@ import remove from "../../public/assets/remove.svg";
 import compress from "../../public/assets/compress.svg";
 import split from "../../public/assets/split.svg";
 import read from "../../public/assets/read.svg";
+import GoogleAds from "./GoogeleAds";
 
 const Hero = () => {
   return (
-    <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[505px]">
-      <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
-        <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2.3rem]  ">
-          All-in-One{" "}
-          <span className=" bg-[#DFFAE1] px-3 rounded md:rounded-xl border-[#13C956] border-[1px]">
-            PDF
-          </span>{" "}
-          Tools
-        </h1>
+    <>
+      <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[505px]">
+        <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
+          <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2.3rem]  ">
+            All-in-One{" "}
+            <span className=" bg-[#DFFAE1] px-3 rounded md:rounded-xl border-[#13C956] border-[1px]">
+              PDF
+            </span>{" "}
+            Tools
+          </h1>
 
-        <p className="pt-5 font-semibold md:text-xl md:px-0 px-8 text-lg">
-          Merge, Split, Compress, and Convert PDFs with Ease
-        </p>
+          <p className="pt-5 font-semibold md:text-xl md:px-0 px-8 text-lg">
+            Merge, Split, Compress, and Convert PDFs with Ease
+          </p>
 
-        <div className="flex flex-wrap items-center justify-center mt-3 md:gap-2 gap-1">
-          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px]">
-            Ad Free
-            <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
-          </span>
-          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px]">
-            100% Free
-            <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
-          </span>
-          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px] ">
-            Secure
-            <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
-          </span>
-          <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px] ">
-            User-Friendly
-            <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
-          </span>
-        </div>
-        <div className="relative z-20 flex items-center justify-center mt-8 cursor-pointer">
-          <Link
-            to="tools"
-            spy={true}
-            smooth={true}
-            offset={50}
-            duration={500}
-            className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] "
-          >
-            Get Started Now
-          </Link>
-          <a
-            href="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
-            target="_blank"
-            className="ml-3 cursor-pointer"
-          >
-            <img src={playStore} alt="playstore" className="h-12 " />
-          </a>
-        </div>
-
-        {/* Hero image */}
-        <img
-          src={hero}
-          alt="hero"
-          className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full z-10 pointer-events-none bottom-28"
-        />
-
-        {/* cards container first*/}
-        <div className="hidden md:flex md:flex-col z-20 relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
-          <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
-            <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
-              <img src={merge} alt="merge icon" />
+          <div className="flex flex-wrap items-center justify-center mt-3 md:gap-2 gap-1">
+            <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px]">
+              Ad Free
+              <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
             </span>
-            <span className="ml-4">
-              <p className="font-semibold">Merge Pdf</p>
-              <p className="lg:text-sm md:text-[10px] leading-4">
-                Combine multiple files into one <br /> seamless PDF on the go
-              </p>
+            <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px]">
+              100% Free
+              <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
+            </span>
+            <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px] ">
+              Secure
+              <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
+            </span>
+            <span className="bg-[#EBF7F7] rounded-full px-2 md:py-1 flex items-center justify-between md:text-sm text-[11px] ">
+              User-Friendly
+              <FaCheck className="w-4 h-4 ml-2 bg-[#09CE16] text-white rounded-full p-1" />
             </span>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
-            <span className="bg-[#EE334F26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-              <img src={rotate} alt="rotate icon" />
-            </span>
-            <span className="ml-4">
-              <p className="font-semibold">Rotate Pdf</p>
-              <p className="lg:text-sm md:text-[10px] leading-4">
-                Fix orientation issues by <br /> rotating PDFs effortlessly.
-              </p>
-            </span>
+          <div className="relative z-20 flex items-center justify-center mt-8 cursor-pointer">
+            <Link
+              to="tools"
+              spy={true}
+              smooth={true}
+              offset={50}
+              duration={500}
+              className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] "
+            >
+              Get Started Now
+            </Link>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
+              target="_blank"
+              className="ml-3 cursor-pointer"
+            >
+              <img src={playStore} alt="playstore" className="h-12 " />
+            </a>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
-            <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-              <img src={remove} alt="merge icon" />
-            </span>
-            <span className="ml-4">
-              <p className="font-semibold">Remove Pdf</p>
-              <p className="lg:text-sm md:text-[10px] leading-4">
-                Remove unnecessary pages from your PDFs in just a few clicks.
-              </p>
-            </span>
-          </div>
-        </div>
 
-        {/* cards container second*/}
-        <div className="hidden z-20 md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
-            <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-              <img src={split} alt="merge icon" />
-            </span>
-            <span className="ml-4">
-              <p className="font-semibold">Split Pdf</p>
-              <p className="lg:text-sm md:text-[10px] leading-4">
-                Easily split large PDFs into <br /> separate, manageable files.
-              </p>
-            </span>
+          <div className="mt-8 flex justify-center">
+            <GoogleAds
+              adClient="ca-pub-4272943927418478"
+              adSlot="5389590955"
+              adFormat="auto"
+              fullWidthResponsive={true}
+            />
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
-            <span className="bg-[#F8F2FF] lg:p-4 lg:rounded-xl md:p-2 md:rounded-lg">
-              <img src={compress} alt="rotate icon" />
-            </span>
-            <span className="ml-4">
-              <p className="font-semibold">Compress Pdf</p>
-              <p className="lg:text-sm md:text-[10px] leading-4">
-                Reduce file sizes without <br /> compromising quality.
-              </p>
-            </span>
+
+          {/* Hero image */}
+          <img
+            src={hero}
+            alt="hero"
+            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full z-10 pointer-events-none bottom-28"
+          />
+
+          {/* cards container first*/}
+          <div className="hidden md:flex md:flex-col z-20 relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
+              <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
+                <img src={merge} alt="merge icon" />
+              </span>
+              <span className="ml-4">
+                <p className="font-semibold">Merge Pdf</p>
+                <p className="lg:text-sm md:text-[10px] leading-4">
+                  Combine multiple files into one <br /> seamless PDF on the go
+                </p>
+              </span>
+            </div>
+            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+              <span className="bg-[#EE334F26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
+                <img src={rotate} alt="rotate icon" />
+              </span>
+              <span className="ml-4">
+                <p className="font-semibold">Rotate Pdf</p>
+                <p className="lg:text-sm md:text-[10px] leading-4">
+                  Fix orientation issues by <br /> rotating PDFs effortlessly.
+                </p>
+              </span>
+            </div>
+            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+              <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
+                <img src={remove} alt="merge icon" />
+              </span>
+              <span className="ml-4">
+                <p className="font-semibold">Remove Pdf</p>
+                <p className="lg:text-sm md:text-[10px] leading-4">
+                  Remove unnecessary pages from your PDFs in just a few clicks.
+                </p>
+              </span>
+            </div>
           </div>
-          <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
-            <span className="bg-[#7A980126] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-              <img src={read} alt="merge icon" />
-            </span>
-            <span className="ml-4">
-              <p className="font-semibold">Read Pdf</p>
-              <p className="lg:text-sm md:text-[10px] md:leading-4">
-                Access and read your PDFs quickly from anywhere
-              </p>
-            </span>
+
+          {/* cards container second*/}
+          <div className="hidden z-20 md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+              <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
+                <img src={split} alt="merge icon" />
+              </span>
+              <span className="ml-4">
+                <p className="font-semibold">Split Pdf</p>
+                <p className="lg:text-sm md:text-[10px] leading-4">
+                  Easily split large PDFs into <br /> separate, manageable
+                  files.
+                </p>
+              </span>
+            </div>
+            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+              <span className="bg-[#F8F2FF] lg:p-4 lg:rounded-xl md:p-2 md:rounded-lg">
+                <img src={compress} alt="rotate icon" />
+              </span>
+              <span className="ml-4">
+                <p className="font-semibold">Compress Pdf</p>
+                <p className="lg:text-sm md:text-[10px] leading-4">
+                  Reduce file sizes without <br /> compromising quality.
+                </p>
+              </span>
+            </div>
+            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+              <span className="bg-[#7A980126] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
+                <img src={read} alt="merge icon" />
+              </span>
+              <span className="ml-4">
+                <p className="font-semibold">Read Pdf</p>
+                <p className="lg:text-sm md:text-[10px] md:leading-4">
+                  Access and read your PDFs quickly from anywhere
+                </p>
+              </span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

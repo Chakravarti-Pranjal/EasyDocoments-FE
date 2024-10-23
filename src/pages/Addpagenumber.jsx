@@ -8,7 +8,8 @@ import "toastr/build/toastr.min.css";
 import ValidatedFileInput from "./ValidateFileInput";
 import { useNavigate } from "react-router-dom";
 import Loader from "../components/Loader";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib"; // Added StandardFonts import
+import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { analytics, logEvent } from "../Firebase"; // Added StandardFonts import
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -21,6 +22,13 @@ function Addpagenumber() {
   const [location, setLocation] = useState("bottom-right");
   const [pageNumberFormat, setPageNumberFormat] = useState("page-of-total"); // Added page number format state
   const navigate = useNavigate();
+
+  useEffect(() => {
+    logEvent(analytics, "AddpageNumber", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   const handleFileSelected = (selectedFile) => {
     if (selectedFile) {

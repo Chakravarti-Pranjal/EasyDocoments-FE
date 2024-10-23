@@ -29,7 +29,7 @@ const AddSign = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    window.scrollTo(0, 0);  
+    window.scrollTo(0, 0);
   }, [pdfFile]);
 
   const handleFileSelected = async (file) => {
@@ -63,19 +63,20 @@ const AddSign = () => {
       setIsLoading(false);
     }
   };
-  
 
-  //  handling the image file type 
+  //  handling the image file type
   const handleImageSelection = (e, pageIndex) => {
     const files = Array.from(e.target.files);
 
-    const unsupportedFiles = files.filter((file) =>{
-      const validImageFileType = ["image/jpeg", "image/png", "image/jpg"]; // supported image file type 
+    const unsupportedFiles = files.filter((file) => {
+      const validImageFileType = ["image/jpeg", "image/png", "image/jpg"]; // supported image file type
       return !validImageFileType.includes(file.type);
     });
 
     if (unsupportedFiles.length > 0) {
-      toastr.error("Unsupported file type! Please upload images only (JPEG, PNG, JPG).");
+      toastr.error(
+        "Unsupported file type! Please upload images only (JPEG, PNG, JPG)."
+      );
       return;
     }
 
@@ -169,49 +170,50 @@ const AddSign = () => {
     setPopupPageIndex(null);
   };
 
-const handleDragEnd = (event, pageIndex, imageIndex) => {
-   document.body.style.overflow = '';
-  const pageElement = pdfRef.current[pageIndex];
-  const pageWidth = pageElement.offsetWidth;
-  const pageHeight = pageElement.offsetHeight;
+  const handleDragEnd = (event, pageIndex, imageIndex) => {
+    document.body.style.overflow = "";
+    const pageElement = pdfRef.current[pageIndex];
+    const pageWidth = pageElement.offsetWidth;
+    const pageHeight = pageElement.offsetHeight;
 
-  const currentImageWidth = imageSize.width;
-  const currentImageHeight = imageSize.height;
+    const currentImageWidth = imageSize.width;
+    const currentImageHeight = imageSize.height;
 
-  // Calculate new positions, making sure they stay within the page bounds
-  const newX = Math.max(
-    0,
-    Math.min(
-      imagePositions[pageIndex][imageIndex].x + event.delta.x,
-      pageWidth - currentImageWidth // Ensure it doesn't go out of page width
-    )
-  );
-  const newY = Math.max(
-    0,
-    Math.min(
-      imagePositions[pageIndex][imageIndex].y + event.delta.y,
-      pageHeight - currentImageHeight // Ensure it doesn't go out of page height
-    )
-  );
+    // Calculate new positions, making sure they stay within the page bounds
+    const newX = Math.max(
+      0,
+      Math.min(
+        imagePositions[pageIndex][imageIndex].x + event.delta.x,
+        pageWidth - currentImageWidth // Ensure it doesn't go out of page width
+      )
+    );
+    const newY = Math.max(
+      0,
+      Math.min(
+        imagePositions[pageIndex][imageIndex].y + event.delta.y,
+        pageHeight - currentImageHeight // Ensure it doesn't go out of page height
+      )
+    );
 
-  // Update positions
-  setImagePositions((prevState) => {
-    const updatedPositions = [...prevState[pageIndex]];
-    updatedPositions[imageIndex] = { x: newX, y: newY };
-    return { ...prevState, [pageIndex]: updatedPositions };
-  });
-};
+    // Update positions
+    setImagePositions((prevState) => {
+      const updatedPositions = [...prevState[pageIndex]];
+      updatedPositions[imageIndex] = { x: newX, y: newY };
+      return { ...prevState, [pageIndex]: updatedPositions };
+    });
+  };
 
-const handleDragStart = () => {
-  document.body.style.overflow = 'hidden'; // Disable scrolling
-};
+  const handleDragStart = () => {
+    document.body.style.overflow = "hidden"; // Disable scrolling
+  };
 
   const downloadPdfWithImage = async () => {
     if (!pdfFile) return;
 
     // handling the error when no image is selected -Anshul
     const imagesExist = Object.keys(selectedImages).some(
-      (pageIndex) => selectedImages[pageIndex] && selectedImages[pageIndex].length > 0
+      (pageIndex) =>
+        selectedImages[pageIndex] && selectedImages[pageIndex].length > 0
     );
 
     if (!imagesExist) {
@@ -219,7 +221,6 @@ const handleDragStart = () => {
       return;
     }
     setErrorMessage(null);
-   
 
     const pdfDoc = await PDFDocument.load(await pdfFile.arrayBuffer());
 
@@ -275,8 +276,8 @@ const handleDragStart = () => {
       },
     });
   };
-         
-  //  handle remove image from PDF 
+
+  //  handle remove image from PDF
   const removeImage = (pageIndex, imageKey) => {
     setSelectedImages((prevImages) => {
       const updatedImages = { ...prevImages };
@@ -423,67 +424,69 @@ const handleDragStart = () => {
         ) : isLoading ? (
           <Loader />
         ) : (
-         <div className="pdf-preview-container">
-           <div className="pdf-preview">
-            {Object.keys(pdfPages).map((index) => (
-              <div
-                key={index}
-                className="pdf-page"
-                style={{
-                  position: "relative",
-                  margin: 10,
-                  textAlign: "center",
-                }}
-              >
-                <label
-                  htmlFor={`file-input-${index}`}
-                  className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full my-5 inline-block`}
+          <div className="pdf-preview-container">
+            <div className="pdf-preview">
+              {Object.keys(pdfPages).map((index) => (
+                <div
+                  key={index}
+                  className="pdf-page"
+                  style={{
+                    position: "relative",
+                    margin: 10,
+                    textAlign: "center",
+                  }}
                 >
-                  Choose Image
-                </label>
-                <div className="relative ">
-                <img
-                  src={pdfPages[index]}
-                  alt={`Page ${parseInt(index) + 1}`}
-                  ref={(el) => (pdfRef.current[index] = el)}
-                />
+                  <label
+                    htmlFor={`file-input-${index}`}
+                    className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full my-5 inline-block`}
+                  >
+                    Choose Image
+                  </label>
+                  <div className="relative ">
+                    <img
+                      src={pdfPages[index]}
+                      alt={`Page ${parseInt(index) + 1}`}
+                      ref={(el) => (pdfRef.current[index] = el)}
+                    />
 
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => handleImageSelection(e, parseInt(index))}
-                  style={{ display: "none" }}
-                  id={`file-input-${index}`}
-                  key={`file-input-${index}`} // Ensure the input re-renders
-                  multiple
-                />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleImageSelection(e, parseInt(index))}
+                      style={{ display: "none" }}
+                      id={`file-input-${index}`}
+                      key={`file-input-${index}`} // Ensure the input re-renders
+                      multiple
+                    />
 
-                {selectedImages[index] &&
-                  selectedImages[index].map((image, imgIdx) => (
-                    <DndContext
-                      key={image.key}
-                      onDragStart={handleDragStart}
-                      onDragEnd={(event) =>
-                        handleDragEnd(event, parseInt(index), imgIdx)
-                      }
-                    >
-                      <DraggableImage
-                        image={image} // Ensure each DraggableImage has a unique key
-                        position={
-                          imagePositions[index][imgIdx] || { x: 0, y:0}
-                        }
-                        size={imageSize}
-                        pdfWidth={465}  
-                        pdfHeight={610}
-                        onRemove={() => removeImage(parseInt(index), image.key)}
-                      />
-                    </DndContext>
-                  ))}
+                    {selectedImages[index] &&
+                      selectedImages[index].map((image, imgIdx) => (
+                        <DndContext
+                          key={image.key}
+                          onDragStart={handleDragStart}
+                          onDragEnd={(event) =>
+                            handleDragEnd(event, parseInt(index), imgIdx)
+                          }
+                        >
+                          <DraggableImage
+                            image={image} // Ensure each DraggableImage has a unique key
+                            position={
+                              imagePositions[index][imgIdx] || { x: 0, y: 0 }
+                            }
+                            size={imageSize}
+                            pdfWidth={465}
+                            pdfHeight={610}
+                            onRemove={() =>
+                              removeImage(parseInt(index), image.key)
+                            }
+                          />
+                        </DndContext>
+                      ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-         </div>
         )}
       </div>
     </>

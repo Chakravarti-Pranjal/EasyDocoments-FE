@@ -7,6 +7,7 @@ import "toastr/build/toastr.min.css";
 import ValidatedFileInput from "./ValidateFileInput";
 import { useNavigate } from "react-router-dom";
 import Loader from "../components/Loader";
+import { analytics, logEvent } from "../Firebase";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -17,6 +18,13 @@ function PdfToHtml() {
   const [fileDataURL, setFileDataURL] = useState(null);
   const [numPages, setNumPages] = useState(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    logEvent(analytics, "pdfTohtmlpage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
