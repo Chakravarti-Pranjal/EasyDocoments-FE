@@ -1,6 +1,8 @@
 import React from "react";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { Document, Page } from "react-pdf";
+import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
 
 const DraggablePage = ({ fileDataURL, pages, setPages }) => {
   const handleOnDragEnd = (result) => {
@@ -15,6 +17,10 @@ const DraggablePage = ({ fileDataURL, pages, setPages }) => {
     setPages(reorderedPages);
   };
 
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "page_view"); // Correct usage of logEvent
+  }, []);
   return (
     <DragDropContext onDragEnd={handleOnDragEnd}>
       <Droppable droppableId="droppable" direction="horizontal">

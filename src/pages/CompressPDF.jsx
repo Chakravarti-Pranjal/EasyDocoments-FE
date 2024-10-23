@@ -8,6 +8,7 @@ import "toastr/build/toastr.min.css";
 import UploadFile from "../components/UploadFile";
 import Loader from "../components/Loader";
 import CustomSelect from "../components/Dropdown";
+import { analytics, logEvent } from "../Firebase";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -25,6 +26,13 @@ const CompressPDF = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    logEvent(analytics, "Compresspage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   // Handle file selection and check file type
   const handleFileSelected = (selectedFile) => {

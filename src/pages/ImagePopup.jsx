@@ -3,7 +3,14 @@ import { useDraggable } from "@dnd-kit/core";
 import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
 
-function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove }) {
+function DraggableImage({
+  image,
+  position,
+  size,
+  pdfWidth,
+  pdfHeight,
+  onRemove,
+}) {
   const [width, setWidth] = useState(size.width || 200);
   const [height, setHeight] = useState(size.height || 200);
   const [isDragging, setIsDragging] = useState(false);

@@ -4,6 +4,7 @@ import toastr from "toastr";
 import { PDFDocument } from "pdf-lib";
 import { Document, Page } from "react-pdf";
 import DraggablePage from "../components/Draggble";
+import { analytics, logEvent } from "../Firebase";
 
 const ReorderPdf = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -22,6 +23,13 @@ const ReorderPdf = () => {
       toastr.warning("You can only select one PDF file.");
       return;
     }
+
+    useEffect(() => {
+      logEvent(analytics, "Reorder page", {
+        page_path: location.pathname,
+        page_title: document.title,
+      });
+    }, [location]);
 
     const newFile = selectedFile[0];
     const reader = new FileReader();

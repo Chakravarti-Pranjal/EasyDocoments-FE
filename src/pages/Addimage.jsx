@@ -6,6 +6,7 @@ import { PDFDocument } from "pdf-lib";
 import { useNavigate } from "react-router-dom";
 import DraggableImage from "./ImagePopup";
 import Loader from "../components/Loader";
+import { analytics, logEvent } from "../Firebase";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
@@ -21,6 +22,13 @@ const Addimage = () => {
   const [downloadUrl, setDownloadUrl] = useState(null);
   const [isLoading, setIsLoading] = useState(false); // New loading state
   const navigate = useNavigate();
+
+  useEffect(() => {
+    logEvent(analytics, "AddImagepage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   window.scrollTo(0, 0);
 

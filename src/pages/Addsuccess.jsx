@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { analytics, logEvent } from "../Firebase";
 
 function AddSuccess() {
   const location = useLocation();
@@ -17,6 +18,12 @@ function AddSuccess() {
     return <p>Error: No file to preview or download!</p>;
   }
 
+  useEffect(() => {
+    logEvent(analytics, "AddBlankpage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
   // Function to handle downloading the PDF
   const handleDownload = () => {
     const link = document.createElement("a");

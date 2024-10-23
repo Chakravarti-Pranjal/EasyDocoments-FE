@@ -6,6 +6,7 @@ import { Document, Page } from "react-pdf";
 import { RxCross2 } from "react-icons/rx";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
+import { analytics, logEvent } from "../Firebase";
 
 // Set toastr options
 toastr.options = {
@@ -27,6 +28,12 @@ const ImageToPdf = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    logEvent(analytics, "imageTo pdf", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
   const handleFilesSelected = (files) => {
     // if (images.length + files.length > 5) {
     //   toastr.warning("You can only select up to 5 images.", "Warning");
