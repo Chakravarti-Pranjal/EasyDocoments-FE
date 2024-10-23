@@ -179,6 +179,7 @@ const Addimage = () => {
         downloadUrl: link.href,
         selectedImages,
         imagePositions,
+        imageSize,
       },
     });
   };
@@ -254,23 +255,37 @@ const Addimage = () => {
                 />
 
                 {selectedImages[index] &&
-                  selectedImages[index].map((image, imgIdx) => (
-                    <DndContext
-                      key={image.key}
-                      onDragEnd={(event) =>
-                        handleDragEnd(event, parseInt(index), imgIdx)
-                      }
-                    >
-                      <DraggableImage
-                        key={image.key} // Ensure each DraggableImage has a unique key
-                        src={image.src}
-                        position={
-                          imagePositions[index][imgIdx] || { x: 0, y: 0 }
-                        }
-                        size={imageSize}
-                      />
-                    </DndContext>
-                  ))}
+  selectedImages[index].map((image, imgIdx) => (
+    <DndContext
+      key={image.key}
+      onDragEnd={(event) =>
+        handleDragEnd(event, parseInt(index), imgIdx)
+      }
+    >
+      <DraggableImage
+        key={image.key}
+        image={image} 
+        position={imagePositions[index][imgIdx] || { x: 0, y: 0 }}
+        size={imageSize} 
+        pdfWidth={pdfRef.current[index]?.offsetWidth || 465} 
+        pdfHeight={pdfRef.current[index]?.offsetHeight || 600} 
+        setImageSize={(size) => {
+          setImageSize(size);
+          // Update image size if needed
+        }}
+        onRemove={(imageKey) => {
+          // Logic to remove the image by its key
+          setSelectedImages((prevImages) => {
+            const updatedImages = { ...prevImages };
+            updatedImages[index] = updatedImages[index].filter(
+              (img) => img.key !== imageKey
+            );
+            return updatedImages;
+          });
+        }}
+      />
+    </DndContext>
+  ))}
               </div>
             ))}
           </div>

@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
@@ -22,9 +22,9 @@ const CompressPDF = () => {
   const [showPreview, setShowPreview] = useState(false); // State to control preview visibility
   const [numPages, setNumPages] = useState(null); // State to store number of pages
 
-  useEffect(() => {
+  
     window.scrollTo(0, 0);
-  }, []);
+  
 
   // Handle file selection and check file type
   const handleFileSelected = (selectedFile) => {

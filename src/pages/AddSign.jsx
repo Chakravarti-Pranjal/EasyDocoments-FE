@@ -437,13 +437,13 @@ const handleDragStart = () => {
                 className="pdf-page"
                 style={{
                   position: "relative",
-                  margin: 10,
+                  marginBottom: 10,
                   textAlign: "center",
                 }}
               >
                 <label
                   htmlFor={`file-input-${index}`}
-                  className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full my-5 inline-block`}
+                  className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full mb-5 inline-block`}
                 >
                   Choose Image
                 </label>

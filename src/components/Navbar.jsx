@@ -24,7 +24,7 @@ const Navbar = () => {
   return (
     <>
       <div className="sticky w-full bg-white lg:py-5 md:py-3 md:shadow-none shadow z-50">
-        <div className="2xl:w-[1280px] lg:w-full md:w-[800px] md:px-1 p-2 mx-auto flex items-center justify-between font-medium">
+        <div className="2xl:w-[1280px] lg:w-full md:w-[800px] 2xl:px-0 lg:px-5 md:px-1 p-2 mx-auto flex items-center justify-between font-medium">
           {/* Logo */}
           <div className="md:w-38">
             <NavLink className="h-2 lg:w-38 md:h-16" to="/">

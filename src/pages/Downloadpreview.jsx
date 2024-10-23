@@ -5,13 +5,11 @@ import { useState } from "react";
 const DownloadPreview = () => {
   const location = useLocation();
   const { state } = location || {};
-  const { file, downloadUrl, selectedImages, imagePositions,imageSize,currImage } = state || {}; // Destructure imagePositions
-console.log(currImage,"currImage")
-  const newWidth = Math.min(imageSize.width, 465 - imagePositions[0][0].x);
-  const newHeight = Math.min(imageSize.height, 610 - imagePositions[0][0].y);
+  const { file, downloadUrl, selectedImages, imagePositions, imageSize } = state || {}; 
+
   const [showPreview, setShowPreview] = useState(false);
   const [numPages, setNumPages] = useState(null);
-  console.log(imagePositions[0][0].x, "download")
+
   if (!file || !downloadUrl) {
     return <p>Error: No file preview or download available</p>;
   }
@@ -25,13 +23,26 @@ console.log(currImage,"currImage")
   };
 
   const handleDownloadClick = () => {
-    // Here we can modify the logic to apply the resized images to the downloaded PDF
     const link = document.createElement("a");
     link.href = downloadUrl;
     link.download = "updated_pdf_with_resized_images.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const getImageStyles = (pageIndex, imgIdx) => {
+    const position = imagePositions[pageIndex]?.[imgIdx] || { x: 0, y: 0 };
+    const size = imageSize || { width: 50, height: 50 };
+
+    return {
+      position: "absolute",
+      left: position.x - 13,
+      top: position.y - 10,
+      width: `${size.width}px`,
+      height: `${size.height}px`,
+      zIndex: 10, // Ensure images are above the PDF content
+    };
   };
 
   return (
@@ -71,28 +82,22 @@ console.log(currImage,"currImage")
             >
               {Array.from(new Array(numPages), (el, index) => (
                 <div key={index} className="relative mb-4">
-                  <Page pageNumber={index + 1} />
-                  {/* Render selected images with resized dimensions for each page */}
-                  {selectedImages &&
-                    selectedImages[index] &&
-                    selectedImages[index].map((image, imgIdx) => (
-                      <img
-                        key={imgIdx}
-                        src={image.src}
-                        alt={`Selected Image ${imgIdx + 1} on Page ${
-                          index + 1
-                        }`}
-                        className="absolute"
-                        style={{
-                          left: `${imagePositions[index][imgIdx].x }px`,
-                          top: `${imagePositions[index][imgIdx].y }px`,
-                          width: `${newWidth}px`,
-                          height:`${newHeight}px`
-                         // width: `${imagePositions[index][imgIdx].width}px`, // Dynamically use the resized width
-                          //height: `${imagePositions[index][imgIdx].height}px`, // Dynamically use the resized height
-                        }}
-                      />
-                    ))}
+                  {/* Render the PDF page */}
+                  <Page
+                    pageNumber={index + 1}
+                    width={465}
+                    className="relative"
+                  />
+
+                  {/* Overlay the selected images for the current page */}
+                  {selectedImages[index]?.map((image, imgIdx) => (
+                    <img
+                      key={image.key}
+                      src={image.src}
+                      alt={`Overlay image ${imgIdx}`}
+                      style={getImageStyles(index, imgIdx)} // Position the image using the styles
+                    />
+                  ))}
                 </div>
               ))}
             </Document>
