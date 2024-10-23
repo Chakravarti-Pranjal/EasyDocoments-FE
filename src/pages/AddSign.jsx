@@ -16,6 +16,7 @@ const AddSign = () => {
   const [selectedImages, setSelectedImages] = useState({});
   const [imagePositions, setImagePositions] = useState({});
   const [imageSize, setImageSize] = useState({ width: 50, height: 50 });
+  const [currImage,setcurrImage]=useState('')
   const [errorMessage, setErrorMessage] = useState(null);
   const pdfRef = useRef([]);
   const [fileDataUrl, setFileDataURL] = useState(null);
@@ -198,9 +199,11 @@ const handleDragEnd = (event, pageIndex, imageIndex) => {
   setImagePositions((prevState) => {
     const updatedPositions = [...prevState[pageIndex]];
     updatedPositions[imageIndex] = { x: newX, y: newY };
+    setcurrImage({ x: newX, y: newY })
     return { ...prevState, [pageIndex]: updatedPositions };
   });
 };
+
 
 const handleDragStart = () => {
   document.body.style.overflow = 'hidden'; // Disable scrolling
@@ -256,6 +259,7 @@ const handleDragStart = () => {
             width: adjustedWidth,
             height: adjustedHeight,
           });
+          
         }
       }
     }
@@ -265,13 +269,15 @@ const handleDragStart = () => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     setDownloadUrl(link.href);
-
+// console.log(imageSize,"hjk")
     navigate("/download", {
       state: {
         file: fileDataUrl,
         downloadUrl: link.href,
         selectedImages,
         imagePositions,
+        imageSize,
+        currImage
       },
     });
   };
@@ -473,6 +479,7 @@ const handleDragStart = () => {
                           imagePositions[index][imgIdx] || { x: 0, y:0}
                         }
                         size={imageSize}
+                        setImageSize={setImageSize}
                         pdfWidth={465}  
                         pdfHeight={610}
                         onRemove={() => removeImage(parseInt(index), image.key)}

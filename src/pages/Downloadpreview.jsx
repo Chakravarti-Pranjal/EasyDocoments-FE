@@ -1,16 +1,17 @@
 import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import { useState } from "react";
-import { saveAs } from "file-saver"; // Ensure you install file-saver for downloading
 
 const DownloadPreview = () => {
   const location = useLocation();
   const { state } = location || {};
-  const { file, downloadUrl, selectedImages, imagePositions } = state || {}; // Destructure imagePositions
-
+  const { file, downloadUrl, selectedImages, imagePositions,imageSize,currImage } = state || {}; // Destructure imagePositions
+console.log(currImage,"currImage")
+  const newWidth = Math.min(imageSize.width, 465 - imagePositions[0][0].x);
+  const newHeight = Math.min(imageSize.height, 610 - imagePositions[0][0].y);
   const [showPreview, setShowPreview] = useState(false);
   const [numPages, setNumPages] = useState(null);
-
+  console.log(imagePositions[0][0].x, "download")
   if (!file || !downloadUrl) {
     return <p>Error: No file preview or download available</p>;
   }
@@ -83,10 +84,12 @@ const DownloadPreview = () => {
                         }`}
                         className="absolute"
                         style={{
-                          left: `${imagePositions[index][imgIdx].x}px`,
-                          top: `${imagePositions[index][imgIdx].y}px`,
-                          width: `${imagePositions[index][imgIdx].width}px`, // Dynamically use the resized width
-                          height: `${imagePositions[index][imgIdx].height}px`, // Dynamically use the resized height
+                          left: `${imagePositions[index][imgIdx].x }px`,
+                          top: `${imagePositions[index][imgIdx].y }px`,
+                          width: `${newWidth}px`,
+                          height:`${newHeight}px`
+                         // width: `${imagePositions[index][imgIdx].width}px`, // Dynamically use the resized width
+                          //height: `${imagePositions[index][imgIdx].height}px`, // Dynamically use the resized height
                         }}
                       />
                     ))}

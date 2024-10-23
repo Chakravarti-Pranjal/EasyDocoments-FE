@@ -3,7 +3,7 @@ import { useDraggable } from "@dnd-kit/core";
 import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
 
-function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove }) {
+function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove,setImageSize }) {
   const [width, setWidth] = useState(size.width || 200);
   const [height, setHeight] = useState(size.height || 200);
   const [isDragging, setIsDragging] = useState(false);
@@ -17,7 +17,7 @@ function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove }
     // Ensure the resized image stays within the PDF page boundaries
     const newWidth = Math.min(size.width, pdfWidth - position.x);
     const newHeight = Math.min(size.height, pdfHeight - position.y);
-
+     setImageSize(size)
     setWidth(newWidth);
     setHeight(newHeight);
   };
@@ -42,7 +42,7 @@ function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove }
         <ResizableBox
           width={width}
           height={height}
-          minConstraints={[100, 100]}
+          minConstraints={[80, 40]}
           maxConstraints={[
             pdfWidth - clampedX, // Restrict maximum width to the remaining space in the PDF
             pdfHeight - clampedY, // Restrict maximum height to the remaining space in the PDF
