@@ -6,6 +6,7 @@ import { BiLogoInstagramAlt } from "react-icons/bi";
 import playStore from "../../public/assets/img_play_store.png";
 import { FaLinkedin } from "react-icons/fa";
 import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
 
 const Footer = () => {
   useEffect(() => {

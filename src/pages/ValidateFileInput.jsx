@@ -8,11 +8,6 @@ import { PDFDocument } from "pdf-lib";
 import { analytics, logEvent } from "../Firebase";
 import { GoPlus } from "react-icons/go"; // Importing the icon
 
-useEffect(() => {
-  // Track a page view event
-  logEvent(analytics, "validation.web"); // Correct usage of logEvent
-}, []);
-
 const ValidatedFileInput = ({ onFilesSelected, tool }) => {
   const [loading, setLoading] = useState(false); // Initialize loading state
 
@@ -145,6 +140,11 @@ const ValidatedFileInput = ({ onFilesSelected, tool }) => {
   const handleDragOver = (event) => {
     event.preventDefault();
   };
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "validation.web"); // Correct usage of logEvent
+  }, []);
 
   return (
     <>
