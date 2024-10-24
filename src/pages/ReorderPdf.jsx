@@ -24,13 +24,6 @@ const ReorderPdf = () => {
       return;
     }
 
-    useEffect(() => {
-      logEvent(analytics, "Reorder page.web", {
-        page_path: location.pathname,
-        page_title: document.title,
-      });
-    }, [location]);
-
     const newFile = selectedFile[0];
     const reader = new FileReader();
 
@@ -119,6 +112,13 @@ const ReorderPdf = () => {
       console.log("Updated fileDataURL:", fileDataURL);
     }
   }, [fileDataURL]);
+
+  useEffect(() => {
+    logEvent(analytics, "Reorder page.web", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   const handlePreview = () => {
     if (downloadUrl) {
