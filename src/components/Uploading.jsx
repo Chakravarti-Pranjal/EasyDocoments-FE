@@ -10,6 +10,7 @@ import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import UploadFile from "./UploadFile";
 import Loader from "./Loader";
 import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
