@@ -6,6 +6,7 @@ import { PDFDocument } from "pdf-lib";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import { useLocation } from "react-router-dom";
+import { analytics, logEvent } from "../Firebase";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
@@ -37,6 +38,12 @@ export const SplitPDF = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+  useEffect(() => {
+    logEvent(analytics, "Split Pdf", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages);

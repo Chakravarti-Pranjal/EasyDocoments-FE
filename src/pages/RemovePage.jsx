@@ -5,6 +5,7 @@ import { pdfjs, Document, Page } from "react-pdf";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import ValidatedFileInput from "./ValidateFileInput";
+import { analytics, logEvent } from "../Firebase";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -29,6 +30,13 @@ const RemovePage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pdfDoc]);
+
+  useEffect(() => {
+    logEvent(analytics, "Remove page", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   useEffect(() => {
     const loadPdf = async () => {

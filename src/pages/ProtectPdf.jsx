@@ -10,6 +10,7 @@ import axios from "axios";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
+import { analytics, logEvent } from "../Firebase";
 
 const ProtectPdf = () => {
   const [loading, setLoading] = useState(false);
@@ -30,6 +31,13 @@ const ProtectPdf = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    logEvent(analytics, "protactedpage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
 
   const handleFileSelected = (selectedFile) => {
     if (selectedFile.length > 1) {

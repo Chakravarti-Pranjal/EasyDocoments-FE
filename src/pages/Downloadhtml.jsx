@@ -3,9 +3,18 @@ import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { analytics, logEvent } from "../Firebase";
 
 function DownloadPage() {
   const location = useLocation();
+
+  useEffect(() => {
+    logEvent(analytics, "previewhtmlpage", {
+      page_path: location.pathname,
+      page_title: document.title,
+    });
+  }, [location]);
+
   const { htmlContent, fileName, pdfFile } = location.state || {
     htmlContent: null,
     fileName: null,
