@@ -5,8 +5,13 @@ import facebook from "../../public/assets/img_fb.svg";
 import { BiLogoInstagramAlt } from "react-icons/bi";
 import playStore from "../../public/assets/img_play_store.png";
 import { FaLinkedin } from "react-icons/fa";
+import { analytics, logEvent } from "../Firebase";
 
 const Footer = () => {
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Footer.web"); // Correct usage of logEvent
+  }, []);
   return (
     <footer className="bg-[#44B7BC] text-white py-8 z-50 w-full">
       <div className="px-4 z-50">

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa"; // Import icons for dropdown
 import icon from "../../public/assets/faq.svg";
 import { faqs } from "./Faq";
+import { analytics, logEvent } from "../Firebase";
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
   const [active, setActive] = useState(Object.keys(faqs)[0]);
@@ -9,6 +10,12 @@ const Faq = () => {
   useEffect(() => {
     // Scroll to the top when the component is mounted
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Faq.web");
+    // Correct usage of logEvent
   }, []);
 
   const handleToggle = (index) => {

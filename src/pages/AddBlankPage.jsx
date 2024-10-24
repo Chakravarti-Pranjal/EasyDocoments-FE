@@ -9,6 +9,7 @@ import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { GoPlusCircle } from "react-icons/go";
 import { FiMinusCircle } from "react-icons/fi";
+import { analytics, logEvent } from "../Firebase";
 
 const AddBlankPage = () => {
   const { state } = useLocation();
@@ -29,6 +30,11 @@ const AddBlankPage = () => {
       initializePdf();
     }
   }, [file]);
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "AddBlankpage.web"); // Correct usage of logEvent
+  }, []);
 
   const initializePdf = async () => {
     const reader = new FileReader();

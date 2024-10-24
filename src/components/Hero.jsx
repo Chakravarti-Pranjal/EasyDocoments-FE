@@ -11,8 +11,13 @@ import compress from "../../public/assets/compress.svg";
 import split from "../../public/assets/split.svg";
 import read from "../../public/assets/read.svg";
 import GoogleAds from "./GoogeleAds";
+import { analytics, logEvent } from "../Firebase";
 
 const Hero = () => {
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Hero.web"); // Correct usage of logEvent
+  }, []);
   return (
     <>
       <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[505px]">

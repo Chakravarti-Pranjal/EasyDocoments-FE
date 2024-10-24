@@ -1,7 +1,9 @@
 import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import { useState } from "react";
-import { saveAs } from "file-saver"; // Ensure you install file-saver for downloading
+import { saveAs } from "file-saver";
+// Ensure you install file-saver for downloading
+import { analytics, logEvent } from "../Firebase";
 
 const DownloadPreview = () => {
   const location = useLocation();
@@ -14,6 +16,11 @@ const DownloadPreview = () => {
   if (!file || !downloadUrl) {
     return <p>Error: No file preview or download available</p>;
   }
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "downloadprivew.web"); // Correct usage of logEvent
+  }, []);
 
   const togglePreview = () => {
     setShowPreview(!showPreview);

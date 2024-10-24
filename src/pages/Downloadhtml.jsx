@@ -9,7 +9,7 @@ function DownloadPage() {
   const location = useLocation();
 
   useEffect(() => {
-    logEvent(analytics, "previewhtmlpage", {
+    logEvent(analytics, "previewhtmlpage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

@@ -20,7 +20,7 @@ function PdfToHtml() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    logEvent(analytics, "pdfTohtmlpage", {
+    logEvent(analytics, "pdfTohtmlpage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

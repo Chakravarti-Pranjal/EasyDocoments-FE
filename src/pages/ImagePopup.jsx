@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
+import { analytics, logEvent } from "../Firebase";
 
 function DraggableImage({
   image,
@@ -19,6 +20,11 @@ function DraggableImage({
     id: "draggable-image",
     disabled: isDragging,
   });
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "homepopup.web"); // Correct usage of logEvent
+  }, []);
 
   const onResize = (event, { size }) => {
     // Ensure the resized image stays within the PDF page boundaries

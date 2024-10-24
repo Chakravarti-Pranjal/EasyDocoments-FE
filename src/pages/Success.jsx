@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { analytics, logEvent } from "../Firebase";
 
 function SuccessPage() {
   const location = useLocation();
@@ -15,6 +16,11 @@ function SuccessPage() {
   if (!file || !downloadUrl) {
     return <p>Error: No file to preview or download!</p>;
   }
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "sucess.web"); // Correct usage of logEvent
+  }, []);
 
   // Handle DOCX download
   const handleDownload = () => {

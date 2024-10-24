@@ -19,7 +19,7 @@ const DraggablePage = ({ fileDataURL, pages, setPages }) => {
 
   useEffect(() => {
     // Track a page view event
-    logEvent(analytics, "page_view"); // Correct usage of logEvent
+    logEvent(analytics, "Draggble.web"); // Correct usage of logEvent
   }, []);
   return (
     <DragDropContext onDragEnd={handleOnDragEnd}>

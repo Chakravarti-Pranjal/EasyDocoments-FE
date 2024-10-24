@@ -39,7 +39,7 @@ export const SplitPDF = () => {
     window.scrollTo(0, 0);
   }, []);
   useEffect(() => {
-    logEvent(analytics, "Split Pdf", {
+    logEvent(analytics, "Split Pdf.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

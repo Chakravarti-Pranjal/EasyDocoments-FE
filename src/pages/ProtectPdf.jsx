@@ -33,7 +33,7 @@ const ProtectPdf = () => {
   }, []);
 
   useEffect(() => {
-    logEvent(analytics, "protactedpage", {
+    logEvent(analytics, "protactedpage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

@@ -9,6 +9,7 @@ import { RxCross2 } from "react-icons/rx";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import UploadFile from "./UploadFile";
 import Loader from "./Loader";
+import { analytics, logEvent } from "../Firebase";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -20,6 +21,11 @@ const Uploading = () => {
   const [showPreview, setShowPreview] = useState(false); // State for preview mode
   const [numPages, setNumPages] = useState(null); // State to track the number of pages in the PDF
   const [loading, setLoading] = useState(false); // State for loading indicator
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "uploading.web"); // Correct usage of logEvent
+  }, []);
 
   const onFilesSelected = (files) => {
     const newFiles = Array.from(files).map((file) => ({

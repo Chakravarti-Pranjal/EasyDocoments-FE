@@ -28,7 +28,7 @@ const CompressPDF = () => {
   }, []);
 
   useEffect(() => {
-    logEvent(analytics, "Compresspage", {
+    logEvent(analytics, "Compresspage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

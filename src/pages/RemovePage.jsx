@@ -32,7 +32,7 @@ const RemovePage = () => {
   }, [pdfDoc]);
 
   useEffect(() => {
-    logEvent(analytics, "Remove page", {
+    logEvent(analytics, "Remove page.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

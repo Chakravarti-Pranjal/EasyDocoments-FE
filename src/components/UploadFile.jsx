@@ -6,9 +6,15 @@ import axios from "axios";
 import { GoPlus } from "react-icons/go";
 import Loader from "./Loader";
 import { pdfjs } from "react-pdf";
+import { analytics, logEvent } from "../Firebase";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
+
+useEffect(() => {
+  // Track a page view event
+  logEvent(analytics, "uploadFile.web"); // Correct usage of logEvent
+}, []);
 
 const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
   const [loading, setLoading] = useState(false);

@@ -7,6 +7,7 @@ import "toastr/build/toastr.min.css";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import UploadFile from "../components/UploadFile";
+import { analytics, logEvent } from "../Firebase";
 
 const RotatePDF = () => {
   window.scrollTo(0, 0); // Scroll to top on mount
@@ -27,6 +28,11 @@ const RotatePDF = () => {
       setAngle(rotationAngles);
     }
   }, [rotationAngles]);
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Rotate.web"); // Correct usage of logEvent
+  }, []);
 
   const handleFileSelected = (files) => {
     if (files.length > 1) {

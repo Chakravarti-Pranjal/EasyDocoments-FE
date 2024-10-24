@@ -5,8 +5,13 @@ import "toastr/build/toastr.min.css";
 import Loader from "../components/Loader";
 import axios from "axios";
 import { PDFDocument } from "pdf-lib";
-
+import { analytics, logEvent } from "../Firebase";
 import { GoPlus } from "react-icons/go"; // Importing the icon
+
+useEffect(() => {
+  // Track a page view event
+  logEvent(analytics, "validation.web"); // Correct usage of logEvent
+}, []);
 
 const ValidatedFileInput = ({ onFilesSelected, tool }) => {
   const [loading, setLoading] = useState(false); // Initialize loading state

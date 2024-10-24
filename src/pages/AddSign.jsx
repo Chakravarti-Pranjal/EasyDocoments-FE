@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import DraggableImage from "./ImagePopup";
 import Loader from "../components/Loader";
 import toastr from "toastr";
+import { analytics, logEvent } from "../Firebase";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
@@ -28,6 +29,10 @@ const AddSign = () => {
 
   const navigate = useNavigate();
 
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Addsign.web"); // Correct usage of logEvent
+  }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pdfFile]);
