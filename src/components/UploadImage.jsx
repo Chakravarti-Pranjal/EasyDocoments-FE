@@ -3,9 +3,15 @@ import Loader from "./Loader";
 import { GoPlus } from "react-icons/go";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
+import { analytics, logEvent } from "../Firebase";
 
 const UploadImage = ({ onFilesSelected, useIcon }) => {
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "uploadimage.web"); // Correct usage of logEvent
+  }, []);
 
   const handleFile = async (files) => {
     if (!files || files.length === 0) return;

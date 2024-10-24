@@ -1,7 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { analytics, logEvent } from "../Firebase";
 
 const Privacy = () => {
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "privicy.web"); // Correct usage of logEvent
+  }, []);
   window.scrollTo({ top: 0, behavior: "auto" });
   return (
     <div className="w-full font-[inter] bg-[#efefef] py-5">

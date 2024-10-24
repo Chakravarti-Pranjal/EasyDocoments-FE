@@ -22,7 +22,7 @@ function PdfToDocs() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    logEvent(analytics, "pdf to doc", {
+    logEvent(analytics, "pdf to doc.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

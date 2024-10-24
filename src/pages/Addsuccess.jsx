@@ -19,7 +19,7 @@ function AddSuccess() {
   }
 
   useEffect(() => {
-    logEvent(analytics, "AddBlankpage", {
+    logEvent(analytics, "AddBlankpage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

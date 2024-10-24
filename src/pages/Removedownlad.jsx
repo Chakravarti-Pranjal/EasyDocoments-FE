@@ -24,7 +24,7 @@ function Removedownlad() {
   }, [pdfBytes]);
 
   useEffect(() => {
-    logEvent(analytics, "Removedownloadpage", {
+    logEvent(analytics, "Removedownloadpage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

@@ -24,7 +24,7 @@ function Addpagenumber() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    logEvent(analytics, "AddpageNumber", {
+    logEvent(analytics, "AddpageNumber.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

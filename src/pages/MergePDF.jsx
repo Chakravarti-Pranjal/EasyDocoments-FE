@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 const MergePDF = () => {
   useEffect(() => {
-    logEvent(analytics, "mergepdf", {
+    logEvent(analytics, "mergepdf.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

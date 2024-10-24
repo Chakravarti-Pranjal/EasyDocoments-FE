@@ -24,7 +24,7 @@ const Addimage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    logEvent(analytics, "AddImagepage", {
+    logEvent(analytics, "AddImagepage.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

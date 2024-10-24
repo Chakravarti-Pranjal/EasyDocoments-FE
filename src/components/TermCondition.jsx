@@ -1,7 +1,12 @@
 import React from "react";
-
+import { analytics, logEvent } from "../Firebase";
 const TermCondition = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Termcondtion.web"); // Correct usage of logEvent
+  }, []);
   return (
     <>
       <div className="flex justify-center items-start p-4 w-full bg-[#efefef] font-[inter]">

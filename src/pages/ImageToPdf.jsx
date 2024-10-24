@@ -29,7 +29,7 @@ const ImageToPdf = () => {
   }, []);
 
   useEffect(() => {
-    logEvent(analytics, "imageTo pdf", {
+    logEvent(analytics, "imageTo pdf.web", {
       page_path: location.pathname,
       page_title: document.title,
     });

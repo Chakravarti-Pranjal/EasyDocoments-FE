@@ -25,7 +25,7 @@ const ReorderPdf = () => {
     }
 
     useEffect(() => {
-      logEvent(analytics, "Reorder page", {
+      logEvent(analytics, "Reorder page.web", {
         page_path: location.pathname,
         page_title: document.title,
       });

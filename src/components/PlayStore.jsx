@@ -4,8 +4,13 @@ import ipLeft from "../../public/assets/ipLeft.svg";
 import ipRight from "../../public/assets/ipRight.svg";
 import media from "../../public/assets/media.svg";
 import stars from "../../public/assets/stars.svg";
+import { analytics, logEvent } from "../Firebase";
 
 const PlayStore = () => {
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "playstore.web"); // Correct usage of logEvent
+  }, []);
   return (
     <div className="w-full font-[inter] text-center ">
       <h3 className="text-center text-[2.1rem] font-bold pt-20 pb-2">

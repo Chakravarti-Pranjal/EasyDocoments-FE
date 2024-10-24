@@ -3,7 +3,9 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { Link } from "react-scroll";
 import pdfIcon from "../../public/assets/logo_easy.svg";
 import money from "../../public/assets/money.png";
-import { CgMenuRightAlt, CgClose } from "react-icons/cg"; // Import close icon for mobile menu
+import { CgMenuRightAlt, CgClose } from "react-icons/cg";
+// Import close icon for mobile menu
+import { analytics, logEvent } from "../Firebase";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +14,11 @@ const Navbar = () => {
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Navbar.web"); // Correct usage of logEvent
+  }, []);
 
   const handleNavigation = (path, toolPath) => {
     if (toolPath) {

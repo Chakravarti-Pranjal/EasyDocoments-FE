@@ -30,8 +30,13 @@ import pdf2word1 from "../../public/assets/pdf2word1.svg";
 import pdf2word2 from "../../public/assets/pdf2word2.svg";
 import addSign1 from "../../public/assets/addSign1.svg";
 import addSign2 from "../../public/assets/addSign2.svg";
+import { analytics, logEvent } from "../Firebase";
 
 function Tools() {
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "Tool.web"); // Correct usage of logEvent
+  }, []);
   return (
     <div
       className="w-full bg-[#F1FEFF] pb-10 font-[inter]"

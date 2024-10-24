@@ -2,8 +2,13 @@ import React from "react";
 import step1 from "../../public/assets/step1.svg";
 import step2 from "../../public/assets/step2.svg";
 import step3 from "../../public/assets/step3.svg";
+import { analytics, logEvent } from "../Firebase";
 
 const Steps = () => {
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "step.web"); // Correct usage of logEvent
+  }, []);
   return (
     <div className="w-full ">
       <div className=" mx-auto text-center pt-28 pb-20 font-[inter] lg:w-[1080px]">
