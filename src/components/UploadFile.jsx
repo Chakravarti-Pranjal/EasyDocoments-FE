@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
@@ -10,11 +10,6 @@ import { analytics, logEvent } from "../Firebase";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
-
-useEffect(() => {
-  // Track a page view event
-  logEvent(analytics, "uploadFile.web"); // Correct usage of logEvent
-}, []);
 
 const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
   const [loading, setLoading] = useState(false);
@@ -113,6 +108,11 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
       fileInput.click();
     }
   };
+
+  useEffect(() => {
+    // Track a page view event
+    logEvent(analytics, "uploadFile.web"); // Correct usage of logEvent
+  }, []);
 
   return (
     <>

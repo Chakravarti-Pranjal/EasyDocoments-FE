@@ -3,6 +3,7 @@ import step1 from "../../public/assets/step1.svg";
 import step2 from "../../public/assets/step2.svg";
 import step3 from "../../public/assets/step3.svg";
 import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
 
 const Steps = () => {
   useEffect(() => {

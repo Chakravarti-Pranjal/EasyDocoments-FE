@@ -12,6 +12,7 @@ import split from "../../public/assets/split.svg";
 import read from "../../public/assets/read.svg";
 import GoogleAds from "./GoogeleAds";
 import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
 
 const Hero = () => {
   useEffect(() => {

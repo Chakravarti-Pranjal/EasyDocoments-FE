@@ -5,6 +5,7 @@ import ipRight from "../../public/assets/ipRight.svg";
 import media from "../../public/assets/media.svg";
 import stars from "../../public/assets/stars.svg";
 import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
 
 const PlayStore = () => {
   useEffect(() => {
