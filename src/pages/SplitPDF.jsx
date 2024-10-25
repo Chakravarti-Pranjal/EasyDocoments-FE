@@ -38,9 +38,7 @@ export const SplitPDF = () => {
   const [loading, setLoading] = useState(false);
   const [disableApply, setDisableApply] = useState(true);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+
   useEffect(() => {
     logEvent(analytics, "Split Pdf.web", {
       page_path: location.pathname,
