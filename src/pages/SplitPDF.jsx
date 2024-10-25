@@ -27,7 +27,7 @@ export const SplitPDF = () => {
   const [file, setFile] = useState(state?.file || null);
   const [ranges, setRanges] = useState([{ from: "1", to: "3" }]);
   const [zipUrl, setZipUrl] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState({ custom: "", fixed: "" });
   const [pdfSplit, setPdfSplit] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [fileDataUrl, setFileDataURL] = useState(null);
@@ -45,11 +45,23 @@ export const SplitPDF = () => {
       page_title: document.title,
     });
     window.scrollTo(0, 0);
-  }, [location]);
+  },[]);
 
-  const onDocumentLoadSuccess = ({ numPages }) => {
+ 
+
+  const onDocumentLoadSuccess = ({ numPages }) => { 
     setNumPages(numPages);
     setIsLoading(false);
+
+    if(numPages === 1){
+      toastr.error("Single-page PDFs are not allowed. Please upload a multi-page PDF.");
+      setSelectedFile([]);
+     setDisableApply(true);
+      setFile(null);
+    } else{
+      setError({ custom: "", fixed: "" });
+    setDisableApply(false);
+    }
   };
 
   const handleRangeChange = (index, field, value) => {
@@ -57,14 +69,11 @@ export const SplitPDF = () => {
 
     const newRanges = [...ranges];
     newRanges[index][field] = value;
-
+    
     // checking the negative value
     if (value < 0) {
-      setError(
-        `Invalid value for Range ${index + 1}: Page value must be positive.`
-      );
-    } else {
-      setError(""); // Clear the error if the value is valid
+      setError((prev) => ({ ...prev, custom: `Invalid value for Range ${index + 1}: Page value must be positive.` }));
+      setError((prev) => ({ ...prev, custom: "" })); 
     }
     setRanges(newRanges);
     validateRanges(newRanges);
@@ -77,75 +86,60 @@ export const SplitPDF = () => {
       const fromValue = parseInt(ranges[i].from);
       const toValue = parseInt(ranges[i].to);
 
+      if (i === 0 && fromValue === 1 && toValue === numPages) {
+        setError((prev) => ({ ...prev, custom: "Invalid range, as you can't split the whole pdf at a time" }));
+        isValid = false;
+        break;
+      }
       if (!fromValue || !toValue) {
-        setError(
-          `Invalid range for Range ${
-            i + 1
-          }: Both "from" and "to" values must be provided.`
-        );
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Both "from" and "to" values must be provided.` }));
         isValid = false;
         break;
       }
 
       if (isNaN(fromValue) || isNaN(toValue)) {
-        setError(
-          `Invalid range for Range ${i + 1}: Both values must be numbers.`
-        );
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Both values must be numbers.` }));
+        isValid = false;
+        break;
+      }
+        if(fromValue === toValue){
+           setError((prev) => ({ ...prev, custom: `Invalid range both value can't be same.`}));
+            isValid = false;
+            break;
+        }
+      if (fromValue < 1 || toValue < 1) {
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Page values must be greater than 0.` }));
         isValid = false;
         break;
       }
 
-      if (fromValue < 1 || toValue < 1) {
-        setError(
-          `Invalid range for Range ${
-            i + 1
-          }: Page values must be greater than 0.`
-        );
-        isValid = false;
-        break;
-      }
-      // checking for negitive values
       if (fromValue < 0 || toValue < 0) {
-        setError(
-          `Invalid range for Range ${i + 1} : Page value must be Positive`
-        );
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Page value must be Positive` }));
         isValid = false;
         break;
       }
       if (fromValue > toValue) {
-        setError(
-          `Invalid range for Range ${
-            i + 1
-          }: "From" value must be less than or equal to "To" value.`
-        );
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: "From" value must be less than or equal to "To" value.` }));
         isValid = false;
         break;
       }
 
       if (toValue > numPages) {
-        setError(
-          `Invalid range for Range ${
-            i + 1
-          }: "To" value must be less than or equal to the number of pages.`
-        );
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: "To" value must be less than or equal to the number of pages.` }));
         isValid = false;
         break;
       }
 
       // Additional range validation
       if (i > 0 && fromValue <= ranges[i - 1].to) {
-        setError(
-          `Invalid range for Range ${
-            i + 1
-          }: Start page must be after the previous range.`
-        );
+        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Start page must be after the previous range.` }));
         isValid = false;
         break;
       }
     }
 
     if (isValid) {
-      setError(""); 
+      setError((prev) => ({ ...prev, custom: "" })); // Clear custom error if valid
     }
 
     return isValid;
@@ -182,7 +176,6 @@ export const SplitPDF = () => {
               for (const [index, range] of ranges.entries()) {
                 const fromValue = parseInt(range.from);
                 const toValue = parseInt(range.to);
-
                 const newPdfDoc = await PDFDocument.create();
                 for (let i = fromValue - 1; i < toValue; i++) {
                   const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
@@ -214,9 +207,7 @@ export const SplitPDF = () => {
             } else if (subActive === "fixed") {
               const pagesPerPdf = Number(userInput);
               if (pagesPerPdf < 0) {
-                setError(
-                  `Invalid range for Range ${pagesPerPdf} : Page value must be Positive`
-                );
+                setError((prev) => ({ ...prev, fixed: `Invalid range for Range ${pagesPerPdf}: Page value must be Positive` }));
                 setLoading(false);
                 return;
               }
@@ -299,7 +290,7 @@ export const SplitPDF = () => {
 
   const handlePreview = () => {
     if (file) {
-      setShowPreview(true); // Enable preview mode
+      setShowPreview(true);
     } else {
       toastr.error("No merged PDF available for preview.", "Error");
     }
@@ -308,22 +299,15 @@ const handleFixedInput = (e) =>{
   const value = Math.max( e.target.value); 
   setUserInput(value);
 
-  if(value < 0){
-    setError(
-      "Page value must be Positive"
-    );
-    setLoading(false);
+  if (value <= 0) {
+    setError((prev) => ({ ...prev, fixed: "Page value must be greater than 0." })); 
     setDisableApply(true);
     return;
   }
-  if(value > numPages){
-    setError(
-      "Page value must be less than PDF pages"
-    );
-    setUserInput(null);
+  if (value >= numPages) {
+    setError((prev) => ({ ...prev, fixed: "Page value must be less than the total number of pages." })); 
+    // setUserInput(null);
     setDisableApply(true);
-    setPdfSplit(false);
-    setLoading(false);
     return;
   }
  if(value > numPages - 1){
@@ -335,15 +319,14 @@ const handleFixedInput = (e) =>{
   setPdfSplit(false);
   setLoading(false);
   return;
- }
-
-  setError("")
+}
+setError((prev) => ({ ...prev, fixed: "" }));
   setDisableApply(false);
   return;
 }
   return (
     <>
-      {selectedFiles.length < 1 ? (
+      {selectedFiles.length < 1  ? (
         <div className="w-full bg-[#EFEFEF] py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
@@ -420,7 +403,7 @@ const handleFixedInput = (e) =>{
                     </div>
                   </div>
 
-                  {active === "split" && (
+                  {active === "split"  && (
                     <>
                       <div className="flex items-center justify-center mb-8">
                         <div className="mx-auto  border-2 border-gray-400 rounded-full py-3 text-lg">
@@ -523,9 +506,9 @@ const handleFixedInput = (e) =>{
                           ))}
 
                           <div className="h-10 ">
-                          {error && (
+                          {error.custom && (
                             <div className="text-red-600 font-semibold mt-4  ">
-                              {error}
+                              {error.custom}
                             </div>
                           )}
                           </div>
@@ -543,7 +526,7 @@ const handleFixedInput = (e) =>{
                                 value={userInput}
                                 onChange={handleFixedInput}
                                 className="border-none p-2 w-16 text-center bg-[#F5F5F5] outline-none "
-                                min=""
+                            
                                 placeholder="0"
                                 max={numPages}
                                 required
@@ -563,9 +546,9 @@ const handleFixedInput = (e) =>{
                           </div>
 
                           <div className="h-10 ">
-                          {error && (
+                          {error.fixed && (
                             <div className="text-red-600 font-semibold mt-4  ">
-                              {error}
+                              {error.fixed}
                             </div>
                           )}
                           </div>
