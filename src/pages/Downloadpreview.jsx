@@ -1,14 +1,14 @@
 import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
-import { useState } from "react";
-import { saveAs } from "file-saver";
+import { useState, useEffect } from "react";
 // Ensure you install file-saver for downloading
 import { analytics, logEvent } from "../Firebase";
 
 const DownloadPreview = () => {
   const location = useLocation();
   const { state } = location || {};
-  const { file, downloadUrl, selectedImages, imagePositions, imageSize } = state || {}; 
+  const { file, downloadUrl, selectedImages, imagePositions, imageSize } =
+    state || {};
 
   const [showPreview, setShowPreview] = useState(false);
   const [numPages, setNumPages] = useState(null);
