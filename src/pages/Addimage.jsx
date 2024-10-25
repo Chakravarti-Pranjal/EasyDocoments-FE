@@ -1,5 +1,5 @@
 import ValidatedFileInput from "./ValidateFileInput";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { DndContext } from "@dnd-kit/core";
 import { pdfjs } from "react-pdf";
 import { PDFDocument } from "pdf-lib";
@@ -28,9 +28,10 @@ const Addimage = () => {
       page_path: location.pathname,
       page_title: document.title,
     });
+    window.scrollTo(0, 0);
   }, [location]);
 
-  window.scrollTo(0, 0);
+ 
 
   const handleFileSelected = async (file) => {
     if (file) {

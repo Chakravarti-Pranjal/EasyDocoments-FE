@@ -196,21 +196,16 @@ const AddSign = () => {
       )
     );
 
-    // Update positions
     setImagePositions((prevState) => {
       const updatedPositions = [...prevState[pageIndex]];
       updatedPositions[imageIndex] = { x: newX, y: newY };
+      setcurrImage({ x: newX, y: newY })
       return { ...prevState, [pageIndex]: updatedPositions };
     });
   };
   // Update positions
-  setImagePositions((prevState) => {
-    const updatedPositions = [...prevState[pageIndex]];
-    updatedPositions[imageIndex] = { x: newX, y: newY };
-    setcurrImage({ x: newX, y: newY })
-    return { ...prevState, [pageIndex]: updatedPositions };
-  });
-};
+ 
+
 
 
   const handleDragStart = () => {
@@ -317,7 +312,7 @@ const AddSign = () => {
       }
       return updatedPositions;
     });
-  };
+  }
 
   return (
     <>
@@ -437,30 +432,6 @@ const AddSign = () => {
         ) : isLoading ? (
           <Loader />
         ) : (
-          <div className="pdf-preview-container">
-            <div className="pdf-preview">
-              {Object.keys(pdfPages).map((index) => (
-                <div
-                  key={index}
-                  className="pdf-page"
-                  style={{
-                    position: "relative",
-                    margin: 10,
-                    textAlign: "center",
-                  }}
-                >
-                  <label
-                    htmlFor={`file-input-${index}`}
-                    className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full my-5 inline-block`}
-                  >
-                    Choose Image
-                  </label>
-                  <div className="relative ">
-                    <img
-                      src={pdfPages[index]}
-                      alt={`Page ${parseInt(index) + 1}`}
-                      ref={(el) => (pdfRef.current[index] = el)}
-                    />
          <div className="pdf-preview-container">
            <div className="pdf-preview">
             {Object.keys(pdfPages).map((index) => (
@@ -496,34 +467,7 @@ const AddSign = () => {
                       multiple
                     />
 
-                    {selectedImages[index] &&
-                      selectedImages[index].map((image, imgIdx) => (
-                        <DndContext
-                          key={image.key}
-                          onDragStart={handleDragStart}
-                          onDragEnd={(event) =>
-                            handleDragEnd(event, parseInt(index), imgIdx)
-                          }
-                        >
-                          <DraggableImage
-                            image={image} // Ensure each DraggableImage has a unique key
-                            position={
-                              imagePositions[index][imgIdx] || { x: 0, y: 0 }
-                            }
-                            size={imageSize}
-                            pdfWidth={465}
-                            pdfHeight={610}
-                            onRemove={() =>
-                              removeImage(parseInt(index), image.key)
-                            }
-                          />
-                        </DndContext>
-                      ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+                   
                 {selectedImages[index] &&
                   selectedImages[index].map((image, imgIdx) => (
                     <DndContext
