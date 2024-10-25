@@ -1,5 +1,5 @@
 import ValidatedFileInput from "./ValidateFileInput";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { DndContext } from "@dnd-kit/core";
 import { pdfjs } from "react-pdf";
 import { PDFDocument } from "pdf-lib";
@@ -28,9 +28,10 @@ const Addimage = () => {
       page_path: location.pathname,
       page_title: document.title,
     });
+    window.scrollTo(0, 0);
   }, [location]);
 
-  window.scrollTo(0, 0);
+ 
 
   const handleFileSelected = async (file) => {
     if (file) {
@@ -187,6 +188,7 @@ const Addimage = () => {
         downloadUrl: link.href,
         selectedImages,
         imagePositions,
+        imageSize,
       },
     });
   };
@@ -262,23 +264,37 @@ const Addimage = () => {
                 />
 
                 {selectedImages[index] &&
-                  selectedImages[index].map((image, imgIdx) => (
-                    <DndContext
-                      key={image.key}
-                      onDragEnd={(event) =>
-                        handleDragEnd(event, parseInt(index), imgIdx)
-                      }
-                    >
-                      <DraggableImage
-                        key={image.key} // Ensure each DraggableImage has a unique key
-                        src={image.src}
-                        position={
-                          imagePositions[index][imgIdx] || { x: 0, y: 0 }
-                        }
-                        size={imageSize}
-                      />
-                    </DndContext>
-                  ))}
+  selectedImages[index].map((image, imgIdx) => (
+    <DndContext
+      key={image.key}
+      onDragEnd={(event) =>
+        handleDragEnd(event, parseInt(index), imgIdx)
+      }
+    >
+      <DraggableImage
+        key={image.key}
+        image={image} 
+        position={imagePositions[index][imgIdx] || { x: 0, y: 0 }}
+        size={imageSize} 
+        pdfWidth={pdfRef.current[index]?.offsetWidth || 465} 
+        pdfHeight={pdfRef.current[index]?.offsetHeight || 600} 
+        setImageSize={(size) => {
+          setImageSize(size);
+          // Update image size if needed
+        }}
+        onRemove={(imageKey) => {
+          // Logic to remove the image by its key
+          setSelectedImages((prevImages) => {
+            const updatedImages = { ...prevImages };
+            updatedImages[index] = updatedImages[index].filter(
+              (img) => img.key !== imageKey
+            );
+            return updatedImages;
+          });
+        }}
+      />
+    </DndContext>
+  ))}
               </div>
             ))}
           </div>
