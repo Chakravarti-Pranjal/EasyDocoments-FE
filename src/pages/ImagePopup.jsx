@@ -4,14 +4,7 @@ import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
 import { analytics, logEvent } from "../Firebase";
 
-function DraggableImage({
-  image,
-  position,
-  size,
-  pdfWidth,
-  pdfHeight,
-  onRemove,
-}) {
+function DraggableImage({ image, position, size, pdfWidth, pdfHeight, onRemove,setImageSize }) {
   const [width, setWidth] = useState(size.width || 200);
   const [height, setHeight] = useState(size.height || 200);
   const [isDragging, setIsDragging] = useState(false);
@@ -30,7 +23,7 @@ function DraggableImage({
     // Ensure the resized image stays within the PDF page boundaries
     const newWidth = Math.min(size.width, pdfWidth - position.x);
     const newHeight = Math.min(size.height, pdfHeight - position.y);
-
+     setImageSize(size)
     setWidth(newWidth);
     setHeight(newHeight);
   };
@@ -55,7 +48,7 @@ function DraggableImage({
         <ResizableBox
           width={width}
           height={height}
-          minConstraints={[100, 100]}
+          minConstraints={[80, 40]}
           maxConstraints={[
             pdfWidth - clampedX, // Restrict maximum width to the remaining space in the PDF
             pdfHeight - clampedY, // Restrict maximum height to the remaining space in the PDF

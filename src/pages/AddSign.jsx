@@ -17,6 +17,7 @@ const AddSign = () => {
   const [selectedImages, setSelectedImages] = useState({});
   const [imagePositions, setImagePositions] = useState({});
   const [imageSize, setImageSize] = useState({ width: 50, height: 50 });
+  const [currImage,setcurrImage]=useState('')
   const [errorMessage, setErrorMessage] = useState(null);
   const pdfRef = useRef([]);
   const [fileDataUrl, setFileDataURL] = useState(null);
@@ -200,13 +201,17 @@ const AddSign = () => {
       )
     );
 
-    // Update positions
     setImagePositions((prevState) => {
       const updatedPositions = [...prevState[pageIndex]];
       updatedPositions[imageIndex] = { x: newX, y: newY };
+      setcurrImage({ x: newX, y: newY })
       return { ...prevState, [pageIndex]: updatedPositions };
     });
   };
+  // Update positions
+ 
+
+
 
   const handleDragStart = () => {
     document.body.style.overflow = "hidden"; // Disable scrolling
@@ -262,6 +267,7 @@ const AddSign = () => {
             width: adjustedWidth,
             height: adjustedHeight,
           });
+          
         }
       }
     }
@@ -271,13 +277,15 @@ const AddSign = () => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     setDownloadUrl(link.href);
-
+// console.log(imageSize,"hjk")
     navigate("/download", {
       state: {
         file: fileDataUrl,
         downloadUrl: link.href,
         selectedImages,
         imagePositions,
+        imageSize,
+        currImage
       },
     });
   };
@@ -309,7 +317,7 @@ const AddSign = () => {
       }
       return updatedPositions;
     });
-  };
+  }
 
   return (
     <>
@@ -429,30 +437,30 @@ const AddSign = () => {
         ) : isLoading ? (
           <Loader />
         ) : (
-          <div className="pdf-preview-container">
-            <div className="pdf-preview">
-              {Object.keys(pdfPages).map((index) => (
-                <div
-                  key={index}
-                  className="pdf-page"
-                  style={{
-                    position: "relative",
-                    margin: 10,
-                    textAlign: "center",
-                  }}
+         <div className="pdf-preview-container">
+           <div className="pdf-preview">
+            {Object.keys(pdfPages).map((index) => (
+              <div
+                key={index}
+                className="pdf-page"
+                style={{
+                  position: "relative",
+                  marginBottom: 10,
+                  textAlign: "center",
+                }}
+              >
+                <label
+                  htmlFor={`file-input-${index}`}
+                  className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full mb-5 inline-block`}
                 >
-                  <label
-                    htmlFor={`file-input-${index}`}
-                    className={`bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 px-8 rounded-full my-5 inline-block`}
-                  >
-                    Choose Image
-                  </label>
-                  <div className="relative ">
-                    <img
-                      src={pdfPages[index]}
-                      alt={`Page ${parseInt(index) + 1}`}
-                      ref={(el) => (pdfRef.current[index] = el)}
-                    />
+                  Choose Image
+                </label>
+                <div className="relative ">
+                <img
+                  src={pdfPages[index]}
+                  alt={`Page ${parseInt(index) + 1}`}
+                  ref={(el) => (pdfRef.current[index] = el)}
+                />
 
                     <input
                       type="file"
@@ -464,34 +472,34 @@ const AddSign = () => {
                       multiple
                     />
 
-                    {selectedImages[index] &&
-                      selectedImages[index].map((image, imgIdx) => (
-                        <DndContext
-                          key={image.key}
-                          onDragStart={handleDragStart}
-                          onDragEnd={(event) =>
-                            handleDragEnd(event, parseInt(index), imgIdx)
-                          }
-                        >
-                          <DraggableImage
-                            image={image} // Ensure each DraggableImage has a unique key
-                            position={
-                              imagePositions[index][imgIdx] || { x: 0, y: 0 }
-                            }
-                            size={imageSize}
-                            pdfWidth={465}
-                            pdfHeight={610}
-                            onRemove={() =>
-                              removeImage(parseInt(index), image.key)
-                            }
-                          />
-                        </DndContext>
-                      ))}
-                  </div>
+                   
+                {selectedImages[index] &&
+                  selectedImages[index].map((image, imgIdx) => (
+                    <DndContext
+                      key={image.key}
+                      onDragStart={handleDragStart}
+                      onDragEnd={(event) =>
+                        handleDragEnd(event, parseInt(index), imgIdx)
+                      }
+                    >
+                      <DraggableImage
+                        image={image} // Ensure each DraggableImage has a unique key
+                        position={
+                          imagePositions[index][imgIdx] || { x: 0, y:0}
+                        }
+                        size={imageSize}
+                        setImageSize={setImageSize}
+                        pdfWidth={465}  
+                        pdfHeight={610}
+                        onRemove={() => removeImage(parseInt(index), image.key)}
+                      />
+                    </DndContext>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
+         </div>
         )}
       </div>
     </>

@@ -23,9 +23,9 @@ const CompressPDF = () => {
   const [showPreview, setShowPreview] = useState(false); // State to control preview visibility
   const [numPages, setNumPages] = useState(null); // State to store number of pages
 
-  useEffect(() => {
+  
     window.scrollTo(0, 0);
-  }, []);
+  
 
   useEffect(() => {
     logEvent(analytics, "Compresspage.web", {
