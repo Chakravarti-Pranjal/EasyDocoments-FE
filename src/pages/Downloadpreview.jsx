@@ -8,7 +8,8 @@ import { analytics, logEvent } from "../Firebase";
 const DownloadPreview = () => {
   const location = useLocation();
   const { state } = location || {};
-  const { file, downloadUrl, selectedImages, imagePositions, imageSize } = state || {}; 
+  const { file, downloadUrl, selectedImages, imagePositions, imageSize } =
+    state || {};
 
   const [showPreview, setShowPreview] = useState(false);
   const [numPages, setNumPages] = useState(null);
