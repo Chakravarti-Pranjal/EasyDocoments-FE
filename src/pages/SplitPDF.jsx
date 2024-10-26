@@ -1,5 +1,5 @@
 import UploadFile from "../components/UploadFile";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { pdfjs, Document, Page } from "react-pdf";
 import JSZip from "jszip";
 import { PDFDocument } from "pdf-lib";
@@ -34,9 +34,9 @@ export const SplitPDF = () => {
   const [active, setActive] = useState("split");
   const [subActive, setSubActive] = useState("custom");
   const [showPreview, setShowPreview] = useState();
-  const [userInput, setUserInput] = useState();
+  const [userInput, setUserInput] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [disableApply, setDisableApply] = useState(true);
+  const [disableApply, setDisableApply] = useState(false);
 
 
   useEffect(() => {
@@ -60,7 +60,6 @@ export const SplitPDF = () => {
       setFile(null);
     } else{
       setError({ custom: "", fixed: "" });
-    setDisableApply(false);
     }
   };
 
@@ -102,11 +101,6 @@ export const SplitPDF = () => {
         isValid = false;
         break;
       }
-        if(fromValue === toValue){
-           setError((prev) => ({ ...prev, custom: `Invalid range both value can't be same.`}));
-            isValid = false;
-            break;
-        }
       if (fromValue < 1 || toValue < 1) {
         setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Page values must be greater than 0.` }));
         isValid = false;
@@ -139,7 +133,10 @@ export const SplitPDF = () => {
     }
 
     if (isValid) {
-      setError((prev) => ({ ...prev, custom: "" })); // Clear custom error if valid
+      setError((prev) => ({ ...prev, custom: "" })); 
+      setDisableApply(false);
+    }else{
+       setDisableApply(true);
     }
 
     return isValid;
@@ -155,7 +152,11 @@ export const SplitPDF = () => {
     if (!validateRanges(ranges)) return;
     setPdfSplit(true);
     setLoading(true); // starting the loader
-
+    if(disableApply){
+      console.log('Disable Apply status:', disableApply);
+      setDisableApply(true);
+      return;
+    }
     try {
       setIsLoading(true);
 
@@ -268,7 +269,7 @@ export const SplitPDF = () => {
     }
   };
 
-  const handleFileSelected = (selectedFile) => {
+const handleFileSelected = (selectedFile) => {
     if (selectedFile.length > 1) {
       toastr.error("Please select only one file");
     } else {
@@ -282,7 +283,7 @@ export const SplitPDF = () => {
           setSelectedFile(selectedFile); // Keep track of the selected file
         };
       } else {
-        setError("Please select a valid PDF file.");
+          setError("Please select a valid PDF file.");
         toastr.error("Invalid file type. Please select a PDF.", "Error");
       }
     }
@@ -295,35 +296,36 @@ export const SplitPDF = () => {
       toastr.error("No merged PDF available for preview.", "Error");
     }
   };
-const handleFixedInput = (e) =>{
-  const value = Math.max( e.target.value); 
-  setUserInput(value);
-
-  if (value <= 0) {
-    setError((prev) => ({ ...prev, fixed: "Page value must be greater than 0." })); 
-    setDisableApply(true);
-    return;
-  }
-  if (value >= numPages) {
-    setError((prev) => ({ ...prev, fixed: "Page value must be less than the total number of pages." })); 
-    // setUserInput(null);
-    setDisableApply(true);
-    return;
-  }
- if(value > numPages - 1){
-  setError(
-     "Page value must be less than PDF pages"
-  );
-  setUserInput(null);
-  setDisableApply(true);
-  setPdfSplit(false);
-  setLoading(false);
-  return;
-}
-setError((prev) => ({ ...prev, fixed: "" }));
-  setDisableApply(false);
-  return;
-}
+  const handleFixedInput = (e) => {
+    const value = e.target.value === "" ? "" : Math.max(Number(e.target.value), 0); 
+    setUserInput(value);
+  
+    if (value === "") {
+      setError((prev) => ({ ...prev, fixed: "Page value can't be empty" }));
+      setDisableApply(true);
+      return;
+    }
+    if (value <= 0) {
+      setError((prev) => ({ ...prev, fixed: "Page value must be greater than 0" })); 
+      setDisableApply(true);
+      return;
+    }
+    if (value >= numPages) {
+      setError((prev) => ({ ...prev, fixed: "Page value must be less than the total number of pages." })); 
+      setDisableApply(true);
+      return;
+    }
+    if (value > numPages - 1) {
+      setError((prev) => ({ ...prev, fixed: "Page value must be less than PDF pages" }));
+      setDisableApply(true);
+      return;
+    }
+  
+    // No errors, clear error message and enable Apply button
+    setError((prev) => ({ ...prev, fixed: "" }));
+    setDisableApply(false);
+  };
+  
   return (
     <>
       {selectedFiles.length < 1  ? (
@@ -493,11 +495,11 @@ setError((prev) => ({ ...prev, fixed: "" }));
                                   Add Range
                                 </button>
                               </div>
-                              <div className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${error ? "cursor-not-allowed" : "cursor-pointer"} `}>
+                              <div className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${error.custom ? "cursor-not-allowed" : "cursor-pointer"} `}>
                                 <button
                                   onClick={splitPDF}
-                                  className= {`"font-semibold" ${error ? " cursor-not-allowed" : "cursor-pointer"}`}
-                                  disabled={pdfSplit} // Disable button if PDF is split
+                                  className= {`"font-semibold" ${error.custom ? " cursor-not-allowed" : "cursor-pointer"}`}
+                                  disabled={disableApply}// Disable button if PDF is split
                                 >
                                   Apply
                                 </button>
@@ -526,18 +528,17 @@ setError((prev) => ({ ...prev, fixed: "" }));
                                 value={userInput}
                                 onChange={handleFixedInput}
                                 className="border-none p-2 w-16 text-center bg-[#F5F5F5] outline-none "
-                            
-                                placeholder="0"
+                                min={1}
                                 max={numPages}
                                 required
                                 disabled={splitPDF}
                               />
                             </div>
 
-                            <div className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${error ? "cursor-not-allowed" : "cursor-pointer"} `}>
+                            <div className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${error.fixed ? "cursor-not-allowed" : "cursor-pointer"} `}>
                               <button
                                 onClick={splitPDF}
-                                className={`font-semibold outline-none  ${error ? "cursor-not-allowed" : "cursor-pointer"} `}
+                                className={`font-semibold outline-none ${error.fixed ? "cursor-not-allowed" : "cursor-pointer"} `}
                                 disabled={disableApply} // Disable button if PDF is split
                               >
                                 Apply

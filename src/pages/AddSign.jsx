@@ -1,5 +1,5 @@
 import ValidatedFileInput from "./ValidateFileInput";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect} from "react";
 import { DndContext } from "@dnd-kit/core";
 import { pdfjs } from "react-pdf";
 import { PDFDocument } from "pdf-lib";
@@ -32,11 +32,10 @@ const AddSign = () => {
 
   useEffect(() => {
     // Track a page view event
-    logEvent(analytics, "Addsign.web"); // Correct usage of logEvent
-  }, []);
-  useEffect(() => {
     window.scrollTo(0, 0);
+    logEvent(analytics, "Addsign.web"); // Correct usage of logEvent
   }, [pdfFile]);
+  
 
   const handleFileSelected = async (file) => {
     if (file) {
@@ -75,13 +74,13 @@ const AddSign = () => {
     const files = Array.from(e.target.files);
 
     const unsupportedFiles = files.filter((file) => {
-      const validImageFileType = ["image/jpeg", "image/png", "image/jpg"]; // supported image file type
+      const validImageFileType = ["image/png", "image/jpg"]; // supported image file type
       return !validImageFileType.includes(file.type);
     });
 
     if (unsupportedFiles.length > 0) {
       toastr.error(
-        "Unsupported file type! Please upload images only (JPEG, PNG, JPG)."
+        "Unsupported file type! Please upload images only (PNG, JPG)."
       );
       return;
     }
@@ -160,6 +159,8 @@ const AddSign = () => {
         return;
       }
     }
+
+    
 
     // Store the final image URL
     setSelectedImages((prevState) => ({
