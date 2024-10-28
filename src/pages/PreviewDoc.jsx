@@ -82,7 +82,7 @@ const DocViewerComponent = ({ useIcon }) => {
             </div>
           ) : (
             <div
-              className={`text-center mx-auto shadow-md px-5 py-40 w-96 rounded-3xl bg-white ${
+              className={`text-center mx-auto shadow-md px-5 py-40 md:w-96 w-[21.6rem] rounded-3xl bg-white ${
                 useIcon
                   ? "w-[280px] flex justify-center items-center rounded-lg"
                   : ""

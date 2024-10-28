@@ -56,8 +56,8 @@ function Tools() {
       <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10 mx-20">
         {/* Merge PDf */}
         <NavLink to="/merge">
-          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={merge1}
                 alt="image to pdf icon"
@@ -81,8 +81,8 @@ function Tools() {
 
         {/* Split pdf */}
         <NavLink to="/split">
-          <div className="bg-[#09CE1433]  rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#09CE1433]  rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={split}
                 alt="image to pdf icon"
@@ -105,8 +105,8 @@ function Tools() {
 
         {/* Compress Pdf */}
         <NavLink to="/compress">
-          <div className="bg-[#E55F6133]  rounded-2xl px-4 py-10 hover:border-[#E55F6133] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#E55F6133]  rounded-2xl px-4 py-10 hover:border-[#E55F6133] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={compress}
                 alt="image to pdf icon"
@@ -130,8 +130,8 @@ function Tools() {
 
         {/*  Read Pdf */}
         <NavLink to="/read">
-          <div className="bg-[#7A980133] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#7A980133] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={read1}
                 alt="image to pdf icon"
@@ -155,8 +155,8 @@ function Tools() {
 
         {/*  Add sign */}
         <NavLink to="/add-sign">
-          <div className="bg-[#CE650933] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#CE650933] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={addSign1}
                 alt="image to pdf icon"
@@ -180,8 +180,8 @@ function Tools() {
 
         {/* Protect Pdf */}
         <NavLink to="/protect">
-          <div className="bg-[#059C9C33]  rounded-2xl px-4 py-10 hover:border-[#059C9C33] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#059C9C33]  rounded-2xl px-4 py-10 hover:border-[#059C9C33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={protect1}
                 alt="image to pdf icon"
@@ -206,8 +206,8 @@ function Tools() {
         {/* Rotate Pdf */}
         <NavLink to="/rotate">
           {" "}
-          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={rotate}
                 alt="image to pdf icon"
@@ -231,8 +231,8 @@ function Tools() {
 
         {/*  PDF to Doc */}
         <NavLink to="/pdf">
-          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={pdf2word1}
                 alt="image to pdf icon"
@@ -256,8 +256,8 @@ function Tools() {
 
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
-          <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={reorder}
                 alt="image to pdf icon"
@@ -281,8 +281,8 @@ function Tools() {
 
         {/* remove page */}
         <NavLink to="/remove">
-          <div className="bg-[#CC16AB26] rounded-2xl px-4 py-10 hover:border-[#CC16AB26] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#CC16AB26] rounded-2xl px-4 py-10 hover:border-[#CC16AB26] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={remove}
                 alt="image to pdf icon"
@@ -306,8 +306,8 @@ function Tools() {
 
         {/* Add Blank Page */}
         <NavLink to="/add-blank-page">
-          <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={addPage}
                 alt="image to pdf icon"
@@ -331,8 +331,8 @@ function Tools() {
 
         {/* Image to PDf */}
         <NavLink to="image-to-pdf">
-          <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={img2p}
                 alt="image to pdf icon"
@@ -356,8 +356,8 @@ function Tools() {
 
         {/*Add images */}
         <NavLink to="/add-image">
-          <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 ">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={addImg}
                 alt="image to pdf icon"
@@ -379,28 +379,10 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/*Image to PDF */}
-        {/* <NavLink to="image-to-pdf">
-          <div className="bg-[#117EAE33] rounded-2xl px-4 py-10 hover:border-[#117EAE33] border-2 border-transparent hover:border-2">
-            <img
-              src={img2pdf}
-              alt="image to pdf icon"
-              className="mx-auto w-[60px] h-[60px] mb-2"
-            />
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Image to PDF
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Mark up your documents <br /> with notes, highlights, and <br />{" "}
-              drawings
-            </p>{" "}
-          </div>
-        </NavLink> */}
-
         {/*PDF to HTML */}
         <NavLink to="/html">
-          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={pdf2html1}
                 alt="image to pdf icon"
@@ -424,8 +406,8 @@ function Tools() {
 
         {/* add page number */}
         <NavLink to="/add">
-          <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={AddPageNum2}
                 alt="image to pdf icon"
@@ -449,8 +431,8 @@ function Tools() {
 
         {/* prev doc */}
         <NavLink to="/previewdocument">
-          <div className="bg-[#01985C]/20 rounded-2xl px-4 py-10 hover:border-[#01985C]/30 border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#01985C]/20 rounded-2xl px-4 py-10 hover:border-[#01985C]/30 border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={book1}
                 alt="image to pdf icon"
@@ -474,8 +456,8 @@ function Tools() {
 
         {/* Html to Pdf */}
         <NavLink to="/htmlpdf">
-          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
-            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+          <div className="bg-[#68A72922] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={pdf2html}
                 alt="image to pdf icon"
@@ -491,7 +473,7 @@ function Tools() {
               HTML to PDF
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Quickly convert PDFs to <br /> clean HTML formats for <br /> easy
+              Quickly convert HTMLs to <br /> clean PDF formats for <br /> easy
               web integration.
             </p>{" "}
           </div>
