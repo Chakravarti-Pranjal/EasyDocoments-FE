@@ -26,8 +26,10 @@ import AddSign from "./pages/AddSign";
 import Home from "./pages/Home";
 import { analytics, logEvent } from "./Firebase";
 import { useEffect } from "react";
+import PreviewDoc from "./pages/PreviewDoc";
 import PdfReader from "./pages/PdfReader";
 import Htmltopdf from "./pages/Htmltopdf";
+
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -48,6 +50,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/read" element={<PdfReader />} />
+        <Route path="/read" element={<PdfReader />} />
         <Route path="/merge" element={<MergePDF />} />
         <Route path="/compress" element={<CompressPDF />} />
         <Route path="/split" element={<SplitPDF />} />
@@ -62,6 +65,7 @@ const App = () => {
         <Route path="/remove" element={<RemovePage />} />
         <Route path="/pdf" element={<PdfToDocs />} />
         <Route path="/add-sign" element={<AddSign />} />
+        <Route path="/previewdocument" element={<PreviewDoc />} />
         <Route path="/download" element={<Downloadpreview />} />
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/htmldownload" element={<DownloadPage />} />
@@ -69,6 +73,8 @@ const App = () => {
         <Route path="/Removedownload" element={<Removedownlad />} />
         <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="terms-and-condition" element={<TermCondition />} />
+        <Route path="/htmlpdf" element={<Htmltopdf />} />
+        <Route path="/htmlpdf" element={<Htmltopdf />} />
         <Route path="/htmlpdf" element={<Htmltopdf />} />
       </Routes>
       <Footer />
