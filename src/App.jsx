@@ -26,6 +26,7 @@ import AddSign from "./pages/AddSign";
 import Home from "./pages/Home";
 import { analytics, logEvent } from "./Firebase";
 import { useEffect } from "react";
+import PdfReader from "./pages/PdfReader";
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -45,6 +46,7 @@ const App = () => {
       <PageViewsTracker />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/read" element={<PdfReader />} />
         <Route path="/merge" element={<MergePDF />} />
         <Route path="/compress" element={<CompressPDF />} />
         <Route path="/split" element={<SplitPDF />} />
