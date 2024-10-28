@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { Document, Page } from "react-pdf";
 import { useState, useEffect } from "react";
+import { saveAs } from "file-saver";
 // Ensure you install file-saver for downloading
 import { analytics, logEvent } from "../Firebase";
 

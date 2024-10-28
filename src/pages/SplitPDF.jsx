@@ -1,5 +1,5 @@
 import UploadFile from "../components/UploadFile";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { pdfjs, Document, Page } from "react-pdf";
 import JSZip from "jszip";
 import { PDFDocument } from "pdf-lib";
@@ -34,10 +34,9 @@ export const SplitPDF = () => {
   const [active, setActive] = useState("split");
   const [subActive, setSubActive] = useState("custom");
   const [showPreview, setShowPreview] = useState();
-  const [userInput, setUserInput] = useState();
+  const [userInput, setUserInput] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [disableApply, setDisableApply] = useState(true);
-
+  const [disableApply, setDisableApply] = useState(false);
 
   useEffect(() => {
     logEvent(analytics, "Split Pdf.web", {
@@ -45,22 +44,21 @@ export const SplitPDF = () => {
       page_title: document.title,
     });
     window.scrollTo(0, 0);
-  },[]);
+  }, []);
 
- 
-
-  const onDocumentLoadSuccess = ({ numPages }) => { 
+  const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages);
     setIsLoading(false);
 
-    if(numPages === 1){
-      toastr.error("Single-page PDFs are not allowed. Please upload a multi-page PDF.");
+    if (numPages === 1) {
+      toastr.error(
+        "Single-page PDFs are not allowed. Please upload a multi-page PDF."
+      );
       setSelectedFile([]);
-     setDisableApply(true);
+      setDisableApply(true);
       setFile(null);
-    } else{
+    } else {
       setError({ custom: "", fixed: "" });
-    setDisableApply(false);
     }
   };
 
@@ -69,11 +67,16 @@ export const SplitPDF = () => {
 
     const newRanges = [...ranges];
     newRanges[index][field] = value;
-    
+
     // checking the negative value
     if (value < 0) {
-      setError((prev) => ({ ...prev, custom: `Invalid value for Range ${index + 1}: Page value must be positive.` }));
-      setError((prev) => ({ ...prev, custom: "" })); 
+      setError((prev) => ({
+        ...prev,
+        custom: `Invalid value for Range ${
+          index + 1
+        }: Page value must be positive.`,
+      }));
+      setError((prev) => ({ ...prev, custom: "" }));
     }
     setRanges(newRanges);
     validateRanges(newRanges);
@@ -87,59 +90,95 @@ export const SplitPDF = () => {
       const toValue = parseInt(ranges[i].to);
 
       if (i === 0 && fromValue === 1 && toValue === numPages) {
-        setError((prev) => ({ ...prev, custom: "Invalid range, as you can't split the whole pdf at a time" }));
+        setError((prev) => ({
+          ...prev,
+          custom: "Invalid range, as you can't split the whole pdf at a time",
+        }));
         isValid = false;
         break;
       }
       if (!fromValue || !toValue) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Both "from" and "to" values must be provided.` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: Both "from" and "to" values must be provided.`,
+        }));
         isValid = false;
         break;
       }
 
       if (isNaN(fromValue) || isNaN(toValue)) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Both values must be numbers.` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: Both values must be numbers.`,
+        }));
         isValid = false;
         break;
       }
-        if(fromValue === toValue){
-           setError((prev) => ({ ...prev, custom: `Invalid range both value can't be same.`}));
-            isValid = false;
-            break;
-        }
       if (fromValue < 1 || toValue < 1) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Page values must be greater than 0.` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: Page values must be greater than 0.`,
+        }));
         isValid = false;
         break;
       }
 
       if (fromValue < 0 || toValue < 0) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Page value must be Positive` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: Page value must be Positive`,
+        }));
         isValid = false;
         break;
       }
       if (fromValue > toValue) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: "From" value must be less than or equal to "To" value.` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: "From" value must be less than or equal to "To" value.`,
+        }));
         isValid = false;
         break;
       }
 
       if (toValue > numPages) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: "To" value must be less than or equal to the number of pages.` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: "To" value must be less than or equal to the number of pages.`,
+        }));
         isValid = false;
         break;
       }
 
       // Additional range validation
       if (i > 0 && fromValue <= ranges[i - 1].to) {
-        setError((prev) => ({ ...prev, custom: `Invalid range for Range ${i + 1}: Start page must be after the previous range.` }));
+        setError((prev) => ({
+          ...prev,
+          custom: `Invalid range for Range ${
+            i + 1
+          }: Start page must be after the previous range.`,
+        }));
         isValid = false;
         break;
       }
     }
 
     if (isValid) {
-      setError((prev) => ({ ...prev, custom: "" })); // Clear custom error if valid
+      setError((prev) => ({ ...prev, custom: "" }));
+      setDisableApply(false);
+    } else {
+      setDisableApply(true);
     }
 
     return isValid;
@@ -155,7 +194,11 @@ export const SplitPDF = () => {
     if (!validateRanges(ranges)) return;
     setPdfSplit(true);
     setLoading(true); // starting the loader
-
+    if (disableApply) {
+      console.log("Disable Apply status:", disableApply);
+      setDisableApply(true);
+      return;
+    }
     try {
       setIsLoading(true);
 
@@ -207,7 +250,10 @@ export const SplitPDF = () => {
             } else if (subActive === "fixed") {
               const pagesPerPdf = Number(userInput);
               if (pagesPerPdf < 0) {
-                setError((prev) => ({ ...prev, fixed: `Invalid range for Range ${pagesPerPdf}: Page value must be Positive` }));
+                setError((prev) => ({
+                  ...prev,
+                  fixed: `Invalid range for Range ${pagesPerPdf}: Page value must be Positive`,
+                }));
                 setLoading(false);
                 return;
               }
@@ -216,8 +262,8 @@ export const SplitPDF = () => {
 
               for (let i = 0; i < numPdfs; i++) {
                 const newPdfDoc = await PDFDocument.create();
-                const start = i * pagesPerPdf;                            // Starting index for the current PDF
-                const end = Math.min(start + pagesPerPdf, totalPages);    // Ending index (exclusive)
+                const start = i * pagesPerPdf; // Starting index for the current PDF
+                const end = Math.min(start + pagesPerPdf, totalPages); // Ending index (exclusive)
 
                 for (let j = start; j < end; j++) {
                   const [page] = await newPdfDoc.copyPages(pdfDoc, [j]);
@@ -227,7 +273,7 @@ export const SplitPDF = () => {
                 }
 
                 const newPdfBytes = await newPdfDoc.save();
-                zip.file(`part_${i + 1}.pdf`, newPdfBytes);                // Save the split PDF with a sequential name
+                zip.file(`part_${i + 1}.pdf`, newPdfBytes); // Save the split PDF with a sequential name
               }
             }
           } else if (active === "extract") {
@@ -295,38 +341,49 @@ export const SplitPDF = () => {
       toastr.error("No merged PDF available for preview.", "Error");
     }
   };
-const handleFixedInput = (e) =>{
-  const value = Math.max( e.target.value); 
-  setUserInput(value);
+  const handleFixedInput = (e) => {
+    const value =
+      e.target.value === "" ? "" : Math.max(Number(e.target.value), 0);
+    setUserInput(value);
 
-  if (value <= 0) {
-    setError((prev) => ({ ...prev, fixed: "Page value must be greater than 0." })); 
-    setDisableApply(true);
-    return;
-  }
-  if (value >= numPages) {
-    setError((prev) => ({ ...prev, fixed: "Page value must be less than the total number of pages." })); 
-    // setUserInput(null);
-    setDisableApply(true);
-    return;
-  }
- if(value > numPages - 1){
-  setError(
-     "Page value must be less than PDF pages"
-  );
-  setUserInput(null);
-  setDisableApply(true);
-  setPdfSplit(false);
-  setLoading(false);
-  return;
-}
-setError((prev) => ({ ...prev, fixed: "" }));
-  setDisableApply(false);
-  return;
-}
+    if (value === "") {
+      setError((prev) => ({ ...prev, fixed: "Page value can't be empty" }));
+      setDisableApply(true);
+      return;
+    }
+    if (value <= 0) {
+      setError((prev) => ({
+        ...prev,
+        fixed: "Page value must be greater than 0",
+      }));
+      setDisableApply(true);
+      return;
+    }
+    if (value >= numPages) {
+      setError((prev) => ({
+        ...prev,
+        fixed: "Page value must be less than the total number of pages.",
+      }));
+      setDisableApply(true);
+      return;
+    }
+    if (value > numPages - 1) {
+      setError((prev) => ({
+        ...prev,
+        fixed: "Page value must be less than PDF pages",
+      }));
+      setDisableApply(true);
+      return;
+    }
+
+    // No errors, clear error message and enable Apply button
+    setError((prev) => ({ ...prev, fixed: "" }));
+    setDisableApply(false);
+  };
+
   return (
     <>
-      {selectedFiles.length < 1  ? (
+      {selectedFiles.length < 1 ? (
         <div className="w-full bg-[#EFEFEF] py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
@@ -403,7 +460,7 @@ setError((prev) => ({ ...prev, fixed: "" }));
                     </div>
                   </div>
 
-                  {active === "split"  && (
+                  {active === "split" && (
                     <>
                       <div className="flex items-center justify-center mb-8">
                         <div className="mx-auto  border-2 border-gray-400 rounded-full py-3 text-lg">
@@ -493,11 +550,21 @@ setError((prev) => ({ ...prev, fixed: "" }));
                                   Add Range
                                 </button>
                               </div>
-                              <div className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${error ? "cursor-not-allowed" : "cursor-pointer"} `}>
+                              <div
+                                className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${
+                                  error.custom
+                                    ? "cursor-not-allowed"
+                                    : "cursor-pointer"
+                                } `}
+                              >
                                 <button
                                   onClick={splitPDF}
-                                  className= {`"font-semibold" ${error ? " cursor-not-allowed" : "cursor-pointer"}`}
-                                  disabled={pdfSplit} // Disable button if PDF is split
+                                  className={`"font-semibold" ${
+                                    error.custom
+                                      ? " cursor-not-allowed"
+                                      : "cursor-pointer"
+                                  }`}
+                                  disabled={disableApply} // Disable button if PDF is split
                                 >
                                   Apply
                                 </button>
@@ -506,11 +573,11 @@ setError((prev) => ({ ...prev, fixed: "" }));
                           ))}
 
                           <div className="h-10 ">
-                          {error.custom && (
-                            <div className="text-red-600 font-semibold mt-4  ">
-                              {error.custom}
-                            </div>
-                          )}
+                            {error.custom && (
+                              <div className="text-red-600 font-semibold mt-4  ">
+                                {error.custom}
+                              </div>
+                            )}
                           </div>
                         </div>
                       )}
@@ -526,18 +593,27 @@ setError((prev) => ({ ...prev, fixed: "" }));
                                 value={userInput}
                                 onChange={handleFixedInput}
                                 className="border-none p-2 w-16 text-center bg-[#F5F5F5] outline-none "
-                            
-                                placeholder="0"
+                                min={1}
                                 max={numPages}
                                 required
                                 disabled={splitPDF}
                               />
                             </div>
 
-                            <div className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${error ? "cursor-not-allowed" : "cursor-pointer"} `}>
+                            <div
+                              className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${
+                                error.fixed
+                                  ? "cursor-not-allowed"
+                                  : "cursor-pointer"
+                              } `}
+                            >
                               <button
                                 onClick={splitPDF}
-                                className={`font-semibold outline-none  ${error ? "cursor-not-allowed" : "cursor-pointer"} `}
+                                className={`font-semibold outline-none ${
+                                  error.fixed
+                                    ? "cursor-not-allowed"
+                                    : "cursor-pointer"
+                                } `}
                                 disabled={disableApply} // Disable button if PDF is split
                               >
                                 Apply
@@ -546,11 +622,11 @@ setError((prev) => ({ ...prev, fixed: "" }));
                           </div>
 
                           <div className="h-10 ">
-                          {error.fixed && (
-                            <div className="text-red-600 font-semibold mt-4  ">
-                              {error.fixed}
-                            </div>
-                          )}
+                            {error.fixed && (
+                              <div className="text-red-600 font-semibold mt-4  ">
+                                {error.fixed}
+                              </div>
+                            )}
                           </div>
                         </div>
                       )}

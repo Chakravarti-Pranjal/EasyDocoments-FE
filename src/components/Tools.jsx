@@ -33,7 +33,10 @@ import addSign1 from "../../public/assets/addSign1.svg";
 import addSign2 from "../../public/assets/addSign2.svg";
 import book1 from "../../public/assets/book1.svg";
 import book2 from "../../public/assets/book2.svg";
+import read2 from "../../public/assets/read2.png";
+import read1 from "../../public/assets/read1.png";
 import { analytics, logEvent } from "../Firebase";
+
 
 function Tools() {
   useEffect(() => {
@@ -125,27 +128,27 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/* Protect Pdf */}
-        <NavLink to="/protect">
-          <div className="bg-[#059C9C33]  rounded-2xl px-4 py-10 hover:border-[#059C9C33] border-2 border-transparent hover:border-2 ">
+        {/*  Read Pdf */}
+        <NavLink to="/read">
+          <div className="bg-[#7A980133] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
-                src={protect1}
+                src={read1}
                 alt="image to pdf icon"
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
               />
               <img
-                src={protect2}
+                src={read2}
                 alt="image to pdf icon on hover"
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
             <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              Protect Pdf
+              Read Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Add passwords and <br /> permissions to protect your <br />{" "}
-              sensitive documents
+              Read your documents <br /> quickly and easily in <br /> just a few
+              steps.
             </p>{" "}
           </div>
         </NavLink>
@@ -171,6 +174,31 @@ function Tools() {
             <p className="text-[#3F3F3F] text-[14px]">
               Sign your documents <br /> quickly and easily in <br /> just a few
               steps.
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        {/* Protect Pdf */}
+        <NavLink to="/protect">
+          <div className="bg-[#059C9C33]  rounded-2xl px-4 py-10 hover:border-[#059C9C33] border-2 border-transparent hover:border-2 ">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={protect1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={protect2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              Protect Pdf
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Add passwords and <br /> permissions to protect your <br />{" "}
+              sensitive documents
             </p>{" "}
           </div>
         </NavLink>
