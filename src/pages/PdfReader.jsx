@@ -62,9 +62,9 @@ const PdfReader = () => {
         <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
           <button
             onClick={closePreview}
-            className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mb-2 rounded-full"
+            className="bg-red-300 hover:bg-red-400 text-white font-semibold py-2 px-[3.2rem] mb-2 rounded-full"
           >
-            Close Preview
+            Close
           </button>
 
           <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">

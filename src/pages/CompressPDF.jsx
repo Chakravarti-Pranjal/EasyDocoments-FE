@@ -23,9 +23,7 @@ const CompressPDF = () => {
   const [showPreview, setShowPreview] = useState(false); // State to control preview visibility
   const [numPages, setNumPages] = useState(null); // State to store number of pages
 
-  
-    window.scrollTo(0, 0);
-  
+  window.scrollTo(0, 0);
 
   useEffect(() => {
     logEvent(analytics, "Compresspage.web", {
@@ -81,13 +79,19 @@ const CompressPDF = () => {
             "api-key":
               "V9dlnpPotY4NzJWB9cwhdLeAba1Zc4UyFlmwq9df2PrH0KquXBu9e7hJuAa5jxPR",
           },
-          responseType: "blob", // Expecting a compressed PDF blob as a response
         }
       );
 
-      // Create download link for the compressed PDF
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      setDownloadUrl(url);
+      const pdfUrl = `https://easydocoments.com${response.data.data.pdfUrl}`;
+      console.log(pdfUrl);
+
+      const pdfResponse = await axios.get(pdfUrl, { responseType: "blob" });
+      console.log(pdfResponse);
+
+      const downloadUrl = window.URL.createObjectURL(pdfResponse.data);
+
+      setDownloadUrl(downloadUrl);
+      toastr.success("PDF compressed successfully!", "Success");
     } catch (error) {
       setError("Failed to compress the PDF.");
       toastr.error("Error compressing the PDF. Please try again.", "Error");

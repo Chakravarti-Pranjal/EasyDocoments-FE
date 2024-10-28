@@ -50,6 +50,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/read" element={<PdfReader />} />
+        <Route path="/read" element={<PdfReader />} />
         <Route path="/merge" element={<MergePDF />} />
         <Route path="/compress" element={<CompressPDF />} />
         <Route path="/split" element={<SplitPDF />} />
@@ -72,6 +73,7 @@ const App = () => {
         <Route path="/Removedownload" element={<Removedownlad />} />
         <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="terms-and-condition" element={<TermCondition />} />
+        <Route path="/htmlpdf" element={<Htmltopdf />} />
         <Route path="/htmlpdf" element={<Htmltopdf />} />
       </Routes>
       <Footer />

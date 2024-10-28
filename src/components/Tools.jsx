@@ -31,12 +31,12 @@ import pdf2word1 from "../../public/assets/pdf2word1.svg";
 import pdf2word2 from "../../public/assets/pdf2word2.svg";
 import addSign1 from "../../public/assets/addSign1.svg";
 import addSign2 from "../../public/assets/addSign2.svg";
+import read1 from "../../public/assets/read1.png";
+import read2 from "../../public/assets/read2.png";
 import book1 from "../../public/assets/book1.svg";
 import book2 from "../../public/assets/book2.svg";
-import read2 from "../../public/assets/read2.png";
-import read1 from "../../public/assets/read1.png";
-import { analytics, logEvent } from "../Firebase";
 
+import { analytics, logEvent } from "../Firebase";
 
 function Tools() {
   useEffect(() => {
@@ -447,9 +447,9 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/* Preview word document */}
+        {/* preview word document */}
         <NavLink to="/previewdocument">
-          <div className="bg-[#01985C33] rounded-2xl px-4 py-10 hover:border-[#01985C]/50 border-2 border-transparent hover:border-2 h-full">
+          <div className="bg-[#01985C33] rounded-2xl px-4 py-10 hover:border-[#01985C]/50 border-2 border-transparent hover:border-2">
             <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
                 src={book1}
@@ -466,7 +466,32 @@ function Tools() {
               Read Doc
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
-              Simply upload, and see it exactly as it is, without the extra steps
+              Simply upload, and see it exactly as it is, without the extra
+              steps
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        <NavLink to="/htmlpdf">
+          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={pdf2html}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={pdf2html1}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+              HTML to PDF
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Quickly convert PDFs to <br /> clean HTML formats for <br /> easy
+              web integration.
             </p>{" "}
           </div>
         </NavLink>
