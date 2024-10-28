@@ -58,7 +58,11 @@ const DocViewerComponent = ({ useIcon }) => {
   };
 
   return (
-    <div className={`min-h-fit flex flex-col items-center bg-[#efefef] ${file ? "py-10":"py-20"}`}>
+    <div
+      className={`min-h-fit flex flex-col items-center bg-[#efefef] ${
+        file ? "py-10" : "py-20"
+      }`}
+    >
       {file === null ? (
         <>
           <div className="mx-auto text-center mb-10">
@@ -116,9 +120,9 @@ const DocViewerComponent = ({ useIcon }) => {
           <div className="w-full flex justify-center items-center mx-auto">
             <button
               onClick={() => setFile(null)}
-              className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-5 mb-10 rounded-full inline-block"
+              className="bg-red-300 hover:bg-red-400 text-white font-semibold py-3 px-[3.2rem]  mb-10 rounded-full inline-block"
             >
-              Close Preview
+              Close
             </button>
           </div>
           <div
