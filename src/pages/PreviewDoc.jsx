@@ -9,6 +9,8 @@ const DocViewerComponent = ({ useIcon }) => {
   const [loading, setLoading] = useState(false);
   const [showScrollDown, setShowScrollDown] = useState(false);
 
+  window.scrollTo({ top: 0, behavior: "auto" });
+
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
   };
@@ -61,7 +63,7 @@ const DocViewerComponent = ({ useIcon }) => {
         <>
           <div className="mx-auto text-center mb-10">
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
-              Preview Word Documents with Ease
+              Read Word Documents with Ease
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">
               Our platform allows you to upload your Word files and instantly
@@ -120,8 +122,8 @@ const DocViewerComponent = ({ useIcon }) => {
             </button>
           </div>
           <div
-            className="doc-viewer border border-gray-300 rounded-lg p-6 bg-white shadow-lg overflow-y-auto relative"
-            style={{ height: "600px" }}
+            className="doc-viewer border border-gray-300 p-6 bg-white overflow-y-auto relative "
+            style={{ height: "700px" }}
             dangerouslySetInnerHTML={{ __html: html }}
             onScroll={handleScroll}
           />
