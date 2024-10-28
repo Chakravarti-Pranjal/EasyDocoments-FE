@@ -75,6 +75,7 @@ const App = () => {
         <Route path="terms-and-condition" element={<TermCondition />} />
         <Route path="/htmlpdf" element={<Htmltopdf />} />
         <Route path="/htmlpdf" element={<Htmltopdf />} />
+        <Route path="/htmlpdf" element={<Htmltopdf />} />
       </Routes>
       <Footer />
     </BrowserRouter>
