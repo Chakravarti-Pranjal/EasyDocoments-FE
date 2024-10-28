@@ -27,6 +27,7 @@ import Home from "./pages/Home";
 import { analytics, logEvent } from "./Firebase";
 import { useEffect } from "react";
 import PdfReader from "./pages/PdfReader";
+import Htmltopdf from "./pages/Htmltopdf";
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -68,6 +69,7 @@ const App = () => {
         <Route path="/Removedownload" element={<Removedownlad />} />
         <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="terms-and-condition" element={<TermCondition />} />
+        <Route path="/htmlpdf" element={<Htmltopdf />} />
       </Routes>
       <Footer />
     </BrowserRouter>
