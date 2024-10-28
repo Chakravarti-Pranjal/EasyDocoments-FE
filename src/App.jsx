@@ -26,6 +26,7 @@ import AddSign from "./pages/AddSign";
 import Home from "./pages/Home";
 import { analytics, logEvent } from "./Firebase";
 import { useEffect } from "react";
+import PreviewDoc from "./pages/PreviewDoc";
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -59,6 +60,7 @@ const App = () => {
         <Route path="/remove" element={<RemovePage />} />
         <Route path="/pdf" element={<PdfToDocs />} />
         <Route path="/add-sign" element={<AddSign />} />
+        <Route path="/previewdocument" element={<PreviewDoc />} />
         <Route path="/download" element={<Downloadpreview />} />
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/htmldownload" element={<DownloadPage />} />

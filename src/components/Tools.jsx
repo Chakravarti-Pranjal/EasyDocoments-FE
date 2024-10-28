@@ -31,6 +31,8 @@ import pdf2word1 from "../../public/assets/pdf2word1.svg";
 import pdf2word2 from "../../public/assets/pdf2word2.svg";
 import addSign1 from "../../public/assets/addSign1.svg";
 import addSign2 from "../../public/assets/addSign2.svg";
+import book1 from "../../public/assets/book1.svg";
+import book2 from "../../public/assets/book2.svg";
 import { analytics, logEvent } from "../Firebase";
 
 function Tools() {
@@ -413,6 +415,30 @@ function Tools() {
             <p className="text-[#3F3F3F] text-[14px]">
               Easily add page numbers <br /> to your PDFs, customize <br />{" "}
               placement and style.
+            </p>{" "}
+          </div>
+        </NavLink>
+
+        {/* Preview word document */}
+        <NavLink to="/previewdocument">
+          <div className="bg-[#01985C33] rounded-2xl px-4 py-10 hover:border-[#01985C]/50 border-2 border-transparent hover:border-2 h-full">
+            <div className="relative group w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={book1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={book2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
+              Read Doc
+            </h3>
+            <p className="text-[#3F3F3F] text-[14px]">
+              Simply upload, and see it exactly as it is, without the extra steps
             </p>{" "}
           </div>
         </NavLink>
