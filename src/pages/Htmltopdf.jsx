@@ -27,7 +27,8 @@ function Htmltopdf() {
 
   const handleFileSelected = (htmlText) => {
     if (htmlText) {
-      setHtmlContent(htmlText); // Set the raw HTML content directly
+      setHtmlContent(htmlText);
+      toastr.success("your file converted sucessfully"); // Set the raw HTML content directly
     }
   };
 
@@ -51,7 +52,7 @@ function Htmltopdf() {
       .save()
       .then(() => {
         setLoading(false); // Hide loader after conversion
-        toastr.success("PDF successfully created.");
+        toastr.success("PDF successfully download.");
       })
       .catch((err) => {
         setLoading(false);
@@ -101,7 +102,7 @@ function Htmltopdf() {
       )}
 
       {!htmlContent ? (
-        <div className="w-full py-10">
+        <div className="w-full ">
           <div className="mx-auto text-center mb-10">
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Convert HTML to PDF for free
@@ -152,7 +153,7 @@ function Htmltopdf() {
               onClick={convertToPdf}
               className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-8 rounded-full shadow-md transition duration-300"
             >
-              Convert
+              Download
             </button>
           </div>
 
@@ -162,5 +163,4 @@ function Htmltopdf() {
     </div>
   );
 }
-
 export default Htmltopdf;
