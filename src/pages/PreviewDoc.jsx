@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import mammoth from "mammoth";
 import { GoPlus } from "react-icons/go";
+import toastr from "toastr";
 
 const DocViewerComponent = ({ useIcon }) => {
   const [file, setFile] = useState(null);
@@ -12,7 +13,17 @@ const DocViewerComponent = ({ useIcon }) => {
   window.scrollTo({ top: 0, behavior: "auto" });
 
   const handleFileChange = (event) => {
-    setFile(event.target.files[0]);
+    const selectedFile = event.target.files[0];
+    if (
+      selectedFile &&
+      selectedFile.type !==
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ) {
+      toastr.error("You can only upload Word Doc files.");
+      setFile(null);
+      return;
+    }
+    checkForEncryption(selectedFile);
   };
 
   const handleDragOver = (event) => {
@@ -22,9 +33,34 @@ const DocViewerComponent = ({ useIcon }) => {
   const handleDrop = (event) => {
     event.preventDefault();
     const files = event.dataTransfer.files;
-    if (files && files[0]) {
-      setFile(files[0]);
+    const droppedFile = files[0];
+    if (
+      droppedFile &&
+      droppedFile.type !==
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ) {
+      setFile(null);
+      return;
     }
+    checkForEncryption(droppedFile);
+  };
+
+  const checkForEncryption = (file) => {
+    const reader = new FileReader();
+    reader.onloadend = async (event) => {
+      const arrayBuffer = event.target.result;
+      try {
+        // Attempt to convert the file to HTML
+        await mammoth.convertToHtml({ arrayBuffer });
+        // If successful, set the file
+        setFile(file);
+      } catch (error) {
+        // If an error occurs, it could be due to encryption
+        // toastr working
+        toastr.warning("This file is encrypted and cannot be opened.");
+      }
+    };
+    reader.readAsArrayBuffer(file);
   };
 
   const onChooseFileClick = () => {
@@ -38,17 +74,31 @@ const DocViewerComponent = ({ useIcon }) => {
     const convertFileToHtml = async (file) => {
       setLoading(true);
       const reader = new FileReader();
-      reader.onload = async (event) => {
-        const arrayBuffer = event.target.result;
-        const { value } = await mammoth.convertToHtml({ arrayBuffer });
-        setHtml(value);
-        setLoading(false);
-      };
+      try {
+        if (file) {
+          reader.onload = async (event) => {
+            const arrayBuffer = event.target.result;
+            const { value } = await mammoth.convertToHtml({ arrayBuffer });
+            setHtml(value);
+            setLoading(false);
+          };
+        }
+      } catch (error) {
+        console.log(error);
+      }
+
       reader.readAsArrayBuffer(file);
     };
-
-    if (file) {
-      convertFileToHtml(file);
+    try {
+      if (
+        file &&
+        file.type ===
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      ) {
+        convertFileToHtml(file);
+      }
+    } catch (error) {
+      console.log(error);
     }
   }, [file]);
 
@@ -76,44 +126,38 @@ const DocViewerComponent = ({ useIcon }) => {
               Review documents quickly without the hassle of downloads.
             </p>
           </div>
-          {loading ? (
-            <div className="h-[400px] inset-0 flex items-center justify-center bg-opacity-50 z-50">
-              <Loader />
-            </div>
-          ) : (
-            <div
-              className={`text-center mx-auto shadow-md px-5 py-40 md:w-96 w-[21.6rem] rounded-3xl bg-white ${
-                useIcon
-                  ? "w-[280px] flex justify-center items-center rounded-lg"
-                  : ""
-              }`}
-              onDrop={handleDrop}
-              onDragOver={handleDragOver}
-              onClick={onChooseFileClick}
-            >
-              <input
-                id="file-input"
-                type="file"
-                accept=".docx"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-              {useIcon ? (
-                <div className="text-4xl rounded-full p-4 bg-[#0CA3A9] text-white hover:bg-[#30aab1]">
-                  <GoPlus />
-                </div>
-              ) : (
-                <>
-                  <button className="bg-[#44B7BC] hover:bg-[#30aab1] mt-5 text-white font-semibold py-3 px-16 rounded-full mb-5">
-                    Select Files
-                  </button>
-                  <p>
-                    Drag and drop files directly into the <br /> box to upload.
-                  </p>
-                </>
-              )}
-            </div>
-          )}
+          <div
+            className={`text-center mx-auto shadow-md px-5 py-40 md:w-96 w-[21.6rem] rounded-3xl bg-white ${
+              useIcon
+                ? "w-[280px] flex justify-center items-center rounded-lg"
+                : ""
+            }`}
+            onDrop={handleDrop}
+            onDragOver={handleDragOver}
+            onClick={onChooseFileClick}
+          >
+            <input
+              id="file-input"
+              type="file"
+              accept=".docx"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+            {useIcon ? (
+              <div className="text-4xl rounded-full p-4 bg-[#0CA3A9] text-white hover:bg-[#30aab1]">
+                <GoPlus />
+              </div>
+            ) : (
+              <>
+                <button className="bg-[#44B7BC] hover:bg-[#30aab1] mt-5 text-white font-semibold py-3 px-16 rounded-full mb-5">
+                  Select Files
+                </button>
+                <p>
+                  Drag and drop files directly into the <br /> box to upload.
+                </p>
+              </>
+            )}
+          </div>
         </>
       ) : (
         <div className="w-full max-w-2xl">
