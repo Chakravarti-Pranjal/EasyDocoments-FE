@@ -64,7 +64,7 @@ const Faq = () => {
           <div className="bg-[#f5fafb83]  pb-20 rounded-3xl border-8 border-white shadow-slate-100 shadow-sm md:p-12 p-2 mt-2  lg:mx-auto md:mx-4 ">
             {faqs[active].map((item, index) => {
               return (
-                <div className="cursor-pointer bg-[#FFFFFF] mb-3 py-5 text-2xl p-2 rounded-3xl  h-auto transition-colors font-[inter] text-left">
+                <div key={index} className="cursor-pointer bg-[#FFFFFF] mb-3 py-5 text-2xl p-2 rounded-3xl  h-auto transition-colors font-[inter] text-left">
                   <div
                     className="flex items-center "
                     onClick={() => handleToggle(index)}
