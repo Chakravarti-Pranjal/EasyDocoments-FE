@@ -33,7 +33,7 @@ export const SplitPDF = () => {
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [active, setActive] = useState("split");
   const [subActive, setSubActive] = useState("custom");
-  const [showPreview, setShowPreview] = useState();
+  // const [showPreview, setShowPreview] = useState();
   const [userInput, setUserInput] = useState(1);
   const [loading, setLoading] = useState(false);
   const [disableApply, setDisableApply] = useState(false);
@@ -55,7 +55,7 @@ export const SplitPDF = () => {
         "Single-page PDFs are not allowed. Please upload a multi-page PDF."
       );
       setSelectedFile([]);
-      setDisableApply(true);
+      // setDisableApply(true);
       setFile(null);
     } else {
       setError({ custom: "", fixed: "" });
@@ -176,10 +176,11 @@ export const SplitPDF = () => {
 
     if (isValid) {
       setError((prev) => ({ ...prev, custom: "" }));
-      setDisableApply(false);
-    } else {
-      setDisableApply(true);
-    }
+      // setDisableApply(false);
+    } 
+    // else {
+    //   setDisableApply(true);
+    // }
 
     return isValid;
   };
@@ -190,18 +191,22 @@ export const SplitPDF = () => {
     setRanges([...ranges, { from: "", to: "" }]);
   };
 
-  const splitPDF = async () => {
+
+  // Split Custom PDF file
+  const splitCustom = () => {
     if (!validateRanges(ranges)) return;
     setPdfSplit(true);
-    setLoading(true); // starting the loader
+    setLoading(true); // Starting the loader
+    
     if (disableApply) {
       console.log("Disable Apply status:", disableApply);
-      setDisableApply(true);
+      setDisableApply(false);
       return;
     }
+  
     try {
       setIsLoading(true);
-
+  
       const reader = new FileReader();
       reader.onload = async () => {
         try {
@@ -209,74 +214,100 @@ export const SplitPDF = () => {
           const pdfDoc = await PDFDocument.load(existingPdfBytes, {
             ignoreEncryption: true,
           });
-
+  
           const zip = new JSZip();
           const pageTracker = new Array(numPages).fill(false);
-
-          if (active === "split") {
-            // Split PDF according to ranges
-            if (subActive === "custom") {
-              for (const [index, range] of ranges.entries()) {
-                const fromValue = parseInt(range.from);
-                const toValue = parseInt(range.to);
-                const newPdfDoc = await PDFDocument.create();
-                for (let i = fromValue - 1; i < toValue; i++) {
-                  const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
-                  newPdfDoc.addPage(copiedPage);
-                  pageTracker[i] = true;
-                }
-
-                const pdfBytes = await newPdfDoc.save();
-                zip.file(`split_${index + 1}.pdf`, pdfBytes);
+  
+          if (subActive === "custom") {
+            for (const [index, range] of ranges.entries()) {
+              const fromValue = parseInt(range.from);
+              const toValue = parseInt(range.to);
+              const newPdfDoc = await PDFDocument.create();
+  
+              for (let i = fromValue - 1; i < toValue; i++) {
+                const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [i]);
+                newPdfDoc.addPage(copiedPage);
+                pageTracker[i] = true;
               }
-
-              // Handle non-mentioned pages
-              const nonMentionedPages = pageTracker
-                .map((included, index) => (!included ? index + 1 : null))
-                .filter((page) => page !== null);
-
-              if (nonMentionedPages.length > 0) {
-                const newPdfDoc = await PDFDocument.create();
-                for (const pageIndex of nonMentionedPages) {
-                  const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [
-                    pageIndex - 1,
-                  ]);
-                  newPdfDoc.addPage(copiedPage);
-                }
-
-                const pdfBytes = await newPdfDoc.save();
-                zip.file("non_mentioned_pages.pdf", pdfBytes);
-              }
-            } else if (subActive === "fixed") {
-              const pagesPerPdf = Number(userInput);
-              if (pagesPerPdf < 0) {
-                setError((prev) => ({
-                  ...prev,
-                  fixed: `Invalid range for Range ${pagesPerPdf}: Page value must be Positive`,
-                }));
-                setLoading(false);
-                return;
-              }
-              const totalPages = numPages;
-              const numPdfs = Math.ceil(totalPages / pagesPerPdf);
-
-              for (let i = 0; i < numPdfs; i++) {
-                const newPdfDoc = await PDFDocument.create();
-                const start = i * pagesPerPdf; // Starting index for the current PDF
-                const end = Math.min(start + pagesPerPdf, totalPages); // Ending index (exclusive)
-
-                for (let j = start; j < end; j++) {
-                  const [page] = await newPdfDoc.copyPages(pdfDoc, [j]);
-                  if (page) {
-                    newPdfDoc.addPage(page);
-                  }
-                }
-
-                const newPdfBytes = await newPdfDoc.save();
-                zip.file(`part_${i + 1}.pdf`, newPdfBytes); // Save the split PDF with a sequential name
-              }
+  
+              const pdfBytes = await newPdfDoc.save();
+              zip.file(`split_${index + 1}.pdf`, pdfBytes);
             }
-          } else if (active === "extract") {
+  
+            // Handle non-mentioned pages
+            const nonMentionedPages = pageTracker
+              .map((included, index) => (!included ? index + 1 : null))
+              .filter((page) => page !== null);
+  
+            if (nonMentionedPages.length > 0) {
+              const newPdfDoc = await PDFDocument.create();
+              for (const pageIndex of nonMentionedPages) {
+                const [copiedPage] = await newPdfDoc.copyPages(pdfDoc, [
+                  pageIndex - 1,
+                ]);
+                newPdfDoc.addPage(copiedPage);
+              }
+  
+              const pdfBytes = await newPdfDoc.save();
+              zip.file("non_mentioned_pages.pdf", pdfBytes);
+            }
+          }
+  
+          // Generate the ZIP file and create a URL for download
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          const zipUrl = URL.createObjectURL(zipBlob);
+  
+          // Use this URL for download in the UI
+          setZipUrl(zipUrl);
+        } catch (e) {
+          toastr.error(
+            "Failed to process the PDF. It might be protected.",
+            "Error"
+          );
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      reader.readAsArrayBuffer(file); // Assuming file is the input PDF file
+    } catch (e) {
+      setLoading(false);
+      toastr.error("An unexpected error occurred.", "Error");
+    }
+  };
+
+
+  const splitExtract = () => {
+    // if (validateRanges(ranges)) return;
+    setPdfSplit(true);
+    
+    if(error.fixed){
+      console.log(error);
+      
+      return; 
+    }
+    // if (disableApply) {
+    //   console.log("Disable Apply status:", disableApply);
+    //   setDisableApply(false);
+    //   return;
+    // }
+  
+    try {
+      setIsLoading(true);
+      setLoading(true)
+  
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const existingPdfBytes = new Uint8Array(reader.result);
+          const pdfDoc = await PDFDocument.load(existingPdfBytes, {
+            ignoreEncryption: true,
+          });
+  
+          const zip = new JSZip();
+          const pageTracker = new Array(numPages).fill(false);
+  
+          if (active === "extract") {
             // Extract each page as a single PDF
             for (let i = 0; i < numPages; i++) {
               const newPdfDoc = await PDFDocument.create();
@@ -291,11 +322,11 @@ export const SplitPDF = () => {
               }
             }
           }
-
+  
           // Generate the ZIP file and create a URL for download
           const zipBlob = await zip.generateAsync({ type: "blob" });
           const zipUrl = URL.createObjectURL(zipBlob);
-
+  
           // Use this URL for download in the UI
           setZipUrl(zipUrl);
         } catch (e) {
@@ -307,10 +338,96 @@ export const SplitPDF = () => {
           setLoading(false);
         }
       };
-      reader.readAsArrayBuffer(file);
-    } catch (error) {
-      toastr.error("Failed to split PDF.", "Error");
+  
+      reader.readAsArrayBuffer(file); // Assuming file is the input PDF file
+    } catch (e) {
       setLoading(false);
+      toastr.error("An unexpected error occurred.", "Error");
+    }
+  };
+  
+
+  // Split Fixed PDF file
+
+  const splitFixed = () => {
+    // if (!validateRanges(ranges)) return;
+    // setPdfSplit(true);
+    
+    if(error.fixed){
+      console.log(error);
+      return; 
+    }
+    // if (disableApply) {
+    //   console.log("Disable Apply status:", disableApply);
+    //   setDisableApply(false);
+    //   return;
+    // }
+  
+    try {
+      setIsLoading(true);
+      setLoading(true)
+  
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const existingPdfBytes = new Uint8Array(reader.result);
+          const pdfDoc = await PDFDocument.load(existingPdfBytes, {
+            ignoreEncryption: true,
+          });
+  
+          const zip = new JSZip();
+          const pageTracker = new Array(numPages).fill(false);
+  
+          if (subActive === "fixed") {
+            const pagesPerPdf = Number(userInput);
+            if (pagesPerPdf < 0) {
+              setError((prev) => ({
+                ...prev,
+                fixed: `Invalid range for Range ${pagesPerPdf}: Page value must be Positive`,
+              }));
+              setLoading(false);
+              return;
+            }
+            const totalPages = numPages;
+            const numPdfs = Math.ceil(totalPages / pagesPerPdf);
+
+            for (let i = 0; i < numPdfs; i++) {
+              const newPdfDoc = await PDFDocument.create();
+              const start = i * pagesPerPdf; // Starting index for the current PDF
+              const end = Math.min(start + pagesPerPdf, totalPages); // Ending index (exclusive)
+
+              for (let j = start; j < end; j++) {
+                const [page] = await newPdfDoc.copyPages(pdfDoc, [j]);
+                if (page) {
+                  newPdfDoc.addPage(page);
+                }
+              }
+
+              const newPdfBytes = await newPdfDoc.save();
+              zip.file(`part_${i + 1}.pdf`, newPdfBytes); // Save the split PDF with a sequential name
+            }
+          }
+  
+          // Generate the ZIP file and create a URL for download
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          const zipUrl = URL.createObjectURL(zipBlob);
+  
+          // Use this URL for download in the UI
+          setZipUrl(zipUrl);
+        } catch (e) {
+          toastr.error(
+            "Failed to process the PDF. It might be protected.",
+            "Error"
+          );
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      reader.readAsArrayBuffer(file); // Assuming file is the input PDF file
+    } catch (e) {
+      setLoading(false);
+      toastr.error("An unexpected error occurred.", "Error");
     }
   };
 
@@ -318,7 +435,7 @@ export const SplitPDF = () => {
     if (selectedFile.length > 1) {
       toastr.error("Please select only one file");
     } else {
-      console.log(selectedFile);
+      // console.log(selectedFile);
       if (selectedFile[0] && selectedFile[0].type === "application/pdf") {
         const reader = new FileReader();
         reader.readAsDataURL(selectedFile[0]); // Read file as data URL for preview
@@ -334,13 +451,6 @@ export const SplitPDF = () => {
     }
   };
 
-  const handlePreview = () => {
-    if (file) {
-      setShowPreview(true);
-    } else {
-      toastr.error("No merged PDF available for preview.", "Error");
-    }
-  };
   const handleFixedInput = (e) => {
     const value =
       e.target.value === "" ? "" : Math.max(Number(e.target.value), 0);
@@ -348,7 +458,7 @@ export const SplitPDF = () => {
 
     if (value === "") {
       setError((prev) => ({ ...prev, fixed: "Page value can't be empty" }));
-      setDisableApply(true);
+      // setDisableApply(true);
       return;
     }
     if (value <= 0) {
@@ -356,7 +466,7 @@ export const SplitPDF = () => {
         ...prev,
         fixed: "Page value must be greater than 0",
       }));
-      setDisableApply(true);
+      // setDisableApply(true);
       return;
     }
     if (value >= numPages) {
@@ -364,7 +474,7 @@ export const SplitPDF = () => {
         ...prev,
         fixed: "Page value must be less than the total number of pages.",
       }));
-      setDisableApply(true);
+      // setDisableApply(true);
       return;
     }
     if (value > numPages - 1) {
@@ -372,13 +482,13 @@ export const SplitPDF = () => {
         ...prev,
         fixed: "Page value must be less than PDF pages",
       }));
-      setDisableApply(true);
+      // setDisableApply(true);
       return;
     }
 
     // No errors, clear error message and enable Apply button
     setError((prev) => ({ ...prev, fixed: "" }));
-    setDisableApply(false);
+    // setDisableApply(false);
   };
 
   return (
@@ -404,6 +514,7 @@ export const SplitPDF = () => {
           </div>
         </div>
       ) : (
+        // Download and preview option after split file
         <div className="py-10 px-4 mb-30 font-[inter] w-full bg-[#f5f5f5] flex justify-center">
           {zipUrl ? (
             <div className="flex flex-col h-[450px] mt-10">
@@ -419,12 +530,12 @@ export const SplitPDF = () => {
               >
                 Download
               </a>
-              <button
+              {/* <button
                 onClick={handlePreview}
                 className="bg-[#059C9C30] hover:bg-[#30aab1] border-2 border-[#117fae1e] text-white font-semibold py-4 px-[4.5rem] mt-5 rounded-full shadow-md transition duration-300"
               >
                 Preview
-              </button>
+              </button> */}
             </div>
           ) : (
             <>
@@ -433,8 +544,8 @@ export const SplitPDF = () => {
                   <Loader />
                 </div>
               ) : (
+                // Split and Extract Options
                 <div className="flex flex-col">
-                  {/* Split and Extract Options */}
                   <div className="flex items-center justify-center mb-8">
                     <div className="mx-auto  border rounded-full py-3 text-lg">
                       <span
@@ -459,7 +570,7 @@ export const SplitPDF = () => {
                       </span>
                     </div>
                   </div>
-
+                  {/* Split section render with custom and fixed functionality */}
                   {active === "split" && (
                     <>
                       <div className="flex items-center justify-center mb-8">
@@ -486,6 +597,7 @@ export const SplitPDF = () => {
                           </span>
                         </div>
                       </div>
+
                       {/* Split PDF Options Section */}
                       {subActive === "custom" && (
                         <div className="p-4 font-Poppins flex flex-col items-center justify-center">
@@ -513,7 +625,7 @@ export const SplitPDF = () => {
                                       e.target.value
                                     )
                                   }
-                                  className="border-none p-2 w-16 text-center bg-[#F5F5F5]"
+                                  className="border-none p-2 w-16 text-center bg-[#F5F5F5] focus:outline-none"
                                   min="1"
                                   max={numPages - 1}
                                   required
@@ -534,7 +646,7 @@ export const SplitPDF = () => {
                                       e.target.value
                                     )
                                   }
-                                  className="border-none p-2 w-16 text-center bg-[#F5F5F5]"
+                                  className="border-none p-2 w-16 text-center bg-[#F5F5F5] focus:outline-none "
                                   min="2"
                                   max={numPages}
                                   required
@@ -551,6 +663,7 @@ export const SplitPDF = () => {
                                 </button>
                               </div>
                               <div
+                              onClick={splitCustom}
                                 className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${
                                   error.custom
                                     ? "cursor-not-allowed"
@@ -558,13 +671,12 @@ export const SplitPDF = () => {
                                 } `}
                               >
                                 <button
-                                  onClick={splitPDF}
-                                  className={`"font-semibold" ${
+                                  className={`"font-semibold w-full h-full inline-block" ${
                                     error.custom
                                       ? " cursor-not-allowed"
                                       : "cursor-pointer"
                                   }`}
-                                  disabled={disableApply} // Disable button if PDF is split
+                                  // disabled={disableApply} // Disable button if PDF is split
                                 >
                                   Apply
                                 </button>
@@ -582,6 +694,7 @@ export const SplitPDF = () => {
                         </div>
                       )}
 
+                      {/* Split PDF fixed range select Section */}
                       {subActive === "fixed" && (
                         <div className="p-4 font-Poppins flex flex-col items-center justify-center">
                           <div className="mb-4 flex flex-col md:flex-row gap-4 items-center">
@@ -596,11 +709,13 @@ export const SplitPDF = () => {
                                 min={1}
                                 max={numPages}
                                 required
-                                disabled={splitPDF}
+                                // disabled={splitPDF}
                               />
                             </div>
 
                             <div
+                              // disabled={disableApply} // Disable button if PDF is split
+                              onClick={splitFixed}
                               className={`flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  bg-[#44b6bc3d] w-[230px] sm:w-fit ${
                                 error.fixed
                                   ? "cursor-not-allowed"
@@ -608,13 +723,11 @@ export const SplitPDF = () => {
                               } `}
                             >
                               <button
-                                onClick={splitPDF}
-                                className={`font-semibold outline-none ${
+                                className={`font-semibold outline-none w-full h-full inline-block ${
                                   error.fixed
                                     ? "cursor-not-allowed"
                                     : "cursor-pointer"
                                 } `}
-                                disabled={disableApply} // Disable button if PDF is split
                               >
                                 Apply
                               </button>
@@ -633,18 +746,18 @@ export const SplitPDF = () => {
                     </>
                   )}
 
+                  {/* Extract PDF section */}
                   {active === "extract" && (
                     <>
-                      {/* Extract PDF section */}
                       <div className="p-4 mb-4">
                         <div className="mx-auto flex items-center justify-center gap-5">
                           <span className="border border-[#117EAE] p-5 text-[#676767] rounded-lg pl-8 pr-24 text-sm">
                             No need to manually split—each page is saved as a
                             separate PDF.
                           </span>
-                          <div className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  cursor-pointer bg-[#44b6bc3d] w-[230px] sm:w-fit">
+                          <div onClick={splitExtract} className="flex gap-2 justify-center items-center py-4 px-6 rounded-xl border-2 border-[#117EAE]  cursor-pointer bg-[#44b6bc3d] w-[230px] sm:w-fit">
                             <button
-                              onClick={splitPDF}
+                            
                               className="font-semibold"
                               disabled={pdfSplit} // Disable button if PDF is split
                             >
