@@ -85,12 +85,13 @@ const CompressPDF = () => {
       const pdfUrl = `https://easydocoments.com${response.data.data.pdfUrl}`;
       console.log(pdfUrl);
 
-      const pdfResponse = await axios.get(pdfUrl, { responseType: "blob" });
-      console.log(pdfResponse);
+      // const pdfResponse = await axios.get(pdfUrl, { responseType: "blob" });
+      // console.log(pdfResponse);
 
-      const downloadUrl = window.URL.createObjectURL(pdfResponse.data);
+      const downloadUrl = pdfUrl;
 
       setDownloadUrl(downloadUrl);
+
       toastr.success("PDF compressed successfully!", "Success");
     } catch (error) {
       setError("Failed to compress the PDF.");
@@ -147,10 +148,7 @@ const CompressPDF = () => {
                 Close Preview
               </button>
               <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-2.5">
-                <Document
-                  file={downloadUrl}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                >
+                <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
                   {/* Loop through all pages */}
                   {Array.from(new Array(numPages), (el, index) => (
                     <Page
