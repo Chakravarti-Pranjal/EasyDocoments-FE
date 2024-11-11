@@ -35,7 +35,7 @@ import { useEffect } from "react";
 import PreviewDoc from "./pages/PreviewDoc";
 import PdfReader from "./pages/PdfReader";
 import Htmltopdf from "./pages/Htmltopdf";
-import ErrorPage from "./pages/404Page";
+import ErrorPage from "./pages/ErrorPage";
 
 const useTrackPageViews = () => {
   const location = useLocation();

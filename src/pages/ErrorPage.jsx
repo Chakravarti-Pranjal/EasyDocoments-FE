@@ -1,5 +1,5 @@
 import React from "react";
-import page from "../../dist/assets/404.png";
+import page from "../../public/assets/404.png";
 import { NavLink } from "react-router-dom";
 
 const ErrorPage = () => {
