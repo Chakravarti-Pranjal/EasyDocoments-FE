@@ -94,7 +94,7 @@ function Htmltopdf() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-[#EFEFEF] relative min-h-screen">
+    <div className="flex flex-col items-center justify-center bg-[#EFEFEF] relative py-10">
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50">
           <Loader />
@@ -102,7 +102,7 @@ function Htmltopdf() {
       )}
 
       {!htmlContent ? (
-        <div className="w-full ">
+        <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Convert HTML to PDF for free

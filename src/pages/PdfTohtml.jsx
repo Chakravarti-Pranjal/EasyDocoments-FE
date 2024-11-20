@@ -144,7 +144,7 @@ function PdfToHtml() {
   //   <Loader />
   // </div>;
   return (
-    <div className="flex flex-col items-center justify-center bg-[#F5F5F5] relative min-h-screen">
+    <div className="flex flex-col items-center justify-center bg-[#EFEFEF] relative ">
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-[#F5F5F5] bg-opacity-75 z-50">
           <Loader />
@@ -190,7 +190,7 @@ function PdfToHtml() {
                 {Array.from(new Array(numPages), (el, index) => (
                   <div
                     key={`page_${index + 1}`}
-                    className="m-2 p-4 border-2 border-white bg-white inline-block rounded-3xl"
+                    className="m-2 p-2 border-2 border-white bg-white inline-block rounded"
                   >
                     <Page pageNumber={index + 1} width={250} />
                   </div>
