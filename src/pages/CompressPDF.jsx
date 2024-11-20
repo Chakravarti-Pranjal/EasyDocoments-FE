@@ -55,44 +55,29 @@ const CompressPDF = () => {
     }
   };
 
-  // Handle PDF compression upload
   const handleUpload = async () => {
     if (!file) {
       setError("Please select a file first.");
       toastr.error("No file selected.", "Error");
       return;
     }
-
     setLoading(true);
     setError(null);
     const formData = new FormData();
     formData.append("file", file);
-
     try {
-      // Upload file for compression
       const response = await axios.post(
-        "https://api.easydocoments.com/v1/compress/pdf",
+        "https://feasibility.azurewebsites.net/compress-pdf/",
         formData,
         {
           headers: {
             "Content-Type": "multipart/form-data",
-            "api-key":
-              "V9dlnpPotY4NzJWB9cwhdLeAba1Zc4UyFlmwq9df2PrH0KquXBu9e7hJuAa5jxPR",
           },
+          responseType: "blob",
         }
       );
-
-      const pdfUrl = `https://easydocoments.com${response.data.data.pdfUrl}`;
-      console.log(pdfUrl);
-
-      // const pdfResponse = await axios.get(pdfUrl, { responseType: "blob" });
-      // console.log(pdfResponse);
-
-      const downloadUrl = pdfUrl;
-
-      setDownloadUrl(downloadUrl);
-
-      toastr.success("PDF compressed successfully!", "Success");
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      setDownloadUrl(url);
     } catch (error) {
       setError("Failed to compress the PDF.");
       toastr.error("Error compressing the PDF. Please try again.", "Error");
