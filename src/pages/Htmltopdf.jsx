@@ -96,13 +96,13 @@ function Htmltopdf() {
   return (
     <div className="flex flex-col items-center justify-center bg-[#EFEFEF] relative py-10">
       {loading && (
-        <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50">
+        <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50 " >
           <Loader />
         </div>
       )}
 
       {!htmlContent ? (
-        <div className="w-full py-10">
+        <div className="w-full py-10 ">
           <div className="mx-auto text-center mb-10">
             <h2 className="text-5xl font-bold text-[#3F3F3F]">
               Convert HTML to PDF for free
@@ -114,12 +114,12 @@ function Htmltopdf() {
           <UploadFilehtml onFilesSelected={handleFileSelected} />
         </div>
       ) : (
-        <div className="w-full flex flex-col items-center sm:mb-[150px] mb-[35px] mt-4">
+        <div className="w-full flex flex-col items-center sm:mb-[150px] mb-[35px] mt-4 min-h-[300px]">
           <div className="w-full flex justify-center mt-7 mb-4">
             {/* Toggle between "Preview" and "Close Preview" buttons */}
             <button
               onClick={togglePreview}
-              className={`border-2 text-white font-semibold mt-5 rounded-full transition duration-300 px-7 py-2 ${
+              className={`border-2 text-white font-semibold  rounded-full transition duration-300 px-7 py-2 ${
                 showPreview
                   ? "mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold px-8 py-3 rounded-full"
                   : "bg-[#059C9C30] hover:bg-[#30aab1] px-8 border-[#117fae1e]"

@@ -67,7 +67,7 @@ const CompressPDF = () => {
     formData.append("file", file);
     try {
       const response = await axios.post(
-        "http://conversion.surveypathshala.com/compress-pdf/",
+        "https://conversion.surveypathshala.com/compress-pdf/",
         formData,
         {
           headers: {

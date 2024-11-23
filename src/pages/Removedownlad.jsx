@@ -52,7 +52,7 @@ function Removedownlad() {
 
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] ">
-      <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
+      <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[500px]">
         {!showPreview && (
           <>
             <p className="text-green-600 font-medium mb-6">

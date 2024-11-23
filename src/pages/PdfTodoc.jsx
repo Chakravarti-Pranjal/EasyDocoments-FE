@@ -52,7 +52,7 @@ function PdfToDocs() {
 
     try {
       const response = await axios.post(
-        "https://feasibility.azurewebsites.net/convert/",
+        "https://conversion.surveypathshala.com/convert/",
         formData,
         {
           headers: {
