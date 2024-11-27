@@ -19,9 +19,7 @@ import ReorderPdf from "./pages/ReorderPdf";
 import AddBlankPage from "./pages/AddBlankPage";
 import Addimage from "./pages/Addimage";
 import Downloadpreview from "./pages/Downloadpreview";
-import PdfToDocs from "./pages/PdfTodoc";
 import SuccessPage from "./pages/Success";
-import PdfTohtml from "./pages/PdfTohtml";
 import DownloadPage from "./pages/Downloadhtml";
 import Addpagenumber from "./pages/Addpagenumber";
 import AddSuccess from "./pages/Addsuccess";
@@ -34,8 +32,10 @@ import { analytics, logEvent } from "./Firebase";
 import { useEffect } from "react";
 import PreviewDoc from "./pages/PreviewDoc";
 import PdfReader from "./pages/PdfReader";
-import Htmltopdf from "./pages/Htmltopdf";
 import ErrorPage from "./pages/ErrorPage";
+// import PdfTohtml from "./pages/PdfTohtml";
+// import Htmltopdf from "./pages/Htmltopdf";
+// import PdfToDocs from "./pages/PdfTodoc";
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -76,10 +76,8 @@ const App = () => {
           <Route path="/reorder" element={<ReorderPdf />} />
           <Route path="/add-blank-page" element={<AddBlankPage />} />
           <Route path="/add-image" element={<Addimage />} />
-          <Route path="/html" element={<PdfTohtml />} />
           <Route path="/add" element={<Addpagenumber />} />
           <Route path="/remove" element={<RemovePage />} />
-          <Route path="/pdf" element={<PdfToDocs />} />
           <Route path="/add-sign" element={<AddSign />} />
           <Route path="/previewdocument" element={<PreviewDoc />} />
           <Route path="/download" element={<Downloadpreview />} />
@@ -89,9 +87,10 @@ const App = () => {
           <Route path="/Removedownload" element={<Removedownlad />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
+          {/* <Route path="/html" element={<PdfTohtml />} />
           <Route path="/htmlpdf" element={<Htmltopdf />} />
-          <Route path="/htmlpdf" element={<Htmltopdf />} />
-          <Route path="/htmlpdf" element={<Htmltopdf />} />
+          <Route path="/pdf" element={<PdfToDocs />} /> */}
+
         </Route>
         <Route path="*" element={<ErrorPage />} />
       </Routes>

@@ -21,11 +21,11 @@ const PlayStore = () => {
         Access all our tools right from your mobile device. <br /> Download now
         for free!
       </p>
-      <div className="mt-14 flex flex-col md:flex-row justify-between mx-auto lg:w-[1180px] lg:mx-auto lg:gap-5 md:gap-3 gap-8 w-full px-4 md:px-0">
+      <div className="mt-14 flex flex-col md:flex-row justify-between mx-auto xl:w-[1180px]  lg:mx-auto lg:gap-6 md:gap-3 xl:gap-8 w-full px-4 md:px-2 xl:px-0">
         {/* iphone and playStore card */}
         <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] md:flex flex-col items-center justify-center lg:h-auto md:h-[380px] h-auto transition-all duration-300 ease-in-out hover:bg-[radial-gradient(circle,#a3eaff_10%,#F5FCFC_60%)]  hidden">
           <img src={gPlay} alt="" className="pb-8 mt-10 md:mt-[90px] lg:mt-0" />
-          <div className="flex mx-auto relative lg:w-auto lg:gap-9 object-fit lg:left-1 md:w-[9.2rem] md:right-[5.2rem] md:gap-5 group">
+          <div className="flex mx-auto relative xl:w-auto xl:gap-9 lg:gap-6 object-fit xl:left-1 lg:-left-28 lg:w-[12rem] md:w-[9rem] xl:right-[5.2rem] md:gap-5 group">
             <img
               src={ipRight}
               alt="iphone"
@@ -51,14 +51,14 @@ const PlayStore = () => {
             <NavLink
               to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
               target="_blank"
-              className="py-3 px-5 md:py-5 md:px-10 bg-[#0CA3A9] hover:bg-[#088A8A] rounded-full text-white text-lg"
+              className="py-3 px-5 lg:py-4 xl:py-5 xl:px-10 bg-[#0CA3A9] hover:bg-[#088A8A] rounded-full text-white xl:text-lg"
             >
               Download Now
             </NavLink>
             <img
               src={media}
               alt="media"
-              className="w-full md:w-36 lg:w-64 mt-4 md:mt-0"
+              className="w-full md:w-36 xl:w-64 lg:w-56 mt-4 md:mt-0"
             />
           </div>
           <p className="mt-4 lg:mt-10 mb-4">Download Reviews</p>

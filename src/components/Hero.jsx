@@ -21,8 +21,8 @@ const Hero = () => {
   }, []);
   return (
     <>
-      <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] lg:h-[55rem] md:h-[43.8rem] h-[505px]">
-        <div className="2xl:w-[1280px] lg:w-[1080px] mx-auto text-center leading-[33px] ">
+      <div className="w-full bg-[#F8FEFE] lg:pt-16  pt-10 overflow-hidden  2xl:h-[63rem] xl:h-[55rem] lg:h-[54rem] md:h-[43.8rem] h-[505px]">
+        <div className="2xl:w-[1280px] xl:w-[1080px]  mx-auto text-center leading-[33px] relative">
           <h1 className=" font-bold lg:text-7xl md:text-6xl  text-[2.3rem]  ">
             All-in-One{" "}
             <span className=" bg-[#DFFAE1] px-3 rounded md:rounded-xl border-[#13C956] border-[1px]">
@@ -90,30 +90,30 @@ const Hero = () => {
           />
 
           {/* cards container first*/}
-          <div className="hidden md:flex md:flex-col z-20 relative  cursor-default gap-7 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[52rem] lg:right-[1.5rem] lg:gap-11 md:bottom-[40rem] md:left-2 ">
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 lg:py-4 lg:px-5 lg:w-[21rem]  md:w-56 md:p-1">
+          <div className="hidden md:flex md:flex-col z-20 relative  cursor-default gap-6 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[50rem] lg:right-[1.5rem] xl:gap-11 lg:gap-7 md:bottom-[38rem] md:left-1 ">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
               <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
                 <img src={merge} alt="merge icon" />
               </span>
               <span className="ml-4">
                 <p className="font-semibold">Merge Pdf</p>
                 <p className="lg:text-sm md:text-[10px] leading-4">
-                  Combine multiple files into one <br /> seamless PDF on the go
+                  Combine multiple files into one  seamless PDF on the go
                 </p>
               </span>
             </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
               <span className="bg-[#EE334F26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
                 <img src={rotate} alt="rotate icon" />
               </span>
               <span className="ml-4">
                 <p className="font-semibold">Rotate Pdf</p>
                 <p className="lg:text-sm md:text-[10px] leading-4">
-                  Fix orientation issues by <br /> rotating PDFs effortlessly.
+                  Fix orientation issues by  rotating PDFs effortlessly.
                 </p>
               </span>
             </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-right2 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
               <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
                 <img src={remove} alt="merge icon" />
               </span>
@@ -127,31 +127,31 @@ const Hero = () => {
           </div>
 
           {/* cards container second*/}
-          <div className="hidden z-20 md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] lg:gap-11 lg:bottom-[77.4rem] lg:left-[48.5rem] md:bottom-[57.2rem] md:left-[35.6rem] md:gap-6">
-            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+          <div className="hidden z-20 md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] xl:gap-11 lg:gap-7 xl:bottom-[77.4rem] lg:bottom-[70rem] xl:left-[48.5rem] lg:left-[44.8rem] md:bottom-[54.5rem] md:left-[34.6rem] md:gap-5">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
               <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
                 <img src={split} alt="merge icon" />
               </span>
               <span className="ml-4">
                 <p className="font-semibold">Split Pdf</p>
                 <p className="lg:text-sm md:text-[10px] leading-4">
-                  Easily split large PDFs into <br /> separate, manageable
+                  Easily split large PDFs into  separate, manageable
                   files.
                 </p>
               </span>
             </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
               <span className="bg-[#F8F2FF] lg:p-4 lg:rounded-xl md:p-2 md:rounded-lg">
                 <img src={compress} alt="rotate icon" />
               </span>
               <span className="ml-4">
                 <p className="font-semibold">Compress Pdf</p>
                 <p className="lg:text-sm md:text-[10px] leading-4">
-                  Reduce file sizes without <br /> compromising quality.
+                  Reduce file sizes without  compromising quality.
                 </p>
               </span>
             </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex  items-center tilt-left1 lg:py-4 lg:px-5 lg:w-[21rem] md:w-56 md:p-1">
+            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
               <span className="bg-[#7A980126] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
                 <img src={read} alt="merge icon" />
               </span>

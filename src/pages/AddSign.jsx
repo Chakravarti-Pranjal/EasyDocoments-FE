@@ -322,14 +322,14 @@ const AddSign = () => {
 
   return (
     <>
-      <div className="flex flex-col items-center justify-center  bg-[#F5F5F5] relative overflow-x-hidden">
+      <div className="flex flex-col items-center justify-center  bg-[#F5F5F5] relative overflow-x-hidden min-h-[550px]">
         {isImageLoading && (
           <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
             <Loader />
           </div>
         )}
         {selectedImageForPopup && (
-          <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
+          <div className="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 ">
             <div className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative">
               <h3 className="text-xl font-semibold text-gray-700 mb-4">
                 Select Image
@@ -431,7 +431,7 @@ const AddSign = () => {
               <ValidatedFileInput
                 onFilesSelected={handleFileSelected}
                 useIcon={false}
-                //onClick={window.scrollTo(0, 0)}
+                
               />
             </div>
           </div>

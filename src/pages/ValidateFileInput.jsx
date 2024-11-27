@@ -56,7 +56,7 @@ const ValidatedFileInput = ({ onFilesSelected, tool }) => {
         try {
           // Send the file and password to the API for decryption
           const response = await axios.post(
-            "https://feasibility.azurewebsites.net/decrypt_pdf",
+            "https://conversion.surveypathshala.com/decrypt_pdf",
             formData,
             {
               headers: {

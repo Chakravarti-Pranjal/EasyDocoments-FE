@@ -10,7 +10,6 @@ import UploadFile from "../components/UploadFile";
 import { analytics, logEvent } from "../Firebase";
 
 const RotatePDF = () => {
-  window.scrollTo(0, 0); // Scroll to top on mount
 
   const [file, setfile] = useState([]);
   const [fileDataURL, setFileDataURL] = useState(null);
@@ -32,6 +31,7 @@ const RotatePDF = () => {
   useEffect(() => {
     // Track a page view event
     logEvent(analytics, "Rotate.web"); // Correct usage of logEvent
+    window.scrollTo(0, 0);
   }, []);
 
   const handleFileSelected = (files) => {
