@@ -30,11 +30,11 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="sticky w-full bg-white lg:py-5 md:py-3 md:shadow-none shadow z-50">
-        <div className="2xl:w-[1280px] lg:w-full md:w-[800px] 2xl:px-0 lg:px-5 md:px-1 p-2 mx-auto flex items-center justify-between font-medium">
+      <div className="sticky w-full bg-white lg:py-5 md:py-3 md:shadow-none shadow z-50 ">
+        <div className="2xl:w-[1280px] lg:w-full  2xl:px-0 lg:px-5 md:px-1 p-2 mx-auto flex items-center justify-between font-medium">
           {/* Logo */}
-          <div className="md:w-38">
-            <NavLink className="h-2 lg:w-38 md:h-16" to="/">
+          <div className="xl:w-38 lg:w-28 md:w-38">
+            <NavLink className="h-2 xl:w-38 lg:w-28 md:h-16" to="/">
               <img src={pdfIcon} alt="logo" className="h-12 md:h-16" />
             </NavLink>
           </div>
@@ -48,7 +48,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex lg:gap-7 lg:ml-28 lg:text-lg md:text-sm md:gap-4">
+          <div className="hidden md:flex lg:gap-7 xl:ml-28 xl:text-lg lg:text-sm md:text-[12px] md:gap-4">
             <NavLink to="/compress" className="hover:text-[#30aab1]">
               Compress Pdf
             </NavLink>
@@ -74,9 +74,9 @@ const Navbar = () => {
           </div>
 
           {/* Login and Earn Money button on Desktop */}
-          <div className="hidden md:flex items-center gap-4 md:text-sm lg:text-lg">
+          <div className="hidden md:flex items-center gap-4 md:text-[12px] lg:text-sm xl:text-lg">
             <span className="hidden md:block">Log In</span>
-            <button className="bg-[#059C9C] text-white text-sm flex items-center md:gap-1 px-2 rounded-full lg:px-5 md:px-2 md:py-2 md:text-lg">
+            <button className="bg-[#059C9C] text-white text-sm flex items-center md:gap-1 px-2 rounded-full xl:px-5 md:px-2 md:py-2 lg:text-lg">
               <img src={money} alt="money bag" />
               Earn Money
             </button>

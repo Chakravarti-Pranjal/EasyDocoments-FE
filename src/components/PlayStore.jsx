@@ -21,11 +21,11 @@ const PlayStore = () => {
         Access all our tools right from your mobile device. <br /> Download now
         for free!
       </p>
-      <div className="mt-14 flex flex-col md:flex-row justify-between mx-auto lg:w-[1180px] lg:mx-auto lg:gap-5 md:gap-3 gap-8 w-full px-4 md:px-0">
+      <div className="mt-14 flex flex-col md:flex-row justify-between mx-auto xl:w-[1180px] lg:mx-auto lg:gap-6 md:gap-3 xl:gap-8 w-full px-4 md:px-2 xl:px-0 ">
         {/* iphone and playStore card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] md:flex flex-col items-center justify-center lg:h-auto md:h-[380px] h-auto transition-all duration-300 ease-in-out hover:bg-[radial-gradient(circle,#a3eaff_10%,#F5FCFC_60%)]  hidden">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] px-8 pt-8 rounded-tl-3xl rounded-tr-3xl lg:w-[580px] md:flex flex-col items-center justify-center lg:h-auto md:h-[380px] h-auto transition-all duration-300 ease-in-out hover:bg-[radial-gradient(circle,#a3eaff_10%,#F5FCFC_60%)]  hidden w-1/2">
           <img src={gPlay} alt="" className="pb-8 mt-10 md:mt-[90px] lg:mt-0" />
-          <div className="flex mx-auto relative lg:w-auto lg:gap-9 object-fit lg:left-1 md:w-[9.2rem] md:right-[5.2rem] md:gap-5 group">
+          <div className="flex mx-auto relative xl:w-auto xl:gap-9 lg:gap-6 object-fit xl:left-1 lg:-left-28 lg:w-[12rem]  md:w-[9rem] md:right-[5.2rem] xl:right-[5.2rem] md:gap-5 group">
             <img
               src={ipRight}
               alt="iphone"
@@ -40,44 +40,44 @@ const PlayStore = () => {
         </div>
 
         {/* download card */}
-        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] p-8 md:p-5 rounded-tl-3xl rounded-tr-3xl text-left lg:h-[510px] lg:w-[580px] md:h-[380px] h-auto w-full">
+        <div className="bg-[#F5FCFC] border-[#F1FBFF] border-[10px] p-8 md:p-5 rounded-tl-3xl rounded-tr-3xl text-left lg:h-[510px] lg:w-[580px] md:h-[380px] h-auto w-full md:w-1/2">
           <h3 className="text-3xl md:text-4xl font-medium lg:pt-2 md:pt-0">
             Get the PDF App
           </h3>
-          <p className="text-[#727171] py-5 text-sm md:text-base">
+          <p className="text-[#727171] py-5 text-sm md:text-base md:text-[10px]">
             Access all our tools right from your mobile device.
           </p>
-          <div className="my-5 flex flex-col md:flex-row items-center gap-3">
+          <div className="my-1 lg:my-5 flex flex-col sm:flex-row items-center gap-3">
             <NavLink
               to="https://play.google.com/store/apps/details?id=com.pando.easydocuments"
               target="_blank"
-              className="py-3 px-5 md:py-5 md:px-10 bg-[#0CA3A9] hover:bg-[#088A8A] rounded-full text-white text-lg"
+              className="py-3 px-5 lg:py-4 xl:py-5 xl:px-10 bg-[#0CA3A9] hover:bg-[#088A8A] rounded-full text-white xl:text-lg text-[12px]"
             >
               Download Now
             </NavLink>
             <img
               src={media}
               alt="media"
-              className="w-full md:w-36 lg:w-64 mt-4 md:mt-0"
+              className="w-full sm:w-36 xl:w-64 lg:w-56 mt-4 md:mt-0"
             />
           </div>
-          <p className="mt-4 lg:mt-10 mb-4">Download Reviews</p>
+          <p className="m-3 lg:m-4 lg:mt-10 ">Download Reviews</p>
           <div className="bg-white rounded-2xl py-4 md:px-5 px-2 flex gap-5 items-center">
             <p className="text-[#3F8F8F] bg-[#BAE2E2] rounded-full flex justify-center items-center text-xl md:text-5xl w-10 h-10 md:w-20 md:h-20 ">
               S
             </p>
 
             <div>
-              <p className="text-xs md:text-base">
+              <p className="text-xs lg:text-base">
                 The PDF Tools App is a lifesaver!
               </p>
               <span className="flex gap-3 items-center">
                 <img src={stars} alt="stars" />
-                <p className="text-[#727171] text-[10px] md:text-sm">
+                <p className="text-[#727171] text-[10px] lg:text-sm">
                   August 15, 2024
                 </p>
               </span>
-              <p className="text-[#727171] mt-2 text-[10px] md:text-sm">
+              <p className="text-[#727171] mt-2 text-[10px] lg:text-sm">
                 An incredibly convenient and user-friendly app that handles all
                 my PDF needs
               </p>

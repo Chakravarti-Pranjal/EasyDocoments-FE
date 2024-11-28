@@ -40,7 +40,7 @@ const Faq = () => {
             <br className="md:block hidden" /> file uploads to features.
           </p>
         </div>
-        <div className="lg:w-[1100px] mx-auto pb-10 ">
+        <div className="xl:w-[1100px] mx-auto pb-10 ">
           {/* faq keys  */}
           <div className="flex flex-wrap w-full gap-4 items-center justify-center  relative md:bottom-[76px] cursor-pointer text-center lg:w-[900px] lg:mx-auto md:gap-4 md:mx-10 ">
             {Object.keys(faqs).map((category, index) => {

@@ -53,7 +53,7 @@ function Tools() {
         Powerful PDF Tools at Your <br className="hidden md:block" /> Fingertips
       </h2>
 
-      <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10 mx-20">
+      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 sm:gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 grid-cols-2 md:mx-10 sm:mx-6 ">
         {/* Merge PDf */}
         <NavLink to="/merge">
           <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2 group">
@@ -229,7 +229,7 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/*  PDF to Doc */}
+        {/* PDF to Doc
         <NavLink to="/pdf">
           <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
@@ -252,7 +252,7 @@ function Tools() {
               few clicks.
             </p>{" "}
           </div>
-        </NavLink>
+        </NavLink> */}
 
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
@@ -379,7 +379,7 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/*PDF to HTML */}
+        {/* PDF to HTML
         <NavLink to="/html">
           <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
@@ -402,7 +402,7 @@ function Tools() {
               web integration.
             </p>{" "}
           </div>
-        </NavLink>
+        </NavLink> */}
 
         {/* add page number */}
         <NavLink to="/add">
@@ -419,7 +419,7 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] leading-[44px] font-medium">
               Add Page Number
             </h3>
             <p className="text-[#3F3F3F] text-[14px]">
@@ -454,7 +454,7 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/* Html to Pdf */}
+        {/* Html to Pdf
         <NavLink to="/htmlpdf">
           <div className="bg-[#68A72922] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
@@ -477,7 +477,7 @@ function Tools() {
               web integration.
             </p>{" "}
           </div>
-        </NavLink>
+        </NavLink> */}
       </div>
     </div>
   );

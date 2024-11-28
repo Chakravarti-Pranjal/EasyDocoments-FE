@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { analytics, logEvent } from "../Firebase";
+import { useEffect } from "react";
+
 
 const Privacy = () => {
   useEffect(() => {
