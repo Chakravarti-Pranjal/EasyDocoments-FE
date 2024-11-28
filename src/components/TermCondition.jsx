@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { analytics, logEvent } from "../Firebase";
-import { useEffect } from "react";
 
 const TermCondition = () => {
   window.scrollTo({ top: 0, behavior: "auto" });

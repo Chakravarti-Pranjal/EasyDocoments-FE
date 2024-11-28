@@ -96,7 +96,7 @@ function Htmltopdf() {
   return (
     <div className="flex flex-col items-center justify-center bg-[#EFEFEF] relative py-10">
       {loading && (
-        <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50 " >
+        <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50 ">
           <Loader />
         </div>
       )}
