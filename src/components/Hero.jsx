@@ -60,7 +60,7 @@ const Hero = () => {
               smooth={true}
               offset={50}
               duration={500}
-              className="bg-[#059C9C] py-2 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] "
+              className="bg-[#059C9C] py-2 md:py-3 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] text-sm md:text-base"
             >
               Get Started Now
             </Link>
