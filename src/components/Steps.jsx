@@ -12,13 +12,13 @@ const Steps = () => {
   }, []);
   return (
     <div className="w-full ">
-      <div className=" mx-auto text-center pt-28 pb-20 font-[inter] xl:w-[1080px] px-3 ">
+      <div className=" mx-auto text-center pt-28 pb-20 font-[inter] lg:w-[1080px] px-3 ">
         <h2 className="text-4xl font-bold pb-3 ">How It Works</h2>
         <p className="text-[#727171] md:px-0 px-10">
           Merge, Split, Compress, and Convert PDFs with Ease
         </p>
 
-        <div className="mt-20 text-left flex flex-col md:flex-row  items-center justify-between mx-10 gap-8 md:gap-5  md:mx-auto lg:gap-0 ">
+        <div className="mt-20 text-left flex flex-col sm:flex-row  items-center justify-between mx-10 gap-8 sm:gap-5  sm:mx-auto lg:gap-0 ">
           <div className="bg-[#059c9c09] border p-5 rounded-3xl border-[#059C9C21] lg:w-80 md:w-96">
             <div className="bg-[#059C9C14] border-4 border-white px-8 lg:py-10 md:py-8 rounded-3xl mb-4">
               <img src={step1} alt="" />

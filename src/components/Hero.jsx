@@ -86,81 +86,85 @@ const Hero = () => {
           <img
             src={hero}
             alt="hero"
-            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 w-full z-10 pointer-events-none bottom-28"
+            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 sm:bottom-64 w-full z-10 pointer-events-none bottom-28"
           />
 
-          {/* cards container first*/}
-          <div className="hidden md:flex md:flex-col z-20 relative  cursor-default gap-6 2xl:bottom-[60rem] 2xl:right-0 2xl:left-3  xl:-left-6 lg:bottom-[50rem] lg:right-[1.5rem] xl:gap-11 lg:gap-7 md:bottom-[38rem] md:left-1 ">
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
-              <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-4 md:rounded-lg">
-                <img src={merge} alt="merge icon" />
-              </span>
-              <span className="ml-4">
-                <p className="font-semibold">Merge Pdf</p>
-                <p className="lg:text-sm md:text-[10px] leading-4">
-                  Combine multiple files into one  seamless PDF on the go
-                </p>
-              </span>
+          <div className="relative w-full border-2 border-red-400 ">
+            {/* cards container first*/}
+            <div className="hidden md:flex md:flex-col z-20 absolute  cursor-default gap-6 2xl:left-0  xl:-left-6  2xl:bottom-[35rem] xl:bottom-[27rem] xxl:bottom-[32rem] lg:bottom-[29rem] sm:bottom-[22rem] lg:m-3  xl:gap-11 lg:gap-7 md:left-1 ">
+              <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-3  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
+                <span className="bg-[#9747FF26] md:p-2 lg:rounded-xl lg:p-3 md:rounded-lg">
+                  <img src={merge} alt="merge icon" />
+                </span>
+                <span className="ml-4">
+                  <p className="font-semibold">Merge Pdf</p>
+                  <p className="lg:text-sm md:text-[10px] leading-4">
+                    Combine multiple files into one seamless PDF on the go
+                  </p>
+                </span>
+              </div>
+              <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-3  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
+                <span className="bg-[#EE334F26] lg:rounded-xl lg:p-3 md:p-2 md:rounded-lg">
+                  <img src={rotate} alt="rotate icon" />
+                </span>
+                <span className="ml-4">
+                  <p className="font-semibold">Rotate Pdf</p>
+                  <p className="lg:text-sm md:text-[10px] leading-4">
+                    Fix orientation issues by rotating PDFs effortlessly.
+                  </p>
+                </span>
+              </div>
+              <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-3  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
+                <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-3 md:p-2 md:rounded-lg">
+                  <img src={remove} alt="merge icon" />
+                </span>
+                <span className="ml-4">
+                  <p className="font-semibold">Remove Pdf</p>
+                  <p className="lg:text-sm md:text-[10px] leading-4">
+                    Remove unnecessary pages from your PDFs in just a few
+                    clicks.
+                  </p>
+                </span>
+              </div>
             </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
-              <span className="bg-[#EE334F26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-                <img src={rotate} alt="rotate icon" />
-              </span>
-              <span className="ml-4">
-                <p className="font-semibold">Rotate Pdf</p>
-                <p className="lg:text-sm md:text-[10px] leading-4">
-                  Fix orientation issues by  rotating PDFs effortlessly.
-                </p>
-              </span>
-            </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-[13.5rem] md:p-1">
-              <span className="bg-[#CC16AB26] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-                <img src={remove} alt="merge icon" />
-              </span>
-              <span className="ml-4">
-                <p className="font-semibold">Remove Pdf</p>
-                <p className="lg:text-sm md:text-[10px] leading-4">
-                  Remove unnecessary pages from your PDFs in just a few clicks.
-                </p>
-              </span>
-            </div>
-          </div>
 
-          {/* cards container second*/}
-          <div className="hidden z-20 md:flex md:flex-col  relative  cursor-default 2xl:bottom-[85rem] 2xl:left-[59rem] xl:gap-11 lg:gap-7 xl:bottom-[77.4rem] lg:bottom-[70rem] xl:left-[48.5rem] lg:left-[44.8rem] md:bottom-[54.5rem] md:left-[34.6rem] md:gap-5">
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
-              <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-                <img src={split} alt="merge icon" />
-              </span>
-              <span className="ml-4">
-                <p className="font-semibold">Split Pdf</p>
-                <p className="lg:text-sm md:text-[10px] leading-4">
-                  Easily split large PDFs into  separate, manageable
-                  files.
-                </p>
-              </span>
-            </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
-              <span className="bg-[#F8F2FF] lg:p-4 lg:rounded-xl md:p-2 md:rounded-lg">
-                <img src={compress} alt="rotate icon" />
-              </span>
-              <span className="ml-4">
-                <p className="font-semibold">Compress Pdf</p>
-                <p className="lg:text-sm md:text-[10px] leading-4">
-                  Reduce file sizes without  compromising quality.
-                </p>
-              </span>
-            </div>
-            <div className="bg-white lg:rounded-2xl md:rounded-lg  shadow-sm text-left flex  items-center tilt-right1 xl:py-4 xl:px-5 lg:p-2  xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
-              <span className="bg-[#7A980126] lg:rounded-xl lg:p-4 md:p-2 md:rounded-lg">
-                <img src={read} alt="merge icon" />
-              </span>
-              <span className="ml-4">
-                <p className="font-semibold">Read Pdf</p>
-                <p className="lg:text-sm md:text-[10px] md:leading-4">
-                  Access and read your PDFs quickly from anywhere
-                </p>
-              </span>
+            {/* cards container second*/}
+            <div className="hidden z-20 md:flex md:flex-col cursor-default absolute right-2 2xl:right-0 xl:-right-6  xl:gap-11 lg:gap-7  2xl:bottom-[35.9rem] xl:bottom-[28rem] xxl:bottom-[32.8rem] lg:bottom-[30.5rem] sm:bottom-[22rem] md:gap-5">
+              <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex items-center tilt-right1 xl:py-4 xl:px-5 lg:p-3 xl:w-[21rem] lg:w-[19rem] md:w-52  md:p-1 sm:w-40">
+                <span className="bg-[#0FBF1426] lg:rounded-xl lg:p-3 md:p-2 md:rounded-lg">
+                  <img src={split} alt="merge icon" />
+                </span>
+                <span className="ml-4">
+                  <p className="font-semibold">Split Pdf</p>
+                  <p className="lg:text-sm md:text-[10px] leading-4">
+                    Easily split large PDFs into separate, manageable files.
+                  </p>
+                </span>
+              </div>
+
+              <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex items-center tilt-right1 xl:py-4 xl:px-5 lg:p-3 xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
+                <span className="bg-[#F8F2FF] lg:p-3 lg:rounded-xl md:p-2 md:rounded-lg">
+                  <img src={compress} alt="rotate icon" />
+                </span>
+                <span className="ml-4">
+                  <p className="font-semibold">Compress Pdf</p>
+                  <p className="lg:text-sm md:text-[10px] leading-4">
+                    Reduce file sizes without compromising quality.
+                  </p>
+                </span>
+              </div>
+
+              <div className="bg-white lg:rounded-2xl md:rounded-lg shadow-sm text-left flex items-center tilt-right1 xl:py-4 xl:px-5 lg:p-3 xl:w-[21rem] lg:w-[19rem] md:w-52 md:p-1">
+                <span className="bg-[#7A980126] lg:rounded-xl lg:p-3 md:p-2 md:rounded-lg">
+                  <img src={read} alt="merge icon" />
+                </span>
+                <span className="ml-4">
+                  <p className="font-semibold">Read Pdf</p>
+                  <p className="lg:text-sm md:text-[10px] md:leading-4">
+                    Access and read your PDFs quickly from anywhere
+                  </p>
+                </span>
+              </div>
             </div>
           </div>
         </div>

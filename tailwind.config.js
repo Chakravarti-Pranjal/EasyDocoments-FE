@@ -13,6 +13,9 @@ export default {
         120: "1.15",
         130: "1.26",
       },
+      screens: {
+        xxl: "1140px",
+      },
     },
   },
   plugins: [],

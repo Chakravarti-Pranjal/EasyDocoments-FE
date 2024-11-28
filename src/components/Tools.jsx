@@ -53,7 +53,7 @@ function Tools() {
         Powerful PDF Tools at Your <br className="hidden md:block" /> Fingertips
       </h2>
 
-      <div className="lg:mx-auto grid lg:grid-cols-4 gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 md:mx-10 mx-20">
+      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 sm:gap-8 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 grid-cols-2 md:mx-10 sm:mx-6 ">
         {/* Merge PDf */}
         <NavLink to="/merge">
           <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2 group">
@@ -229,7 +229,7 @@ function Tools() {
           </div>
         </NavLink>
 
-         {/* PDF to Doc
+        {/* PDF to Doc
         <NavLink to="/pdf">
           <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
