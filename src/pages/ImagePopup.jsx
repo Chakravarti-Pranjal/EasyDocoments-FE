@@ -37,8 +37,8 @@ function DraggableImage({
   };
 
   // Clamp position so the image stays within the PDF page
-  const clampedX = Math.min(Math.max(0, position.x), pdfWidth - width);
-  const clampedY = Math.min(Math.max(0, position.y), pdfHeight - height);
+  const clampedY = Math.min(Math.max(0, position.y ), pdfHeight - height);
+  const clampedX = Math.min(Math.max(0, position.x ), pdfWidth - width);
 
   return (
     <div

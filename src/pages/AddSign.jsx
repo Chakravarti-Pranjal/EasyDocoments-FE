@@ -304,8 +304,6 @@ const AddSign = () => {
       return updatedImages;
     });
 
-    //  Debugging Alert
-    //alert("Image removed");
 
     setImagePositions((prevPositions) => {
       const updatedPositions = { ...prevPositions };
@@ -350,9 +348,9 @@ const AddSign = () => {
                   onClick={() => setSelectedOption("original")}
                   className={`${
                     selectedOption === "original"
-                      ? "bg-blue-700"
-                      : "bg-blue-500"
-                  } hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300`}
+                      ? "bg-[#156064]"
+                      : "bg-[#44B7BC] hover:bg-[#30aab1]"
+                  }  text-white font-semibold py-[0.58rem] px-8 rounded-3xl transition duration-300`}
                 >
                   Original
                 </button>
@@ -360,9 +358,9 @@ const AddSign = () => {
                   onClick={() => setSelectedOption("transparent")}
                   className={`${
                     selectedOption === "transparent"
-                      ? "bg-teal-700"
-                      : "bg-teal-500"
-                  } hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300`}
+                      ? "bg-[#156064]"
+                      : "bg-[#44B7BC] hover:bg-[#30aab1]"
+                  } text-white font-semibold py-[0.58rem] px-6 rounded-3xl transition duration-300`}
                 >
                   Transparent
                 </button>
@@ -374,7 +372,7 @@ const AddSign = () => {
                   onClick={async () => {
                     if (selectedOption) await handleApplyImage(selectedOption); // Apply selected image
                   }}
-                  className="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-300"
+                  className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-[0.58rem] px-10 rounded-3xl transition duration-300"
                 >
                   Apply
                 </button>
@@ -439,7 +437,7 @@ const AddSign = () => {
           <Loader />
         ) : (
          <div className="pdf-preview-container">
-           <div className="pdf-preview">
+           <div className="pdf-preview relative">
             {Object.keys(pdfPages).map((index) => (
               <div
                 key={index}

@@ -40,15 +40,15 @@ const Navbar = () => {
           </div>
 
           {/* Earn Money Button - Centered on mobile */}
-          <div className="md:hidden flex-grow flex justify-center">
-            <button className="bg-[#059C9C] text-white text-sm flex items-center gap-1 px-4 py-2 rounded-full">
+          <div className="md:hidden flex-grow flex justify-center" title="Coming Soon">
+            <button className="bg-[#059C9C] text-white text-sm flex items-center gap-1 px-4 py-2 rounded-full" >
               <img src={money} alt="money bag" />
               Earn Money
             </button>
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex lg:gap-7 xl:ml-28 xl:text-lg lg:text-sm md:text-[12px] md:gap-4">
+          <div className="hidden md:flex lg:gap-7 xl:ml-28 xl:text-xl lg:text-lg md:text-[12px] md:gap-4 font-semibold text-gray-800">
             <NavLink to="/compress" className="hover:text-[#30aab1]">
               Compress Pdf
             </NavLink>
@@ -75,8 +75,8 @@ const Navbar = () => {
 
           {/* Login and Earn Money button on Desktop */}
           <div className="hidden md:flex items-center gap-4 md:text-[12px] lg:text-sm xl:text-lg">
-            <span className="hidden md:block">Log In</span>
-            <button className="bg-[#059C9C] text-white text-sm flex items-center md:gap-1 px-2 rounded-full xl:px-5 md:px-2 md:py-2 lg:text-lg">
+            {/* <span className="hidden md:block">Log In</span> */}
+            <button className="bg-[#059C9C] text-white text-sm flex items-center md:gap-1 px-2 rounded-full xl:px-5 md:px-2 md:py-2 lg:text-lg" title="Coming Soon">
               <img src={money} alt="money bag" />
               Earn Money
             </button>
@@ -133,7 +133,7 @@ const Navbar = () => {
             >
               All Tools
             </Link>
-            <span className="">Log In</span>
+            {/* <span className="">Log In</span> */}
           </div>
         )}
       </div>

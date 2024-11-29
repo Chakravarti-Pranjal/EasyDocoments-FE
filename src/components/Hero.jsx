@@ -60,7 +60,7 @@ const Hero = () => {
               smooth={true}
               offset={50}
               duration={500}
-              className="bg-[#059C9C] py-2 md:py-3 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] text-sm md:text-base"
+              className="bg-[#059C9C] py-3 px-5 rounded-full text-white font-semibold hover:bg-[#088A8A] text-sm md:text-base"
             >
               Get Started Now
             </Link>
@@ -86,7 +86,7 @@ const Hero = () => {
           <img
             src={hero}
             alt="hero"
-            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 sm:bottom-64 w-full z-10 pointer-events-none bottom-28"
+            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 sm:bottom-64 w-full z-10 pointer-events-none bottom-36"
           />
 
           <div className="relative w-full border-2 border-red-400 ">
