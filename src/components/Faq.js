@@ -61,6 +61,10 @@ export const faqs = {
         "Easy Docoments is committed to protecting your privacy and ensuring your data remains secure. We collect minimal information and prioritize user confidentiality.",
     },
     {
+      question: "Does Easy Docoments store my signature?",
+      answer: "No, Easy Docoments does not store your signature. We prioritize your privacy and security, ensuring that all sensitive information, including your signature, is not stored on our servers."
+    },
+    {
       question: "Does Easy docoments collect personal information?",
       answer:
         "We only collect non-identifiable information like app usage statistics and crash reports. Personal information is not collected without your explicit consent.",

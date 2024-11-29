@@ -36,8 +36,8 @@ const Uploading = () => {
     }));
 
     setSelectedFiles((prevFiles) => [...prevFiles, ...newFiles]);
-    setMergedPDFUrl(null); // Clear merged PDF URL when new files are selected
-    setShowPreview(false); // Ensure preview is hidden when new files are selected
+    setMergedPDFUrl(null); 
+    setShowPreview(false); 
   };
 
   const handleRemoveFile = (index) => {

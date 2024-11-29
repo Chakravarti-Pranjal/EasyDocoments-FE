@@ -8,6 +8,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { analytics, logEvent } from "../Firebase";
 import { useEffect } from "react";
 
+
 const Footer = () => {
   useEffect(() => {
     // Track a page view event
@@ -26,17 +27,22 @@ const Footer = () => {
                 </a>
               </li>
               <li className="mb-2">
-                <a href="" className="hover:underline font-[inter]">
+                 <Link
+              to="tools"
+              spy={true}
+              smooth={true}
+              offset={50}
+              duration={500} className="hover:underline font-[inter] cursor-pointer">
                   Tools
-                </a>
+                </Link>
               </li>
               <li className="mb-2">
                 <NavLink
                   to="https://play.google.com/store/apps/details?id=com.pando.easydocuments&hl=en"
                   className="flex flex-col justify-center items-center"
-                  target="_blank"
+                  target="_blank "
                 >
-                  <p className="text-sm">Download App</p>
+                  <p className="text-sm hover:underline">Download App</p>
                   <img src={playStore} alt="" className="w-48" />
                 </NavLink>
               </li>
@@ -65,11 +71,11 @@ const Footer = () => {
               </li>
               <li className="mb-2">
                 <a
-                  href="https://kabadijee.com/"
+                  href="https://yoursarticle.com/"
                   className="hover:underline font-[inter]"
                   target="_blank"
                 >
-                  Kabadi Jee
+                 Yours Article
                 </a>
               </li>
             </ul>
@@ -109,6 +115,7 @@ const Footer = () => {
                 <a
                   href="https://www.facebook.com/profile.php?id=61565181114307"
                   target="_blank"
+                  title="Facebook"
                 >
                   <img
                     src={facebook}
@@ -120,11 +127,12 @@ const Footer = () => {
                   <a
                     href="https://www.instagram.com/easydocoments/?next=%2F"
                     target="_blank"
+                    title="Instagram"
                   >
                     <BiLogoInstagramAlt className="text-[23px]" />
                   </a>
                 </span>
-                <span className="rounded-full bg-white text-[#44B7BC] p-1 text-center flex items-center">
+                <span className="rounded-full bg-white text-[#44B7BC] p-1 text-center flex items-center" title="Linked In">
                   <FaLinkedin className="text-[23px]" />
                 </span>
               </li>
@@ -132,9 +140,11 @@ const Footer = () => {
           </div>
         </div>
         <div className="text-center mt-8">
-          <p className="text-sm font-[inter] font-normal">
+          <p className=" font-[inter] font-bold text-sm">
             &copy; copyright {new Date().getFullYear()}, All Rights Reserved by
-            Pando India Software Consultants
+           <a href="https://pandoconsultants.com/" target="_blank">
+           'Pando India Software Consultants'
+           </a>
           </p>
         </div>
       </div>
