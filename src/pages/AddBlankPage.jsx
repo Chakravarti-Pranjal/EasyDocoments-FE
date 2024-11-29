@@ -333,43 +333,51 @@ const AddBlankPage = () => {
                         {...provided.droppableProps}
                         className="text-center"
                       >
-                        <Document file={modifiedPdfUrl}>
-                          {pages.map((pageNumber, index) => (
-                            <Draggable
-                              key={pageNumber}
-                              draggableId={pageNumber.toString()}
-                              index={index}
-                            >
-                              {(provided) => (
-                                <div
-                                  ref={provided.innerRef}
-                                  {...provided.draggableProps}
-                                  {...provided.dragHandleProps}
-                                  className="m-3 p-0 border-2 border-white bg-white inline-block rounded-md cursor-pointer shadow-lg overflow-hidden w-[250px] h-[300px] relative "
-                                >
-                                  <div className="flex items-center justify-center w-full h-full">
+                      <Document file={modifiedPdfUrl}>
+                        {pages.map((pageNumber, index) => (
+                          <Draggable
+                            key={pageNumber}
+                            draggableId={pageNumber.toString()}
+                            index={index}
+                          >
+                            {(provided) => (
+                              <div
+                                ref={provided.innerRef}
+                                {...provided.draggableProps}
+                                {...provided.dragHandleProps}
+                                className="m-3 p-0 border-2 border-white bg-white inline-block rounded-md cursor-pointer shadow-lg overflow-hidden w-[250px] h-[320px] relative "
+                              >
+                                <div className="flex items-center justify-center w-full h-full">
+                                  {typeof pageNumber === "string" && pageNumber.startsWith("blank") ? (
+                                    // Render a custom blank page placeholder
+                                    <div className="w-full h-full bg-white flex items-center justify-center border border-dashed border-gray-400">
+                                      <span className="text-gray-500">Blank Page</span>
+                                    </div>
+                                  ) : (
+                                    // Render actual PDF pages
                                     <Page pageNumber={pageNumber} width={190} />
-                                    {typeof pageNumber === "string" &&
-                                    pageNumber.startsWith("blank") ? (
-                                      <FiMinusCircle
-                                        className="text-3xl absolute right-0 text-[#7A7A7A] cursor-pointer"
-                                        onClick={() => removeBlankPage(index)} // Remove page on click
-                                      />
-                                    ) : (
-                                      <GoPlusCircle
-                                        className="text-3xl absolute right-0 text-[#7A7A7A] cursor-pointer"
-                                        onClick={() => blankPage(index)} // Keep for adding blank pages
-                                      />
-                                    )}
-                                  </div>
-                                  <div className="absolute bottom-1 w-full text-center text-sm">
-                                    {pageNumber}
-                                  </div>
+                                  )}
+                                  {typeof pageNumber === "string" && pageNumber.startsWith("blank") ? (
+                                    <FiMinusCircle
+                                      className="text-3xl absolute right-0 text-[#7A7A7A] cursor-pointer"
+                                      onClick={() => removeBlankPage(index)} // Remove blank page on click
+                                    />
+                                  ) : (
+                                    <GoPlusCircle
+                                      className="text-3xl absolute right-0 text-[#7A7A7A] cursor-pointer"
+                                      onClick={() => blankPage(index)} // Add blank page after this one
+                                    />
+                                  )}
                                 </div>
-                              )}
-                            </Draggable>
-                          ))}
-                        </Document>
+                                <div className="absolute bottom-1 w-full text-center text-sm">
+                                  {pageNumber}
+                                </div>
+                              </div>
+                            )}
+                          </Draggable>
+                        ))}
+                      </Document>
+
                         {provided.placeholder}
                       </div>
                     )}
