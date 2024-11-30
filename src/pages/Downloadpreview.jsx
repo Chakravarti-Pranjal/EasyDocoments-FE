@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { saveAs } from "file-saver";
 // Ensure you install file-saver for downloading
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const DownloadPreview = () => {
   const location = useLocation();
@@ -56,6 +57,7 @@ const DownloadPreview = () => {
 
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
+      <BreadCrumNavigation tool="AddImage" />
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
         {!showPreview && (
           <>

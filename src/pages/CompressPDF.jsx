@@ -9,6 +9,7 @@ import UploadFile from "../components/UploadFile";
 import Loader from "../components/Loader";
 import CustomSelect from "../components/Dropdown";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -101,7 +102,8 @@ const CompressPDF = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center w-full bg-[#EFEFEF] py-10">
+    <div className="flex flex-col items-center  w-full bg-[#EFEFEF] py-10 relative">
+      <BreadCrumNavigation tool="Compress Pdf" />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

@@ -5,6 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import { Document, Page } from "react-pdf";
 import DraggablePage from "../components/Draggble";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const ReorderPdf = () => {
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -133,7 +134,8 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] ">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] relative">
+      <BreadCrumNavigation tool="Reorder Pdf" />
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
