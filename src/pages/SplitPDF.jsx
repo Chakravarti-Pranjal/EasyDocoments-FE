@@ -8,6 +8,7 @@ import "toastr/build/toastr.min.css";
 import { useLocation } from "react-router-dom";
 import { analytics, logEvent } from "../Firebase";
 import Loader from "../components/Loader";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
@@ -33,7 +34,6 @@ export const SplitPDF = () => {
   const [fileDataUrl, setFileDataURL] = useState(null);
   const [active, setActive] = useState("split");
   const [subActive, setSubActive] = useState("custom");
-  // const [showPreview, setShowPreview] = useState();
   const [userInput, setUserInput] = useState(1);
   const [loading, setLoading] = useState(false);
   const [disableApply, setDisableApply] = useState(false);
@@ -55,7 +55,6 @@ export const SplitPDF = () => {
         "Single-page PDFs are not allowed. Please upload a multi-page PDF."
       );
       setSelectedFile([]);
-      // setDisableApply(true);
       setFile(null);
     } else {
       setError({ custom: "", fixed: "" });
@@ -176,11 +175,7 @@ export const SplitPDF = () => {
 
     if (isValid) {
       setError((prev) => ({ ...prev, custom: "" }));
-      // setDisableApply(false);
     } 
-    // else {
-    //   setDisableApply(true);
-    // }
 
     return isValid;
   };
@@ -278,7 +273,6 @@ export const SplitPDF = () => {
 
 
   const splitExtract = () => {
-    // if (validateRanges(ranges)) return;
     setPdfSplit(true);
     
     if(error.fixed){
@@ -286,11 +280,6 @@ export const SplitPDF = () => {
       
       return; 
     }
-    // if (disableApply) {
-    //   console.log("Disable Apply status:", disableApply);
-    //   setDisableApply(false);
-    //   return;
-    // }
   
     try {
       setIsLoading(true);
@@ -350,18 +339,10 @@ export const SplitPDF = () => {
   // Split Fixed PDF file
 
   const splitFixed = () => {
-    // if (!validateRanges(ranges)) return;
-    // setPdfSplit(true);
-    
     if(error.fixed){
       console.log(error);
       return; 
     }
-    // if (disableApply) {
-    //   console.log("Disable Apply status:", disableApply);
-    //   setDisableApply(false);
-    //   return;
-    // }
   
     try {
       setIsLoading(true);
@@ -488,11 +469,11 @@ export const SplitPDF = () => {
 
     // No errors, clear error message and enable Apply button
     setError((prev) => ({ ...prev, fixed: "" }));
-    // setDisableApply(false);
   };
 
   return (
-    <>
+    <div className="relative min-h-[500px]">
+      <BreadCrumNavigation tool="Split Pdf" />
       {selectedFiles.length < 1 ? (
         <div className="w-full bg-[#EFEFEF] py-10">
           <div className="w-full py-10">
@@ -798,6 +779,6 @@ export const SplitPDF = () => {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 };

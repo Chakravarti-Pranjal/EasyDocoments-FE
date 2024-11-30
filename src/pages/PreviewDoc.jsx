@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import mammoth from "mammoth";
 import { GoPlus } from "react-icons/go";
 import toastr from "toastr";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const DocViewerComponent = ({ useIcon }) => {
   const [file, setFile] = useState(null);
@@ -109,10 +110,11 @@ const DocViewerComponent = ({ useIcon }) => {
 
   return (
     <div
-      className={`min-h-fit flex flex-col items-center bg-[#efefef] ${
+      className={`min-h-fit flex flex-col items-center bg-[#efefef] relative ${
         file ? "py-10" : "py-20"
       }`}
     >
+      <BreadCrumNavigation tool="Read Doc" />
       {file === null ? (
         <>
           <div className="mx-auto text-center mb-10">

@@ -11,6 +11,7 @@ import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const ProtectPdf = () => {
   const [loading, setLoading] = useState(false);
@@ -162,7 +163,8 @@ const ProtectPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center w-full bg-[#EFEFEF] py-10">
+    <div className="flex flex-col items-center  w-full bg-[#EFEFEF] py-10 relative">
+      <BreadCrumNavigation tool="Protect Pdf" />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

@@ -8,6 +8,7 @@ import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import UploadFile from "../components/UploadFile";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const RotatePDF = () => {
 
@@ -152,7 +153,8 @@ const RotatePDF = () => {
   console.log(rotationAngles);
   console.log(angle);
   return (
-    <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full min-h-[600px]">
+    <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full min-h-[600px] relative">
+      <BreadCrumNavigation tool="Rotate Pdf" />
       {file.length < 1 ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">

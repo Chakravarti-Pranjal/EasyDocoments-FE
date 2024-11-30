@@ -4,6 +4,7 @@ import { Document, Page } from "react-pdf";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 function AddSuccess() {
   const location = useLocation();
@@ -44,7 +45,8 @@ function AddSuccess() {
     setNumPages(numPages);
   };
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 relative">
+      <BreadCrumNavigation tool="AddPageNumber" />
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
         {!showPreview && (
           <>

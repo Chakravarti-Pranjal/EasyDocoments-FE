@@ -11,6 +11,7 @@ import UploadFile from "./UploadFile";
 import Loader from "./Loader";
 import { analytics, logEvent } from "../Firebase";
 import { useEffect } from "react";
+import BreadCrumNavigation from "./BreadCrumNavigation";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -95,7 +96,8 @@ const Uploading = () => {
   };
 
   return (
-    <div className="flex flex-col items-center ">
+    <div className="flex flex-col items-center relative ">
+      <BreadCrumNavigation tool="Merge Pdf" />
       {selectedFiles.length < 1 ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
