@@ -7,6 +7,7 @@ import { RxCross2 } from "react-icons/rx";
 import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 // Set toastr options
 toastr.options = {
@@ -101,7 +102,8 @@ const ImageToPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 relative">
+      <BreadCrumNavigation tool="ImageToPdf" />
       {images.length < 1 ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

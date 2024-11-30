@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import Loader from "../components/Loader";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { analytics, logEvent } from "../Firebase"; // Added StandardFonts import
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -139,7 +140,8 @@ function Addpagenumber() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-[#F5F5F5] py-10 ">
+    <div className="flex flex-col items-center  bg-[#F5F5F5] py-10 relative">
+      <BreadCrumNavigation tool="AddPageNumber" />
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <Loader />

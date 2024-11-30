@@ -10,6 +10,7 @@ import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { GoPlusCircle } from "react-icons/go";
 import { FiMinusCircle } from "react-icons/fi";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const AddBlankPage = () => {
   const { state } = useLocation();
@@ -230,7 +231,8 @@ const AddBlankPage = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full font-[inter] ">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full font-[inter] relative">
+      <BreadCrumNavigation tool="Add Blank Page" />
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">

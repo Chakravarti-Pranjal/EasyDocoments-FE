@@ -6,6 +6,7 @@ import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import ValidatedFileInput from "./ValidateFileInput";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -129,7 +130,8 @@ const RemovePage = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-[#F5F5F5] relative py-10">
+    <div className="flex flex-col items-center  bg-[#F5F5F5] relative py-10">
+      <BreadCrumNavigation tool="Remove Page" />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

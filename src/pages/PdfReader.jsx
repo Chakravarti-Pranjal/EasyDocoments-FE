@@ -6,6 +6,7 @@ import toastr from "toastr";
 import "toastr/build/toastr.min.css";
 import { analytics, logEvent } from "../Firebase";
 import UploadFile from "../components/UploadFile";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 // Set up pdfjs worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
@@ -42,7 +43,8 @@ const PdfReader = () => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 relative">
+      <BreadCrumNavigation tool="Read Pdf" />
       {!selectedFile ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

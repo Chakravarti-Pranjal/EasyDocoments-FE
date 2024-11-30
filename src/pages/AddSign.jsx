@@ -8,6 +8,7 @@ import DraggableImage from "./ImagePopup";
 import Loader from "../components/Loader";
 import toastr from "toastr";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.mjs`;
 
@@ -320,7 +321,8 @@ const AddSign = () => {
 
   return (
     <>
-      <div className="flex flex-col items-center justify-center  bg-[#F5F5F5] relative overflow-x-hidden min-h-[550px]">
+      <div className="flex flex-col items-center  bg-[#F5F5F5] relative overflow-x-hidden min-h-[550px]">
+        <BreadCrumNavigation tool="Add Sign" />
         {isImageLoading && (
           <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
             <Loader />
