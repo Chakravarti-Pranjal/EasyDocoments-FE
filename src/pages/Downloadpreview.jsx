@@ -56,8 +56,8 @@ const DownloadPreview = () => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10">
-      <BreadCrumNavigation tool="AddImage" />
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 relative">
+      <BreadCrumNavigation tool="AddImage" top={2} />
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
         {!showPreview && (
           <>

@@ -5,6 +5,7 @@ import { saveAs } from "file-saver";
 import "react-pdf/dist/esm/Page/TextLayer.css";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { analytics, logEvent } from "../Firebase";
+import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 function Removedownlad() {
   const location = useLocation();
@@ -51,7 +52,8 @@ function Removedownlad() {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] ">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] relative">
+      <BreadCrumNavigation tool="Remove Page" />
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[500px]">
         {!showPreview && (
           <>

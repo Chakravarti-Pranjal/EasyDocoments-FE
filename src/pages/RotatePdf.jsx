@@ -11,7 +11,6 @@ import { analytics, logEvent } from "../Firebase";
 import BreadCrumNavigation from "../components/BreadCrumNavigation";
 
 const RotatePDF = () => {
-
   const [file, setfile] = useState([]);
   const [fileDataURL, setFileDataURL] = useState(null);
   const [numPages, setNumPages] = useState(null);
@@ -154,7 +153,7 @@ const RotatePDF = () => {
   console.log(angle);
   return (
     <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full min-h-[600px] relative">
-      <BreadCrumNavigation tool="Rotate Pdf" />
+      <BreadCrumNavigation tool="Rotate Pdf" top={2} />
       {file.length < 1 ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">

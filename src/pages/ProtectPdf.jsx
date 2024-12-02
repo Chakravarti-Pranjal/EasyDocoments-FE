@@ -164,7 +164,7 @@ const ProtectPdf = () => {
 
   return (
     <div className="flex flex-col items-center  w-full bg-[#EFEFEF] py-10 relative">
-      <BreadCrumNavigation tool="Protect Pdf" />
+      <BreadCrumNavigation tool="Protect Pdf" top={2} />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
@@ -237,7 +237,7 @@ const ProtectPdf = () => {
               ) : (
                 <>
                   {/* Compress PDF button */}
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 mt-5">
                     <div className="p-2 border-2 border-[#44B7BC] rounded-full flex items-center w-full">
                       <input
                         type={passwordVisible ? "text" : "password"}

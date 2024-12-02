@@ -134,8 +134,8 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] relative">
-      <BreadCrumNavigation tool="Reorder Pdf" />
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] relative min-h-[500px]">
+      <BreadCrumNavigation tool="Reorder Pdf" top={2} />
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
