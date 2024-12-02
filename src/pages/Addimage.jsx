@@ -316,7 +316,7 @@ const Addimage = () => {
   return (
     <>
       <div className="flex flex-col items-center   bg-[#F5F5F5] relative overflow-x-hidden min-h-[550px]">
-        <BreadCrumNavigation tool="Add Image" />
+        <BreadCrumNavigation tool="Add Image" top={2} />
         {isImageLoading && (
           <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
             <Loader />

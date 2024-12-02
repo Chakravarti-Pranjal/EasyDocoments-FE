@@ -37,8 +37,8 @@ const Uploading = () => {
     }));
 
     setSelectedFiles((prevFiles) => [...prevFiles, ...newFiles]);
-    setMergedPDFUrl(null); 
-    setShowPreview(false); 
+    setMergedPDFUrl(null);
+    setShowPreview(false);
   };
 
   const handleRemoveFile = (index) => {
@@ -96,12 +96,12 @@ const Uploading = () => {
   };
 
   return (
-    <div className="flex flex-col items-center relative ">
-      <BreadCrumNavigation tool="Merge Pdf" />
+    <div className="flex flex-col items-center relative min-h-[500px]">
+      <BreadCrumNavigation tool="Merge Pdf" top={0} />
       {selectedFiles.length < 1 ? (
-        <div className="w-full py-10">
+        <div className="w-full py-20">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
               Merge your PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 mt-5 md:mx-0 mx-5  md:text-lg text-[12px]">

@@ -86,7 +86,7 @@ const Hero = () => {
           <img
             src={hero}
             alt="hero"
-            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 sm:bottom-64 w-full z-10 pointer-events-none bottom-36"
+            className="relative 2xl:bottom-80 lg:bottom-72 md:bottom-52 sm:bottom-64 w-full z-10 pointer-events-none bottom-32"
           />
 
           <div className="relative w-full border-2 border-red-400 ">

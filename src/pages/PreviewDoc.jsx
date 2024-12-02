@@ -114,7 +114,7 @@ const DocViewerComponent = ({ useIcon }) => {
         file ? "py-10" : "py-20"
       }`}
     >
-      <BreadCrumNavigation tool="Read Doc" />
+      <BreadCrumNavigation tool="Read Doc" top={2} />
       {file === null ? (
         <>
           <div className="mx-auto text-center mb-10">

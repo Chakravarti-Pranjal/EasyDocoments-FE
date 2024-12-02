@@ -122,10 +122,10 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
         </div>
       ) : (
         <div
-          className={`text-center mx-auto shadow-md px-5 py-40 md:w-96 w-[21.6rem]  rounded-3xl bg-white
+          className={`text-center mx-auto shadow-md px-5 py-24 md:py-40 md:w-96 w-[18rem]  rounded-3xl bg-white
           ${
             useIcon
-              ? " w-[280px] flex justify-center items-center rounded-lg "
+              ? " w-[280px] h-[355px] flex justify-center items-center rounded-lg "
               : ""
           }`}
           onDrop={handleDrop}
@@ -150,7 +150,8 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
                 Select Files
               </button>
               <p>
-                Drag and drop files directly into the <br /> box to upload.
+                Drag and drop files directly into the{" "}
+                <br className="hidden md:block" /> box to upload.
               </p>
             </>
           )}

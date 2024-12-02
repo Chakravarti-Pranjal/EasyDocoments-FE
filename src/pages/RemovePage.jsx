@@ -131,7 +131,7 @@ const RemovePage = () => {
 
   return (
     <div className="flex flex-col items-center  bg-[#F5F5F5] relative py-10">
-      <BreadCrumNavigation tool="Remove Page" />
+      <BreadCrumNavigation tool="Remove Page" top={2} />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

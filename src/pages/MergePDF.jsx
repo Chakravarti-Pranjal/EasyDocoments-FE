@@ -11,7 +11,7 @@ const MergePDF = () => {
     });
   }, [location]);
   return (
-    <div className="w-full bg-[#EFEFEF] py-10">
+    <div className="w-full bg-[#EFEFEF] pt-2">
       <Uploading />
     </div>
   );
