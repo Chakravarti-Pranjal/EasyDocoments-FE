@@ -50,14 +50,15 @@ function Tools() {
       name="tools"
     >
       <h2 className="font-bold place-items-center flex justify-center text-black text-3xl px-5 md:px-0 md:text-4xl md:pt-32 pt-16 text-center leading-10 font-[inter]">
-        Powerful PDF Tools at Your <br className="hidden md:block" /> Fingertips
+        Powerful PDF Tools at Your <br className="ssm:hidden md:block" />{" "}
+        Fingertips
       </h2>
 
-      <div className="lg:mx-auto grid lg:grid-cols-4 gap-2 lg:gap-8 sm:gap-4 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 ssm:grid-cols-2  sm:mx-8 mx-2  ">
+      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 ssm:gap-[8px] lg:gap-8 sm:gap-4 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 ssm:grid-cols-2 sm:mx-8 ssm:mx-2  mx-10   ">
         {/* Merge PDf */}
         <NavLink to="/merge">
           <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={merge1}
                 alt="image to pdf icon"
@@ -73,8 +74,8 @@ function Tools() {
               Merge Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Combine multiple PDFs <br /> into one seamless PDF <br /> on the
-              go.
+              Combine multiple PDFs <br className="ssm:hidden sm:block" /> into
+              one seamless PDF <br /> on the go.
             </p>
           </div>
         </NavLink>
@@ -82,7 +83,7 @@ function Tools() {
         {/* Split pdf */}
         <NavLink to="/split">
           <div className="bg-[#09CE1433]  rounded-2xl px-4 py-10 hover:border-[#09CE1433] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={split}
                 alt="image to pdf icon"
@@ -98,7 +99,8 @@ function Tools() {
               Split Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Split large documents <br /> into smaller, manageable <br /> files
+              Split large documents <br className="ssm:hidden sm:block" /> into
+              smaller, manageable <br /> files
             </p>{" "}
           </div>
         </NavLink>
@@ -106,7 +108,7 @@ function Tools() {
         {/* Compress Pdf */}
         <NavLink to="/compress">
           <div className="bg-[#E55F6133]  rounded-2xl px-4 py-10 hover:border-[#E55F6133] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={compress}
                 alt="image to pdf icon"
@@ -122,8 +124,8 @@ function Tools() {
               Compress Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Reduce file size without <br /> losing quality for easier <br />{" "}
-              sharing
+              Reduce file size without <br className="ssm:hidden sm:block" />{" "}
+              losing quality for easier <br /> sharing
             </p>{" "}
           </div>
         </NavLink>
@@ -131,7 +133,7 @@ function Tools() {
         {/*  Read Pdf */}
         <NavLink to="/read">
           <div className="bg-[#7A980133] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={read1}
                 alt="image to pdf icon"
@@ -147,8 +149,8 @@ function Tools() {
               Read Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Read your documents <br /> quickly and easily in <br /> just a few
-              steps.
+              Read your documents <br className="ssm:hidden sm:block" /> quickly
+              and easily in <br /> just a few steps.
             </p>{" "}
           </div>
         </NavLink>
@@ -156,7 +158,7 @@ function Tools() {
         {/*  Add sign */}
         <NavLink to="/add-sign">
           <div className="bg-[#CE650933] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={addSign1}
                 alt="image to pdf icon"
@@ -172,8 +174,8 @@ function Tools() {
               Add Sign
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Sign your documents <br /> quickly and easily in <br /> just a few
-              steps.
+              Sign your documents <br className="ssm:hidden sm:block" /> quickly
+              and easily in <br /> just a few steps.
             </p>{" "}
           </div>
         </NavLink>
@@ -181,7 +183,7 @@ function Tools() {
         {/* Protect Pdf */}
         <NavLink to="/protect">
           <div className="bg-[#059C9C33]  rounded-2xl px-4 py-10 hover:border-[#059C9C33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={protect1}
                 alt="image to pdf icon"
@@ -197,8 +199,8 @@ function Tools() {
               Protect Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Add passwords and <br /> permissions to protect your <br />{" "}
-              sensitive documents
+              Add passwords and <br className="ssm:hidden sm:block" />{" "}
+              permissions to protect your <br /> sensitive documents
             </p>{" "}
           </div>
         </NavLink>
@@ -207,7 +209,7 @@ function Tools() {
         <NavLink to="/rotate">
           {" "}
           <div className="bg-[#EE345033]  rounded-2xl px-4 py-10 hover:border-[#EE345033] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={rotate}
                 alt="image to pdf icon"
@@ -223,8 +225,8 @@ function Tools() {
               Rotate Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Rotate your PDF pages <br /> to the correct orientation <br />{" "}
-              quickly and easily.
+              Rotate your PDF pages <br className="ssm:hidden sm:block" /> to
+              the correct orientation <br /> quickly and easily.
             </p>{" "}
           </div>
         </NavLink>
@@ -232,7 +234,7 @@ function Tools() {
         {/* PDF to Doc */}
         <NavLink to="/pdf">
           <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={pdf2word1}
                 alt="image to pdf icon"
@@ -248,8 +250,8 @@ function Tools() {
               PDF to Doc
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Convert PDFs to Word <br /> documents, editable in <br /> just a
-              few clicks.
+              Convert PDFs to Word <br className="ssm:hidden sm:block" />{" "}
+              documents, editable in <br /> just a few clicks.
             </p>{" "}
           </div>
         </NavLink>
@@ -257,7 +259,7 @@ function Tools() {
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
           <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={reorder}
                 alt="image to pdf icon"
@@ -273,8 +275,8 @@ function Tools() {
               Reorder Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Easily reorder pages in <br /> your PDFs, organize them <br />{" "}
-              just the way you need.
+              Easily reorder pages in <br className="ssm:hidden sm:block" />{" "}
+              your PDFs, organize them <br /> just the way you need.
             </p>{" "}
           </div>
         </NavLink>
@@ -282,7 +284,7 @@ function Tools() {
         {/* remove page */}
         <NavLink to="/remove">
           <div className="bg-[#CC16AB26] rounded-2xl px-4 py-10 hover:border-[#CC16AB26] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={remove}
                 alt="image to pdf icon"
@@ -298,8 +300,8 @@ function Tools() {
               Remove Page
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Remove unwanted <br /> pages from your PDF <br /> seamlessly on
-              the go.
+              Remove unwanted <br className="ssm:hidden sm:block" /> pages from
+              your PDF <br /> seamlessly on the go.
             </p>{" "}
           </div>
         </NavLink>
@@ -307,7 +309,7 @@ function Tools() {
         {/* Add Blank Page */}
         <NavLink to="/add-blank-page">
           <div className="bg-[#2EDE5733]  rounded-2xl p-4 py-10 hover:border-[#2EDE5733] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={addPage}
                 alt="image to pdf icon"
@@ -323,8 +325,8 @@ function Tools() {
               Add Blank Page
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Quickly add blank pages <br /> to your PDFs, insert them <br />{" "}
-              anywhere effortlessly.
+              Quickly add blank pages <br className="ssm:hidden sm:block" /> to
+              your PDFs, insert them <br /> anywhere effortlessly.
             </p>{" "}
           </div>
         </NavLink>
@@ -332,7 +334,7 @@ function Tools() {
         {/* Image to PDf */}
         <NavLink to="image-to-pdf">
           <div className="bg-[#FF33BB33]  rounded-2xl p-4 py-10 hover:border-[#FF33BB33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={img2p}
                 alt="image to pdf icon"
@@ -348,8 +350,8 @@ function Tools() {
               Image to Pdf
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Combine multiple images <br /> into one seamless PDF <br /> on the
-              go.
+              Combine multiple images <br className="ssm:hidden sm:block" />{" "}
+              into one seamless PDF <br /> on the go.
             </p>
           </div>
         </NavLink>
@@ -357,7 +359,7 @@ function Tools() {
         {/*Add images */}
         <NavLink to="/add-image">
           <div className="bg-[#33A0FF33]  rounded-2xl px-4 py-10 hover:border-[#33A0FF33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={addImg}
                 alt="image to pdf icon"
@@ -373,8 +375,8 @@ function Tools() {
               Add Image
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Add images to your PDFs <br /> with ease, enhance your <br />{" "}
-              documents quickly.
+              Add images to your PDFs <br className="ssm:hidden sm:block" />{" "}
+              with ease, enhance your <br /> documents quickly.
             </p>{" "}
           </div>
         </NavLink>
@@ -382,7 +384,7 @@ function Tools() {
         {/* PDF to HTML */}
         <NavLink to="/html">
           <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={pdf2html1}
                 alt="image to pdf icon"
@@ -398,8 +400,8 @@ function Tools() {
               PDF to HTML
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Quickly convert PDFs to <br /> clean HTML formats for <br /> easy
-              web integration.
+              Quickly convert PDFs to <br className="ssm:hidden sm:block" />{" "}
+              clean HTML formats for <br /> easy web integration.
             </p>{" "}
           </div>
         </NavLink>
@@ -407,7 +409,7 @@ function Tools() {
         {/* add page number */}
         <NavLink to="/add">
           <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={AddPageNum2}
                 alt="image to pdf icon"
@@ -423,8 +425,8 @@ function Tools() {
               Add Page Number
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Easily add page numbers <br /> to your PDFs, customize <br />{" "}
-              placement and style.
+              Easily add page numbers <br className="ssm:hidden sm:block" /> to
+              your PDFs, customize <br /> placement and style.
             </p>{" "}
           </div>
         </NavLink>
@@ -432,7 +434,7 @@ function Tools() {
         {/* prev doc */}
         <NavLink to="/previewdocument">
           <div className="bg-[#01985C]/20 rounded-2xl px-4 py-10 hover:border-[#01985C]/30 border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
               <img
                 src={book1}
                 alt="image to pdf icon"
@@ -457,7 +459,7 @@ function Tools() {
         {/* Html to Pdf */}
         <NavLink to="/htmlpdf">
           <div className="bg-[#68A72922] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-idden">
               <img
                 src={pdf2html}
                 alt="image to pdf icon"
@@ -473,7 +475,8 @@ function Tools() {
               HTML to PDF
             </h3>
             <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Quickly convert HTMLs to <br /> clean PDF formats for <br /> easy
+              Quickly convert HTMLs to <br className="ssm:hidden sm:block" />{" "}
+              clean PDF formats for <br className="ssm:hidden sm:block" /> easy
               web integration.
             </p>{" "}
           </div>
