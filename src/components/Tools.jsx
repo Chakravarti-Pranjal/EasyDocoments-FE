@@ -231,31 +231,6 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/* PDF to Doc */}
-        <NavLink to="/pdf">
-          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
-              <img
-                src={pdf2word1}
-                alt="image to pdf icon"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-              />
-              <img
-                src={pdf2word2}
-                alt="image to pdf icon on hover"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
-              PDF to Doc
-            </h3>
-            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Convert PDFs to Word <br className="ssm:hidden sm:block" />{" "}
-              documents, editable in <br /> just a few clicks.
-            </p>{" "}
-          </div>
-        </NavLink>
-
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
           <div className="bg-[#7033FF33]  rounded-2xl px-4 py-10 hover:border-[#7033FF33] border-2 border-transparent hover:border-2 group">
@@ -381,31 +356,6 @@ function Tools() {
           </div>
         </NavLink>
 
-        {/* PDF to HTML */}
-        <NavLink to="/html">
-          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
-              <img
-                src={pdf2html1}
-                alt="image to pdf icon"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-              />
-              <img
-                src={pdf2html}
-                alt="image to pdf icon on hover"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
-              PDF to HTML
-            </h3>
-            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
-              Quickly convert PDFs to <br className="ssm:hidden sm:block" />{" "}
-              clean HTML formats for <br /> easy web integration.
-            </p>{" "}
-          </div>
-        </NavLink>
-
         {/* add page number */}
         <NavLink to="/add">
           <div className="bg-[#33FFCF33] rounded-2xl px-4 py-10 hover:border-[#33FFCF33] border-2 border-transparent hover:border-2 group">
@@ -456,8 +406,58 @@ function Tools() {
           </div>
         </NavLink>
 
+        {/* PDF to Doc */}
+        {/* <NavLink to="/pdf">
+          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
+              <img
+                src={pdf2word1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={pdf2word2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
+              PDF to Doc
+            </h3>
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
+              Convert PDFs to Word <br className="ssm:hidden sm:block" />{" "}
+              documents, editable in <br /> just a few clicks.
+            </p>{" "}
+          </div>
+        </NavLink> */}
+
+        {/* PDF to HTML */}
+        {/* <NavLink to="/html">
+          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-ssm:hidden">
+              <img
+                src={pdf2html1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={pdf2html}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
+              PDF to HTML
+            </h3>
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
+              Quickly convert PDFs to <br className="ssm:hidden sm:block" />{" "}
+              clean HTML formats for <br /> easy web integration.
+            </p>{" "}
+          </div>
+        </NavLink> */}
+
         {/* Html to Pdf */}
-        <NavLink to="/htmlpdf">
+        {/* <NavLink to="/htmlpdf">
           <div className="bg-[#68A72922] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-idden">
               <img
@@ -480,7 +480,7 @@ function Tools() {
               web integration.
             </p>{" "}
           </div>
-        </NavLink>
+        </NavLink> */}
       </div>
     </div>
   );
