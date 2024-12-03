@@ -168,7 +168,7 @@ const ProtectPdf = () => {
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
               Protect your PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto mx-5 text-sm mt-5">
@@ -237,7 +237,7 @@ const ProtectPdf = () => {
               ) : (
                 <>
                   {/* Compress PDF button */}
-                  <div className="flex items-center gap-3 mt-5">
+                  <div className="flex flex-col md:flex-row items-center gap-3 mt-5">
                     <div className="p-2 border-2 border-[#44B7BC] rounded-full flex items-center w-full">
                       <input
                         type={passwordVisible ? "text" : "password"}

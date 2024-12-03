@@ -61,7 +61,7 @@ const DownloadPreview = () => {
       <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
         {!showPreview && (
           <>
-            <p className="text-green-600 font-medium mb-6">
+            <p className="text-green-600 font-medium mb-6 px-8 md:px-2">
               Congratulations! Your PDF with resized images has been processed.
             </p>
             <button

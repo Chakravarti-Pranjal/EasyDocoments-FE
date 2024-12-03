@@ -469,13 +469,13 @@ export const SplitPDF = () => {
   };
 
   return (
-    <div className="relative min-h-[500px]">
+    <div className="relative min-h-[500px] bg-[#f5f5f5]">
       <BreadCrumNavigation tool="Split Pdf" top={2} />
       {selectedFiles.length < 1 ? (
-        <div className="w-full bg-[#EFEFEF] py-10">
+        <div className="w-full  py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
-              <h2 className="text-5xl font-bold text-[#3F3F3F]">
+              <h2 className="text-4xl sm:text-5xl font-bold text-[#3F3F3F]">
                 Split your PDF for free
               </h2>
               <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">
@@ -493,7 +493,7 @@ export const SplitPDF = () => {
         </div>
       ) : (
         // Download and preview option after split file
-        <div className="py-10 px-4 mb-30 font-[inter] w-full bg-[#f5f5f5] flex justify-center">
+        <div className="py-10 px-4 mb-30 font-[inter] w-full  flex justify-center">
           {zipUrl ? (
             <div className="flex flex-col h-[450px] mt-10">
               <p className="text-green-600 font-medium mb-6">
@@ -523,7 +523,7 @@ export const SplitPDF = () => {
                 </div>
               ) : (
                 // Split and Extract Options
-                <div className="flex flex-col">
+                <div className="flex flex-col pt-10 md:pt-0">
                   <div className="flex items-center justify-center mb-8">
                     <div className="mx-auto  border rounded-full py-3 text-lg">
                       <span
@@ -729,7 +729,7 @@ export const SplitPDF = () => {
                     <>
                       <div className="p-4 mb-4">
                         <div className="mx-auto flex items-center justify-center gap-5">
-                          <span className="border border-[#117EAE] p-5 text-[#676767] rounded-lg pl-8 pr-24 text-sm">
+                          <span className="border border-[#117EAE] p-4 md:p-5 text-[#676767] rounded-lg md:pl-8 md:pr-24 text-[10px] md:text-sm">
                             No need to manually split—each page is saved as a
                             separate PDF.
                           </span>

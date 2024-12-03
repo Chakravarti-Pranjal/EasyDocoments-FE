@@ -96,7 +96,7 @@ const Uploading = () => {
   };
 
   return (
-    <div className="flex flex-col items-center relative min-h-[500px]">
+    <div className="flex flex-col items-center relative min-h-[500px]  md:pt-0">
       <BreadCrumNavigation tool="Merge Pdf" top={0} />
       {selectedFiles.length < 1 ? (
         <div className="w-full py-20">
@@ -174,7 +174,7 @@ const Uploading = () => {
             <Loader />
           ) : (
             <>
-              <div className="flex items-center sm:mt-4 lg:mt-0">
+              <div className="flex items-center sm:mt-4 lg:mt-0 pt-16 md:pt-0">
                 <button
                   className={`bg-gradient-to-r bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold mb-10 py-3 px-10 rounded-full shadow-md transition duration-300 ${
                     selectedFiles.length < 2

@@ -118,7 +118,7 @@ const DocViewerComponent = ({ useIcon }) => {
       {file === null ? (
         <>
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-3xl px-2 md:text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[38px] px-2 md:text-5xl font-bold text-[#3F3F3F]">
               Read Word Documents with Ease
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">
@@ -129,7 +129,7 @@ const DocViewerComponent = ({ useIcon }) => {
             </p>
           </div>
           <div
-            className={`text-center mx-auto shadow-md px-5 py-28 md:py-40 md:w-96 w-[19rem] rounded-3xl bg-white ${
+            className={`text-center mx-auto shadow-md px-5 py-40 md:w-96 w-[21.6rem] rounded-3xl bg-white ${
               useIcon
                 ? " md:w-[280px] flex justify-center items-center rounded-lg"
                 : ""

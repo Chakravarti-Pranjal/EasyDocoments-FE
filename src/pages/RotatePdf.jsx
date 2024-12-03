@@ -152,12 +152,12 @@ const RotatePDF = () => {
   console.log(rotationAngles);
   console.log(angle);
   return (
-    <div className="flex flex-col items-center  pb-14 bg-[#EFEFEF] w-full min-h-[600px] relative">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full min-h-[600px] relative pt-12">
       <BreadCrumNavigation tool="Rotate Pdf" top={2} />
       {file.length < 1 ? (
-        <div className="w-full py-10 pt-20">
+        <div className="w-full py-10 ">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
               Rotate your PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
@@ -179,7 +179,7 @@ const RotatePDF = () => {
               >
                 Close Preview
               </button>
-              <div className=" h-[700px]  overflow-y-scroll flex flex-col items-center mt-4">
+              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
                 {/* PDF Preview Section: Render all pages of the merged PDF */}
                 <Document file={preview} onLoadSuccess={onDocumentLoadSuccess}>
                   {Array.from(new Array(numPages), (el, index) => (
@@ -249,7 +249,7 @@ const RotatePDF = () => {
                   Apply
                 </button>
               )}
-              <div className="w-full flex flex-col items-center sm:mb-[35px]  justify-center ">
+              <div className="w-full flex flex-col items-center text-center sm:mb-[35px]  justify-center ">
                 <div className=" flex flex-wrap justify-center mb-4 mt-7 mx-auto lg:mx-[5vw] 2xl:mx-[9vw]">
                   {fileDataURL && (
                     <Document

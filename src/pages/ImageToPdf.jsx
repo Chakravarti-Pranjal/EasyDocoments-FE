@@ -102,12 +102,12 @@ const ImageToPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 relative">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10  md:pt-0 relative">
       <BreadCrumNavigation tool="ImageToPdf" top={2} />
       {images.length < 1 ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
               Images to PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-3 mt-5">
@@ -166,7 +166,7 @@ const ImageToPdf = () => {
             </>
           ) : (
             <>
-              <div className="flex items-center sm:mt-4 lg:mt-0">
+              <div className="flex items-center sm:mt-4 lg:mt-0 pt-14 md:pt-0">
                 <button
                   className={`bg-gradient-to-r bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold mb-10 py-3 px-10 rounded-full shadow-md transition duration-300 ${
                     images.length < 1 ? "opacity-50 cursor-not-allowed" : ""
