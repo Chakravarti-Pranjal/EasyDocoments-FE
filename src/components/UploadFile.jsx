@@ -122,7 +122,7 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
         </div>
       ) : (
         <div
-          className={`text-center mx-auto shadow-md px-5 py-24 md:py-40 md:w-96 w-[18rem]  rounded-3xl bg-white
+          className={`text-center mx-auto shadow-md px-5 py-40 md:w-96 w-[21.6rem]  rounded-3xl bg-white
           ${
             useIcon
               ? " w-[280px] h-[355px] flex justify-center items-center rounded-lg "

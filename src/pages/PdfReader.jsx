@@ -43,12 +43,12 @@ const PdfReader = () => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 relative">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] pt-10 md:py-10 relative">
       <BreadCrumNavigation tool="Read Pdf" top={2} />
       {!selectedFile ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
               Read your PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 mt-5 md:mx-0 mx-5 md:text-lg text-[12px]">
@@ -61,7 +61,7 @@ const PdfReader = () => {
           <UploadFile onFilesSelected={onFileSelected} useIcon={false} />
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
+        <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px] pt-10">
           <button
             onClick={closePreview}
             className="bg-red-300 hover:bg-red-400 text-white font-semibold py-2 px-[3.2rem] mb-2 rounded-full"

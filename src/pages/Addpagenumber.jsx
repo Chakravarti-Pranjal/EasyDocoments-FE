@@ -140,7 +140,7 @@ function Addpagenumber() {
   };
 
   return (
-    <div className="flex flex-col items-center  bg-[#F5F5F5] py-10 relative">
+    <div className="flex flex-col items-center  bg-[#F5F5F5] py-10 relative  md:pt-0">
       <BreadCrumNavigation tool="AddPageNumber" top={2} />
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
@@ -151,7 +151,7 @@ function Addpagenumber() {
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[38px] md:text-5xl font-bold text-[#3F3F3F]">
               Add Page Number in your pdf
             </h2>
             <p className="leading-8 mt-9 text-lg">
@@ -166,43 +166,45 @@ function Addpagenumber() {
         </div>
       ) : (
         <div className="w-full flex flex-col items-center mt-4">
-          <div className=" rounded-full ml-24 relative top-11  left-[-250px]">
-            <label htmlFor="location">Position:</label>
-            <select
-              id="location"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              className="text-[#8E98A8] items-center font-semibold py-[0.75rem] px-3 rounded-full cursor-pointer border border-gray-300 text-sm outline-none"
+          <div className="flex flex-wrap gap-4 tex-center items-center justify-center mt-12">
+            <div className=" rounded-full ">
+              <label htmlFor="location">Position:</label>
+              <select
+                id="location"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                className="text-[#8E98A8] items-center font-semibold py-[0.75rem] px-3 rounded-full cursor-pointer border border-gray-300 text-sm outline-none"
+              >
+                <option value="top-left">Top-Left</option>
+                <option value="top-right">Top-Right</option>
+                <option value="bottom-left">Bottom-Left</option>
+                <option value="bottom-right">Bottom-Right</option>
+                <option value="center">Center</option>
+              </select>
+            </div>
+
+            <div className="rounded-full ">
+              <label htmlFor="pageNumberFormat">Format:</label>
+              <select
+                id="pageNumberFormat"
+                value={pageNumberFormat}
+                onChange={(e) => setPageNumberFormat(e.target.value)}
+                className="text-[#8E98A8] items-center font-semibold py-3 px-3 rounded-full cursor-pointer border border-gray-300 text-sm outline-none"
+              >
+                <option value="page-of-total">Page X of N</option>
+                <option value="simple-number">p(n)</option>
+              </select>
+            </div>
+
+            <button
+              onClick={addPageNumbersAndNavigate}
+              className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold px-10 rounded-full py-2"
             >
-              <option value="top-left">Top-Left</option>
-              <option value="top-right">Top-Right</option>
-              <option value="bottom-left">Bottom-Left</option>
-              <option value="bottom-right">Bottom-Right</option>
-              <option value="center">Center</option>
-            </select>
+              Apply
+            </button>
           </div>
 
-          <div className="rounded-full ml-24 mt-4 relative top-[-17px] left-[-40px]">
-            <label htmlFor="pageNumberFormat">Format:</label>
-            <select
-              id="pageNumberFormat"
-              value={pageNumberFormat}
-              onChange={(e) => setPageNumberFormat(e.target.value)}
-              className="text-[#8E98A8] items-center font-semibold py-3 px-3 rounded-full cursor-pointer border border-gray-300 text-sm outline-none"
-            >
-              <option value="page-of-total">Page X of N</option>
-              <option value="simple-number">p(n)</option>
-            </select>
-          </div>
-
-          <button
-            onClick={addPageNumbersAndNavigate}
-            className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-2 sm:px-[65px] px-16  rounded-full relative bottom-[58px] left-56"
-          >
-            Apply
-          </button>
-
-          <div className="w-full flex flex-wrap justify-center mb-4 mt-7">
+          <div className="w-full flex flex-wrap justify-center text-center mb-4 mt-7">
             {fileDataURL && (
               <Document
                 file={fileDataURL}
@@ -211,7 +213,7 @@ function Addpagenumber() {
                 {Array.from(new Array(numPages), (el, index) => (
                   <div
                     key={`page_${index + 1}`}
-                    className="m-2 p-4 border-2 border-white bg-white inline-block rounded-3xl"
+                    className="m-2 p-4 border-2 border-white bg-white inline-block rounded-lg"
                   >
                     <Page pageNumber={index + 1} width={250} />
                   </div>

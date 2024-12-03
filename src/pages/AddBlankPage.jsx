@@ -231,12 +231,12 @@ const AddBlankPage = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full font-[inter] relative">
+    <div className="flex flex-col items-center pb-14  bg-[#EFEFEF] w-full font-[inter] relative">
       <BreadCrumNavigation tool="Add Blank Page" top={2} />
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F] mx-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F] mx-4">
               Add Blank Page for free
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
@@ -303,7 +303,7 @@ const AddBlankPage = () => {
           </div>
         </>
       ) : (
-        <>
+        <div className="pt-12 md:pt-0 text-center">
           <button
             onClick={handleAddBlankPage}
             className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full mt-8 shadow-md transition duration-300"
@@ -395,7 +395,7 @@ const AddBlankPage = () => {
               )}
             </div>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

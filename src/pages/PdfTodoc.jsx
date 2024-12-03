@@ -97,13 +97,13 @@ function PdfToDocs() {
         <div className="w-full  py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
-              <h2 className="text-5xl font-bold text-[#3F3F3F]">
-                Convert pdf to Doc's for free
+              <h2 className="text-[32px] md:text-5xl font-bold text-[#3F3F3F]">
+                Convert Pdf to Doc's for free
               </h2>
-              <p className="leading-8 mt-9 text-lg">
+              <p className=" mt-9 text-sm px">
                 Add your free for free, on the fly with our PDF add doc's tool.
-                Combine multiple PDFs <br /> into one seamless document and
-                download instantly
+                Combine multiple PDFs <br className="hidden md:block" /> into
+                one seamless document and download instantly
               </p>
             </div>
             <ValidatedFileInput

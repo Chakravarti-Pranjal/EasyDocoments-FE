@@ -102,15 +102,15 @@ const CompressPDF = () => {
   };
 
   return (
-    <div className="flex flex-col items-center  w-full bg-[#EFEFEF] py-10 relative">
+    <div className="flex flex-col items-center  w-full bg-[#EFEFEF] pt-6 relative">
       <BreadCrumNavigation tool="Compress Pdf" top={2} />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[32px] md:text-5xl font-bold text-[#3F3F3F]">
               Compress your PDF for free
             </h2>
-            <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto mt-5 text-sm  mx-5">
+            <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto mt-5 sm:text-sm text-[13px]  mx-5">
               Compress your PDFs for free, instantly with our PDF compression
               tool. Reduce file size
               <br className="md:block hidden" /> without losing quality and
@@ -174,7 +174,7 @@ const CompressPDF = () => {
               ) : (
                 <>
                   {/* Compress PDF button */}
-                  <div className="flex gap-4">
+                  <div className="flex gap-4 pt-10">
                     <CustomSelect />
                     <button
                       onClick={handleUpload}
