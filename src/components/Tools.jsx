@@ -53,7 +53,7 @@ function Tools() {
         Powerful PDF Tools at Your <br className="hidden md:block" /> Fingertips
       </h2>
 
-      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 lg:gap-8 sm:gap-4 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 sm:mx-8 mx-10  ">
+      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 ssm:gap-2 lg:gap-8 sm:gap-4 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 ssm:grid-cols-2 sm:mx-8 ssm:mx-2 mx-10   ">
         {/* Merge PDf */}
         <NavLink to="/merge">
           <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2 group">
@@ -69,10 +69,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Merge Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Combine multiple PDFs <br /> into one seamless PDF <br /> on the
               go.
             </p>
@@ -94,10 +94,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Split Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Split large documents <br /> into smaller, manageable <br /> files
             </p>{" "}
           </div>
@@ -118,10 +118,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-110 rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Compress Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Reduce file size without <br /> losing quality for easier <br />{" "}
               sharing
             </p>{" "}
@@ -143,10 +143,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Read Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Read your documents <br /> quickly and easily in <br /> just a few
               steps.
             </p>{" "}
@@ -168,10 +168,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Add Sign
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Sign your documents <br /> quickly and easily in <br /> just a few
               steps.
             </p>{" "}
@@ -193,10 +193,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Protect Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Add passwords and <br /> permissions to protect your <br />{" "}
               sensitive documents
             </p>{" "}
@@ -219,40 +219,15 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-105 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Rotate Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Rotate your PDF pages <br /> to the correct orientation <br />{" "}
               quickly and easily.
             </p>{" "}
           </div>
         </NavLink>
-
-        {/* PDF to Doc */}
-        {/* <NavLink to="/pdf">
-          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-              <img
-                src={pdf2word1}
-                alt="image to pdf icon"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-              />
-              <img
-                src={pdf2word2}
-                alt="image to pdf icon on hover"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              PDF to Doc
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Convert PDFs to Word <br /> documents, editable in <br /> just a
-              few clicks.
-            </p>{" "}
-          </div>
-        </NavLink> */}
 
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
@@ -269,10 +244,10 @@ function Tools() {
                 className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.15] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Reorder Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Easily reorder pages in <br /> your PDFs, organize them <br />{" "}
               just the way you need.
             </p>{" "}
@@ -297,7 +272,7 @@ function Tools() {
             <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
               Remove Page
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Remove unwanted <br /> pages from your PDF <br /> seamlessly on
               the go.
             </p>{" "}
@@ -319,10 +294,10 @@ function Tools() {
                 className="absolute top-1 left-0 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[19px] sm:text-[22px] leading-[44px] font-medium">
               Add Blank Page
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Quickly add blank pages <br /> to your PDFs, insert them <br />{" "}
               anywhere effortlessly.
             </p>{" "}
@@ -344,10 +319,10 @@ function Tools() {
                 className="absolute top-1 left-1 w-full h-full transition-all duration-700 delay-200 ease-in-out transform scale-[1.38] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Image to Pdf
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Combine multiple images <br /> into one seamless PDF <br /> on the
               go.
             </p>
@@ -369,40 +344,15 @@ function Tools() {
                 className="absolute top-0 left-1 w-full h-full transition-all duration-500 delay-200 ease-in-out transform scale-[1.75] rounded-full opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               Add Image
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Add images to your PDFs <br /> with ease, enhance your <br />{" "}
               documents quickly.
             </p>{" "}
           </div>
         </NavLink>
-
-        {/* PDF to HTML */}
-        {/* <NavLink to="/html">
-          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
-            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
-              <img
-                src={pdf2html1}
-                alt="image to pdf icon"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
-              />
-              <img
-                src={pdf2html}
-                alt="image to pdf icon on hover"
-                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
-              />
-            </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
-              PDF to HTML
-            </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
-              Quickly convert PDFs to <br /> clean HTML formats for <br /> easy
-              web integration.
-            </p>{" "}
-          </div>
-        </NavLink> */}
 
         {/* add page number */}
         <NavLink to="/add">
@@ -419,10 +369,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[20px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[18px] sm:text-[20px] leading-[44px] font-medium">
               Add Page Number
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Easily add page numbers <br /> to your PDFs, customize <br />{" "}
               placement and style.
             </p>{" "}
@@ -447,12 +397,62 @@ function Tools() {
             <h3 className="text-[#3F3F3F] text-[21px] leading-[44px] font-medium">
               Read Doc
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Simply upload, and see it exactly as it is, without the extra
               steps
             </p>{" "}
           </div>
         </NavLink>
+
+        {/* PDF to Doc */}
+        {/* <NavLink to="/pdf">
+          <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={pdf2word1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={pdf2word2}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
+              PDF to Doc
+            </h3>
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
+              Convert PDFs to Word <br /> documents, editable in <br /> just a
+              few clicks.
+            </p>{" "}
+          </div>
+        </NavLink> */}
+
+        {/* PDF to HTML */}
+        {/* <NavLink to="/html">
+          <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
+            <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
+              <img
+                src={pdf2html1}
+                alt="image to pdf icon"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform group-hover:opacity-0"
+              />
+              <img
+                src={pdf2html}
+                alt="image to pdf icon on hover"
+                className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
+              />
+            </div>
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
+              PDF to HTML
+            </h3>
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
+              Quickly convert PDFs to <br /> clean HTML formats for <br /> easy
+              web integration.
+            </p>{" "}
+          </div>
+        </NavLink> */}
 
         {/* Html to Pdf */}
         {/* <NavLink to="/htmlpdf">
@@ -469,10 +469,10 @@ function Tools() {
                 className="absolute top-0 left-0 w-full h-full object-fit transition-all duration-700 delay-200 ease-in-out transform scale-100 opacity-0 group-hover:rounded-none group-hover:opacity-100"
               />
             </div>
-            <h3 className="text-[#3F3F3F] text-[22px] leading-[44px] font-medium">
+            <h3 className="text-[#3F3F3F] text-[20px] sm:text-[22px] leading-[44px] font-medium">
               HTML to PDF
             </h3>
-            <p className="text-[#3F3F3F] text-[14px]">
+            <p className="text-[#3F3F3F] text-[12px] sm:text-[14px]">
               Quickly convert HTMLs to <br /> clean PDF formats for <br /> easy
               web integration.
             </p>{" "}

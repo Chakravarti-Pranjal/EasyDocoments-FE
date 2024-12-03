@@ -12,7 +12,7 @@ const Steps = () => {
   }, []);
   return (
     <div className="w-full ">
-      <div className=" mx-auto text-center pt-28 pb-20 font-[inter] lg:w-[1080px] px-3 ">
+      <div className=" mx-auto text-center pt-28 pb-20 font-[inter] xl:w-[1080px] lg:w-[1024px] px-3 ">
         <h2 className="text-4xl font-bold pb-3 ">How It Works</h2>
         <p className="text-[#727171] md:px-0 px-10">
           Merge, Split, Compress, and Convert PDFs with Ease
