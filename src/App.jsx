@@ -33,9 +33,9 @@ import { useEffect } from "react";
 import PreviewDoc from "./pages/PreviewDoc";
 import PdfReader from "./pages/PdfReader";
 import ErrorPage from "./pages/ErrorPage";
-// import PdfTohtml from "./pages/PdfTohtml";
-// import Htmltopdf from "./pages/Htmltopdf";
-// import PdfToDocs from "./pages/PdfTodoc";
+import PdfTohtml from "./pages/PdfTohtml";
+import Htmltopdf from "./pages/Htmltopdf";
+import PdfToDocs from "./pages/PdfTodoc";
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -87,9 +87,9 @@ const App = () => {
           <Route path="/Removedownload" element={<Removedownlad />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="terms-and-condition" element={<TermCondition />} />
-          {/* <Route path="/html" element={<PdfTohtml />} />
+          <Route path="/html" element={<PdfTohtml />} />
           <Route path="/htmlpdf" element={<Htmltopdf />} />
-          <Route path="/pdf" element={<PdfToDocs />} /> */}
+          <Route path="/pdf" element={<PdfToDocs />} />
         </Route>
         <Route path="*" element={<ErrorPage />} />
       </Routes>
@@ -98,8 +98,8 @@ const App = () => {
 };
 
 const PageViewsTracker = () => {
-  useTrackPageViews(); // Now safe to call useLocation here
-  return null; // This component doesn't render anything
+  useTrackPageViews();
+  return null;
 };
 
 export default App;

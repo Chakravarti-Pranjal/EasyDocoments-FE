@@ -53,7 +53,7 @@ function Tools() {
         Powerful PDF Tools at Your <br className="hidden md:block" /> Fingertips
       </h2>
 
-      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 lg:gap-8 sm:gap-4 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 sm:mx-8 mx-10  ">
+      <div className="lg:mx-auto grid lg:grid-cols-4 gap-4 lg:gap-8 sm:gap-4 text-center py-10 pt-20 cursor-pointer lg:w-[980px] md:grid-cols-3 sm:grid-cols-3 ssm:grid-cols-2  sm:mx-8 mx-2  ">
         {/* Merge PDf */}
         <NavLink to="/merge">
           <div className="bg-[#9747FF26]  rounded-2xl p-4 py-10 hover:border-[#9747FF26] border-2 border-transparent hover:border-2 group">
@@ -230,7 +230,7 @@ function Tools() {
         </NavLink>
 
         {/* PDF to Doc */}
-        {/* <NavLink to="/pdf">
+        <NavLink to="/pdf">
           <div className="bg-[#FF9C3322] rounded-2xl px-4 py-10 hover:border-[#FF9C3333] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
@@ -252,7 +252,7 @@ function Tools() {
               few clicks.
             </p>{" "}
           </div>
-        </NavLink> */}
+        </NavLink>
 
         {/* Reorder Pdf */}
         <NavLink to="/reorder">
@@ -380,7 +380,7 @@ function Tools() {
         </NavLink>
 
         {/* PDF to HTML */}
-        {/* <NavLink to="/html">
+        <NavLink to="/html">
           <div className="bg-[#BBDE2E33] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
@@ -402,7 +402,7 @@ function Tools() {
               web integration.
             </p>{" "}
           </div>
-        </NavLink> */}
+        </NavLink>
 
         {/* add page number */}
         <NavLink to="/add">
@@ -455,7 +455,7 @@ function Tools() {
         </NavLink>
 
         {/* Html to Pdf */}
-        {/* <NavLink to="/htmlpdf">
+        <NavLink to="/htmlpdf">
           <div className="bg-[#68A72922] rounded-2xl px-4 py-10 hover:border-[#BBDE2E33] border-2 border-transparent hover:border-2 group">
             <div className="relative  w-[60px] h-[60px] mx-auto mb-2 overflow-hidden">
               <img
@@ -477,7 +477,7 @@ function Tools() {
               web integration.
             </p>{" "}
           </div>
-        </NavLink> */}
+        </NavLink>
       </div>
     </div>
   );
