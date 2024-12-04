@@ -134,10 +134,10 @@ const ReorderPdf = () => {
   };
 
   return (
-    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] relative min-h-[500px]">
+    <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] relative min-h-[500px] pt-10 sm:pt-0">
       <BreadCrumNavigation tool="Reorder Pdf" top={2} />
       {!file ? (
-        <div className="w-full py-10 pt-20">
+        <div className="w-full py-10 ">
           <div className="mx-auto text-center mb-10">
             <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
               Reorder PDF for free
@@ -155,7 +155,7 @@ const ReorderPdf = () => {
         <>
           <button
             onClick={() => setShowPreview(false)}
-            className=" bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] mt-4 mb-10 rounded-full"
+            className=" bg-red-300 mt-10 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] sm:mt-4 mb-10 rounded-full"
           >
             Close Preview
           </button>
