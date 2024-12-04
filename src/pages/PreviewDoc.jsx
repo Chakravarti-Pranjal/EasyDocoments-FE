@@ -166,7 +166,7 @@ const DocViewerComponent = ({ useIcon }) => {
           <div className="w-full flex justify-center items-center mx-auto">
             <button
               onClick={() => setFile(null)}
-              className="bg-red-300 hover:bg-red-400 text-white font-semibold py-3 px-[3.2rem]  mb-10 rounded-full inline-block"
+              className="bg-red-300 hover:bg-red-400 mt-10 sm:mt-0 text-white font-semibold py-3 px-[3.2rem]  mb-10 rounded-full inline-block"
             >
               Close
             </button>
