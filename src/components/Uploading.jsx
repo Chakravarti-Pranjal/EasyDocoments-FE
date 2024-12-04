@@ -145,7 +145,7 @@ const Uploading = () => {
                         document.body.clientWidth > 768
                           ? 600
                           : document.body.clientWidth - 40
-                      } 
+                      } // Adjust width based on screen size
                     />
                   ))}
                 </Document>

@@ -130,7 +130,7 @@ const CompressPDF = () => {
             <>
               <button
                 onClick={() => setShowPreview(false)}
-                className="my-5 mt-10 md:mt-0 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
+               className="my-5 mt-10 md:mt-0 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
               >
                 Close Preview
               </button>
