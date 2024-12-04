@@ -470,7 +470,7 @@ export const SplitPDF = () => {
 
   return (
     <div className="relative min-h-[500px] bg-[#f5f5f5]">
-      <BreadCrumNavigation tool="Split Pdf" top={2} />
+      <BreadCrumNavigation tool="Split Pdf" top={2} route="/split" />
       {selectedFiles.length < 1 ? (
         <div className="w-full  py-10">
           <div className="w-full py-10">

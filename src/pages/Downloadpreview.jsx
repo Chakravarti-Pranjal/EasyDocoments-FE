@@ -47,8 +47,8 @@ const DownloadPreview = () => {
 
     return {
       position: "absolute",
-      left: position.x - 13,
-      top: position.y - 10,
+      left: position.x - 2,
+      top: position.y - 1,
       width: `${size.width}px`,
       height: `${size.height}px`,
       zIndex: 10, // Ensure images are above the PDF content
@@ -57,7 +57,7 @@ const DownloadPreview = () => {
 
   return (
     <div  className="flex flex-col items-center w-full bg-[#EFEFEF] py-10 pt-12 sm:pt-0 relative">
-      <BreadCrumNavigation tool="AddImage" top={2} />
+      <BreadCrumNavigation tool="Add Image" top={2} route="/add-image" />
       <div className="flex flex-col items-center justify-center text-center sm:mb-3 min-h-[450px]">
         {!showPreview && (
           <>
@@ -96,7 +96,7 @@ const DownloadPreview = () => {
                   {/* Render the PDF page */}
                   <Page
                     pageNumber={index + 1}
-                    width={465}
+                    width={475}
                     className="relative"
                   />
 

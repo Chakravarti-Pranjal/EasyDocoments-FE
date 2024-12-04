@@ -44,7 +44,7 @@ const PdfReader = () => {
 
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] pt-10 md:py-10 relative">
-      <BreadCrumNavigation tool="Read Pdf" top={2} />
+      <BreadCrumNavigation tool="Read Pdf" top={2} route="/read" />
       {!selectedFile ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
