@@ -52,9 +52,9 @@ function Removedownlad() {
   };
 
   return (
-    <div className="flex flex-col items-center w-full bg-[#EFEFEF] relative">
-      <BreadCrumNavigation tool="Remove Page" />
-      <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[500px]">
+    <div className="flex flex-col items-center w-full bg-[#EFEFEF] relative ">
+      <BreadCrumNavigation tool="Remove Page" top={2} />
+      <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[500px] pt-10">
         {!showPreview && (
           <>
             <p className="text-green-600 font-medium mb-6">
@@ -82,7 +82,7 @@ function Removedownlad() {
             {showPreview ? "Close Preview" : "Preview"}
           </button>
           {showPreview && pdfFile && (
-            <div className="flex flex-col items-center gap-3 h-[700px] overflow-y-scroll">
+            <div className="flex flex-col items-center mb-5 w-full gap-3 h-[700px] overflow-y-scroll">
               <Document
                 file={pdfFile} // Use the blob URL for the Document component
                 onLoadSuccess={onDocumentLoadSuccess}
