@@ -102,7 +102,7 @@ const CompressPDF = () => {
   };
 
   return (
-    <div className="flex flex-col items-center  w-full bg-[#EFEFEF] pt-6 relative">
+    <div className="flex flex-col items-center  w-full bg-[#EFEFEF] pt-6 md:pt-0 relative min-h-[500px]">
       <BreadCrumNavigation tool="Compress Pdf" top={2} route="/compress" />
       {!file ? (
         <div className="w-full py-10">
@@ -174,7 +174,7 @@ const CompressPDF = () => {
               ) : (
                 <>
                   {/* Compress PDF button */}
-                  <div className="flex flex-wrap items-center justify-center gap-4 pt-10">
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-10">
                     <CustomSelect />
                     <button
                       onClick={handleUpload}

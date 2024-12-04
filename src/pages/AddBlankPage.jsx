@@ -303,7 +303,7 @@ const AddBlankPage = () => {
           </div>
         </>
       ) : (
-        <div className="pt-12 md:pt-0 text-center">
+        <div className="pt-12 md:pt-0 text-center flex flex-col items-center justify-center">
           <button
             onClick={handleAddBlankPage}
             className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-4 px-16 rounded-full mt-8 shadow-md transition duration-300"
