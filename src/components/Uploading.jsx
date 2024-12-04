@@ -96,7 +96,7 @@ const Uploading = () => {
   };
 
   return (
-    <div className="flex flex-col items-center relative min-h-[500px]  md:pt-0">
+    <div className="flex flex-col items-center relative min-h-[600px] py-10">
       <BreadCrumNavigation tool="Merge Pdf" top={0} route="/merge" />
       {selectedFiles.length < 1 ? (
         <div className="w-full py-20">
