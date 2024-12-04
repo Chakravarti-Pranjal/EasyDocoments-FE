@@ -153,7 +153,7 @@ const RotatePDF = () => {
   console.log(angle);
   return (
     <div className="flex flex-col items-center pb-14 bg-[#EFEFEF] w-full min-h-[600px] relative pt-12">
-      <BreadCrumNavigation tool="Rotate Pdf" top={2} />
+      <BreadCrumNavigation tool="Rotate Pdf" top={2} route="/rotate" />
       {file.length < 1 ? (
         <div className="w-full py-10 ">
           <div className="mx-auto text-center mb-10">

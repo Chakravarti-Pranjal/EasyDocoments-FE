@@ -141,7 +141,7 @@ function Addpagenumber() {
 
   return (
     <div className="flex flex-col items-center  bg-[#F5F5F5] py-10 relative  md:pt-0">
-      <BreadCrumNavigation tool="AddPageNumber" top={2} />
+      <BreadCrumNavigation tool="AddPageNumber" top={2} route="/add" />
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <Loader />

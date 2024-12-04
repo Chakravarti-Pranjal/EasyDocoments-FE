@@ -103,7 +103,7 @@ const ImageToPdf = () => {
 
   return (
     <div className="flex flex-col items-center w-full bg-[#EFEFEF] py-10  md:pt-0 relative">
-      <BreadCrumNavigation tool="ImageToPdf" top={2} />
+      <BreadCrumNavigation tool="ImageToPdf" top={2} route="image-to-pdf" />
       {images.length < 1 ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

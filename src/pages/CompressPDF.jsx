@@ -103,7 +103,7 @@ const CompressPDF = () => {
 
   return (
     <div className="flex flex-col items-center  w-full bg-[#EFEFEF] pt-6 relative">
-      <BreadCrumNavigation tool="Compress Pdf" top={2} />
+      <BreadCrumNavigation tool="Compress Pdf" top={2} route="/compress" />
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">

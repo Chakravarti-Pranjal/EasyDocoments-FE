@@ -232,7 +232,7 @@ const AddBlankPage = () => {
 
   return (
     <div className="flex flex-col items-center pb-14  bg-[#EFEFEF] w-full font-[inter] relative">
-      <BreadCrumNavigation tool="Add Blank Page" top={2} />
+      <BreadCrumNavigation tool="Add Blank Page" top={2} route="/add-blank-page" />
       {!file ? (
         <div className="w-full py-10 pt-20">
           <div className="mx-auto text-center mb-10">

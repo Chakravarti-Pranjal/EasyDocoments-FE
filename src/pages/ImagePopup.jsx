@@ -40,6 +40,9 @@ function DraggableImage({
   const clampedY = Math.min(Math.max(0, position.y ), pdfHeight - height);
   const clampedX = Math.min(Math.max(0, position.x ), pdfWidth - width);
 
+  console.log("Y : ", clampedY);
+  console.log("X : ", clampedX);
+
   return (
     <div
       ref={setNodeRef}

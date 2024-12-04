@@ -314,7 +314,7 @@ const AddSign = () => {
   return (
     <>
       <div className="flex flex-col items-center pt-8 md:pt-0 bg-[#F5F5F5] relative overflow-x-hidden min-h-[550px]">
-        <BreadCrumNavigation tool="Add Sign" top={2} />
+        <BreadCrumNavigation tool="Add Sign" top={2} route="/add-sign" />
         {isImageLoading && (
           <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
             <Loader />
