@@ -104,7 +104,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {isOpen && (
           <div
-            className={`absolute h-screen top-[4.6rem] right-0 h-full bg-white text-center text-lg shadow-lg border py-3 transition-transform transform ${
+            className={`absolute h-screen top-[4.6rem] right-0  bg-white text-center text-lg shadow-lg border py-3 transition-transform transform ${
               isOpen ? "translate-x-0" : "translate-x-full"
             } md:hidden w-48`}
           >
