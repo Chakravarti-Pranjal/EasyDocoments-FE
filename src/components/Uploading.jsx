@@ -118,7 +118,7 @@ const Uploading = () => {
           />
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px] pt-10 sm:pt-0">
+        <div className="flex flex-col items-center justify-center sm:mb-3 min-h-[450px]">
           {mergedPDFUrl && showPreview ? (
             <>
               <button
@@ -128,7 +128,7 @@ const Uploading = () => {
                 Close Preview
               </button>
 
-              <div className="w-full mb-5 h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
+              <div className="w-full h-[700px] overflow-y-scroll flex flex-col items-center mt-4">
                 {/* PDF Preview Section: Render all pages of the merged PDF */}
                 <Document
                   file={mergedPDFUrl}
@@ -145,7 +145,7 @@ const Uploading = () => {
                         document.body.clientWidth > 768
                           ? 600
                           : document.body.clientWidth - 40
-                      } 
+                      } // Adjust width based on screen size
                     />
                   ))}
                 </Document>

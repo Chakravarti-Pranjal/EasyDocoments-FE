@@ -130,11 +130,11 @@ const CompressPDF = () => {
             <>
               <button
                 onClick={() => setShowPreview(false)}
-                className="my-5 mt-10 md:mt-0 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
+                className="my-5 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
               >
                 Close Preview
               </button>
-              <div className="h-[400px] md:h-[700px] overflow-y-scroll flex flex-col items-center mt-2.5">
+              <div className=" h-[700px] overflow-y-scroll flex flex-col items-center mt-2.5">
                 <Document file={file} onLoadSuccess={onDocumentLoadSuccess}>
                   {/* Loop through all pages */}
                   {Array.from(new Array(numPages), (el, index) => (
@@ -174,7 +174,7 @@ const CompressPDF = () => {
               ) : (
                 <>
                   {/* Compress PDF button */}
-                  <div className="flex flex-wrap items-center justify-center gap-4 pt-10">
+                  <div className="flex gap-4 pt-10">
                     <CustomSelect />
                     <button
                       onClick={handleUpload}
