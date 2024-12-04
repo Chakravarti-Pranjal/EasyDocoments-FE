@@ -252,7 +252,7 @@ const AddBlankPage = () => {
         <>
           <button
             onClick={() => setShowPreview(false)}
-            className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] my-8 rounded-full mt-20 sm:mt-0"
+            className="bg-red-300 hover:bg-red-400 text-white font-semibold py-[1.1rem] px-[3.2rem] my-8 rounded-full"
           >
             Close Preview
           </button>
