@@ -56,7 +56,7 @@ const Navbar = () => {
               Compress Pdf
             </NavLink>
             <NavLink
-              to=" "
+              to="/pdf"
               className="hover:text-[#30aab1]"
               title="coming soon"
             >
@@ -104,7 +104,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {isOpen && (
           <div
-            className={`absolute h-screen top-[4.6rem] right-0 h-full bg-white text-center text-lg shadow-lg border py-3 transition-transform transform ${
+            className={`absolute h-screen top-[4.6rem] right-0 bg-white text-center text-lg shadow-lg border py-3 transition-transform transform ${
               isOpen ? "translate-x-0" : "translate-x-full"
             } md:hidden w-48`}
           >
@@ -115,13 +115,13 @@ const Navbar = () => {
             >
               Compress Pdf
             </NavLink>
-            {/* <NavLink
-              to=""
+            <NavLink
+              to="/pdf"
               className="block py-2 hover:bg-gray-100"
               onClick={toggleMenu}
             >
               Convert Pdf
-            </NavLink> */}
+            </NavLink>
             <NavLink
               to="/merge"
               className="block py-2 hover:bg-gray-100"
