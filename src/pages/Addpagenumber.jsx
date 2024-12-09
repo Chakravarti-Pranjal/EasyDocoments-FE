@@ -151,7 +151,7 @@ function Addpagenumber() {
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-[38px] md:text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[38px] md:text-6xl font-bold text-[#3F3F3F]">
               Add Page Number in your pdf
             </h2>
             <p className="leading-8 mt-9 text-lg">

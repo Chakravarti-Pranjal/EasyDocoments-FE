@@ -32,7 +32,7 @@ const Faq = () => {
         name="faq"
       >
         <div className="bg-[#F9FFFF]  md:pt-48 py-10 md:h-[450px] ">
-          <h2 className="md:text-5xl font-bold text-4xl">
+          <h2 className="md:text-6xl font-bold text-4xl">
             Frequently asked questions
           </h2>
           <p className="text-[#727171] pt-5 md:text-xl md:px-0 px-5">

@@ -135,7 +135,7 @@ const RemovePage = () => {
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-4xl md:text-6xl font-bold text-[#3F3F3F]">
               Select a PDF to Remove Pages
             </h2>
             <p className="leading-8 mt-4 text-lg">

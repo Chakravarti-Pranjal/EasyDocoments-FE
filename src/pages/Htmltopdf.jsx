@@ -6,13 +6,14 @@ import "toastr/build/toastr.min.css";
 import UploadFilehtml from "../pages/UploadFilehtml";
 import Loader from "../components/Loader";
 import { analytics, logEvent } from "../Firebase";
-import html2pdf from "html2pdf.js";
+import jsPDF from "jspdf";
 
 function Htmltopdf() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [htmlContent, setHtmlContent] = useState(null);
-  const [showPreview, setShowPreview] = useState(false); // State to handle preview
+  const [uploadedFileName, setUploadedFileName] = useState("");
+  const [showPreview, setShowPreview] = useState(false);
 
   useEffect(() => {
     logEvent(analytics, "pdfTohtmlpage.web", {
@@ -25,49 +26,45 @@ function Htmltopdf() {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleFileSelected = (htmlText) => {
+  const handleFileSelected = (htmlText, fileName) => {
     if (htmlText) {
       setHtmlContent(htmlText);
-      toastr.success("your file converted sucessfully"); // Set the raw HTML content directly
+      setUploadedFileName(fileName);
+      toastr.success("Your file converted successfully");
     }
   };
 
-  const convertToPdf = () => {
-    const element = document.createElement("div");
+  const printDocument = () => {
+    // Create a new jsPDF instance (A4 size)
+    const doc = new jsPDF("p", "mm", "a4");
 
-    // Insert the HTML content into a temporary div and apply styles similar to your image preview
-    element.innerHTML = `<div class="mx-2 bg-white border w-auto shadow-md rounded-lg p-4">${htmlContent}</div>`;
+    // Create a temporary div to hold the HTML content
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = htmlContent;
 
-    const opt = {
-      margin: 1,
-      filename: "converted.pdf",
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
-    };
-
-    setLoading(true); // Show loader while converting
-    html2pdf()
-      .from(element)
-      .set(opt)
-      .save()
-      .then(() => {
-        setLoading(false); // Hide loader after conversion
-        toastr.success("PDF successfully download.");
-      })
-      .catch((err) => {
-        setLoading(false);
-        setError("Error generating PDF");
-        toastr.error("Failed to generate PDF");
-      });
+    // Add the HTML content to the PDF (with vertical padding)
+    doc.html(tempDiv, {
+      callback: function (doc) {
+        // Save the document as a PDF file with the original uploaded file name
+        const fileName = uploadedFileName
+          ? `${uploadedFileName}.pdf`
+          : "converted.pdf";
+        doc.save(fileName); // Save the PDF with the original uploaded file name
+      },
+      x: 5, // Horizontal padding (left)
+      y: 10, // Vertical padding (top)
+      width: 180, // A4 page width in mm
+      margin: [10, 10, 10, 10], // [top, left, bottom, right] padding
+      windowWidth: 800, // Optional, to simulate the width of the HTML rendering
+    });
   };
 
   const togglePreview = () => {
-    setShowPreview(!showPreview); // Toggle between preview and close preview
+    setShowPreview(!showPreview);
   };
 
-  // Function to split content into pages
   const splitContentIntoPages = (content) => {
-    const pageHeight = 11 * 96; // 11 inches converted to pixels (assuming 96 dpi)
+    const pageHeight = 11 * 96; // Standard letter size in pixels
     const tempDiv = document.createElement("div");
     tempDiv.innerHTML = content;
     const pages = [];
@@ -75,14 +72,14 @@ function Htmltopdf() {
     let currentHeight = 0;
 
     Array.from(tempDiv.children).forEach((child) => {
-      const childHeight = child.offsetHeight; // Get height of the current child
+      const childHeight = child.offsetHeight;
       if (currentHeight + childHeight > pageHeight) {
         // Start a new page if the current page is full
         pages.push(currentPageContent);
         currentPageContent = ""; // Reset current page content
         currentHeight = 0; // Reset current height
       }
-      currentPageContent += child.outerHTML; // Add child to current page content
+      currentPageContent += child.outerHTML;
       currentHeight += childHeight; // Update current height
     });
 
@@ -96,7 +93,7 @@ function Htmltopdf() {
   return (
     <div className="flex flex-col items-center justify-center bg-[#EFEFEF] relative py-10">
       {loading && (
-        <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50 ">
+        <div className="fixed inset-0 flex items-center justify-center bg-opacity-75 z-50">
           <Loader />
         </div>
       )}
@@ -104,7 +101,7 @@ function Htmltopdf() {
       {!htmlContent ? (
         <div className="w-full py-10 ">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-[42px] md:text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[42px] md:text-6xl font-bold text-[#3F3F3F]">
               Convert HTML to PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">
@@ -119,13 +116,13 @@ function Htmltopdf() {
             {/* Toggle between "Preview" and "Close Preview" buttons */}
             <button
               onClick={togglePreview}
-              className={`border-2 text-white font-semibold  rounded-full transition duration-300 px-7 py-2 ${
+              className={`border-2 text-white font-semibold rounded-full transition duration-300 px-7 py-2 ${
                 showPreview
                   ? "mt-5 mb-10 bg-red-300 hover:bg-red-400 text-white font-semibold px-8 py-3 rounded-full"
                   : "bg-[#059C9C30] hover:bg-[#30aab1] px-8 border-[#117fae1e]"
               }`}
             >
-              {showPreview ? "Closed" : "Preview"}
+              {showPreview ? "Close Preview" : "Preview"}
             </button>
           </div>
 
@@ -147,10 +144,10 @@ function Htmltopdf() {
             </div>
           )}
 
-          {/* Convert to PDF button */}
+          {/* Print button */}
           <div className="w-full flex justify-center mt-4">
             <button
-              onClick={convertToPdf}
+              onClick={printDocument}
               className="bg-[#44B7BC] hover:bg-[#30aab1] text-white font-semibold py-3 px-8 rounded-full shadow-md transition duration-300"
             >
               Download
@@ -163,4 +160,5 @@ function Htmltopdf() {
     </div>
   );
 }
+
 export default Htmltopdf;

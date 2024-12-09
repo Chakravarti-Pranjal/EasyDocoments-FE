@@ -47,8 +47,8 @@ const DownloadPreview = () => {
 
     return {
       position: "absolute",
-      left: position.x - 2,
-      top: position.y - 1,
+      left: position.x - 1,
+      top: position.y ,
       width: `${size.width}px`,
       height: `${size.height}px`,
       zIndex: 10, // Ensure images are above the PDF content

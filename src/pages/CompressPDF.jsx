@@ -107,7 +107,7 @@ const CompressPDF = () => {
       {!file ? (
         <div className="w-full py-10">
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-[32px] md:text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[32px] md:text-6xl font-bold text-[#3F3F3F]">
               Compress your PDF for free
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto mt-5 sm:text-sm text-[13px]  mx-5">
@@ -130,7 +130,7 @@ const CompressPDF = () => {
             <>
               <button
                 onClick={() => setShowPreview(false)}
-               className="my-5 mt-10 md:mt-0 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
+                className="my-5 mt-10 md:mt-0 bg-red-300 hover:bg-red-400 text-white font-semibold py-[.9rem] px-[3rem] rounded-full"
               >
                 Close Preview
               </button>

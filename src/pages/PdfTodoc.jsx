@@ -97,7 +97,7 @@ function PdfToDocs() {
         <div className="w-full  py-10">
           <div className="w-full py-10">
             <div className="mx-auto text-center mb-10">
-              <h2 className="text-[32px] md:text-5xl font-bold text-[#3F3F3F]">
+              <h2 className="text-[32px] md:text-6xl font-bold text-[#3F3F3F]">
                 Convert Pdf to Doc's for free
               </h2>
               <p className=" mt-9 text-sm px">
