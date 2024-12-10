@@ -110,7 +110,7 @@ const DocViewerComponent = ({ useIcon }) => {
 
   return (
     <div
-      className={`min-h-fit flex flex-col items-center bg-[#efefef] relative ${
+      className={`min-h-fit flex flex-col items-center bg-[#efefef] relative mb-5 ${
         file ? "py-10" : "py-20"
       }`}
     >
@@ -118,7 +118,7 @@ const DocViewerComponent = ({ useIcon }) => {
       {file === null ? (
         <>
           <div className="mx-auto text-center mb-10">
-            <h2 className="text-[38px] px-2 md:text-5xl font-bold text-[#3F3F3F]">
+            <h2 className="text-[38px] px-2 md:text-6xl font-bold text-[#3F3F3F]">
               Read Word Documents with Ease
             </h2>
             <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mt-5 mx-5">

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import ValidatedFileInput from "../ValidateFileInput";
 import Loader from "../../components/Loader";
 import BreadCrumNavigation from "../../components/BreadCrumNavigation";
@@ -6,7 +6,8 @@ import { Document, Page } from "react-pdf";
 import Draggable from "react-draggable";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { FaUndoAlt } from "react-icons/fa";
-import { PDFDocument } from "pdf-lib"; // Import the PDF-lib library
+import { PDFDocument } from "pdf-lib";
+import Sign from "./Sign";
 
 const FillAndSign = () => {
   const [file, setFile] = useState(null);
@@ -15,9 +16,28 @@ const FillAndSign = () => {
   const [numPages, setNumPages] = useState(null);
   const [active, setActive] = useState("Form");
   const [inputFields, setInputFields] = useState([]); // Store input field positions
+  const [signatures, setSignatures] = useState([]); // Store signatures
   const [isAddingInput, setIsAddingInput] = useState(false); // Track if we are in add input mode
+  const [isAddingSign, setIsAddingSign] = useState(false); // Track if we are in sign mode
   const [activeField, setActiveField] = useState(null); // Track active input field for toolbar
+  const [showSignModal, setShowSignModal] = useState(false); // Show/hide sign modal
 
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (modalRef.current && !modalRef.current.contains(event.target)) {
+        setShowSignModal(false); // Hide the modal
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showSignModal]);
+
+  // Handle file upload
   const handleFileSelected = (selectedFile) => {
     if (selectedFile) {
       const reader = new FileReader();
@@ -34,71 +54,121 @@ const FillAndSign = () => {
     setLoading(false);
   };
 
-  // Handle click on the PDF page
+  // Handle click on the PDF page to add input fields or signature
   const handlePageClick = (pageNumber, e) => {
-    if (isAddingInput && activeField === null) {
-      // Get click position relative to the page container
-      const pageRect = e.target.getBoundingClientRect();
+    const pageRect = e.target.getBoundingClientRect();
+
+    // Check if we are adding a signature
+    if (isAddingSign && signatures.length > 0) {
+      const updatedSignatures = [...signatures];
+      const lastSignatureIndex = updatedSignatures.length - 1;
+
       const x = e.clientX - pageRect.left;
       const y = e.clientY - pageRect.top;
 
-      // Add a new input field at the clicked position for the specific page
+      // Update the last signature with the click position and page number
+      updatedSignatures[lastSignatureIndex] = {
+        ...updatedSignatures[lastSignatureIndex],
+        x,
+        y,
+        pageNumber, // Set the dynamic page number where the signature is placed
+      };
+
+      setSignatures(updatedSignatures);
+      setIsAddingSign(false); // Exit the add-signature mode
+      return; // Exit function after placing the signature
+    }
+
+    // Check if we are adding input fields
+    if (isAddingInput && activeField === null) {
+      const x = e.clientX - pageRect.left;
+      const y = e.clientY - pageRect.top;
+
       setInputFields([
         ...inputFields,
         { x, y, value: "", pageNumber, id: Date.now() },
       ]);
+
+      setHasChanges(true); // Mark changes when input is added
+      return;
     } else {
-      // Clear active field when clicking outside the input field
       setActiveField(null);
     }
   };
 
-  // Handle changes inside the input field
+  // Handle input field text changes
   const handleInputChange = (idx, content) => {
     const updatedFields = [...inputFields];
     updatedFields[idx].value = content;
     setInputFields(updatedFields);
   };
 
-  // Remove input field
+  // Remove a specific input field
   const handleDeleteInput = (id) => {
     const updatedFields = inputFields.filter((field) => field.id !== id);
     setInputFields(updatedFields);
     setActiveField(null);
   };
 
-  // Handle copy of input field
-  const handleCopyInput = (field) => {
-    const copiedField = { ...field, id: Date.now() }; // Create a new field with a new id
-    setInputFields([...inputFields, copiedField]);
+  // Undo the last added input field
+  const handleUndo = () => {
+    const updatedFields = [...inputFields];
+    updatedFields.pop(); // Remove the last added input field
+    setInputFields(updatedFields);
+  };
+
+  // Handle signature upload
+  const handleSignatureUpload = (signature) => {
+    if (isAddingSign) {
+      const signatureData = {
+        src: signature, // Signature image source (Base64 or URL)
+        x: 10, // Initial x position (will be updated when placed)
+        y: 10, // Initial y position (will be updated when placed)
+        pageNumber: null, // Default page number (updated when clicked on a page)
+      };
+
+      setSignatures([...signatures, signatureData]);
+      setShowSignModal(false); // Close the signature modal
+    }
   };
 
   // Apply changes to the PDF
   const handleApplyChanges = async () => {
     if (!file) return;
 
-    // Load the selected PDF into pdf-lib
     const existingPdfBytes = await fetch(fileDataURL).then((res) =>
       res.arrayBuffer()
     );
     const pdfDoc = await PDFDocument.load(existingPdfBytes);
 
-    // Add the text from the input fields to the PDF
     const pages = pdfDoc.getPages();
+
+    // Add text fields
     inputFields.forEach((field) => {
       const page = pages[field.pageNumber - 1];
       page.drawText(field.value, {
         x: field.x,
         y: page.getHeight() - field.y - 20, // Adjust Y to match the PDF's coordinate system
         size: 12,
-        color: rgb(0, 0, 0), // black color
+        color: rgb(0, 0, 0),
       });
     });
 
-    // Save the updated PDF
-    const pdfBytes = await pdfDoc.save();
+    // Add signature images
+    for (let sig of signatures) {
+      const page = pages[sig.pageNumber - 1];
+      const imgBytes = await fetch(sig.src).then((res) => res.arrayBuffer());
+      const img = await pdfDoc.embedPng(imgBytes);
+      const signatureDims = img.scale(0.2); // Adjust signature size
+      page.drawImage(img, {
+        x: sig.x,
+        y: page.getHeight() - sig.y - signatureDims.height,
+        width: signatureDims.width,
+        height: signatureDims.height,
+      });
+    }
 
-    // Create a download link
+    const pdfBytes = await pdfDoc.save();
     const blob = new Blob([pdfBytes], { type: "application/pdf" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -135,17 +205,21 @@ const FillAndSign = () => {
           />
         </div>
       ) : (
-        <div className="mt-10">
-          <div className="flex flex-col md:flex-row items-center">
-            <div className="mx-auto border rounded-full py-3 text-lg my-8 font-semibold">
+        <div className="mt-10 relative">
+          <div className="flex flex-col md:flex-row items-center justify-center text-center ">
+            <div className="border rounded-full py-3 text-lg my-8 font-semibold bg-white">
               <span
                 onClick={() => {
                   setActive("Form");
                   setIsAddingInput(true); // Enable add input mode
+                  setIsAddingSign(false); // Disable sign mode
+                  setShowSignModal(false); // Hide sign modal when switching back to Form
                   setActiveField(null); // Reset active field
                 }}
                 className={`px-8 border-r py-4 rounded-tl-full rounded-bl-full cursor-pointer ${
-                  active === "Form" ? "bg-[#66B1B4] text-white" : "bg-white"
+                  active === "Form"
+                    ? "bg-[#059C9C] text-white"
+                    : "text-[#3F3F3F]"
                 }`}
               >
                 Form
@@ -154,22 +228,47 @@ const FillAndSign = () => {
                 onClick={() => {
                   setActive("Sign");
                   setIsAddingInput(false); // Disable add input mode
+                  setIsAddingSign(true); // Enable sign mode
+                  setShowSignModal(true); // Show sign modal
                 }}
                 className={`px-8 py-4 rounded-tr-full rounded-br-full cursor-pointer ${
-                  active === "Sign" ? "bg-[#66B1B4] text-white" : "bg-white"
+                  active === "Sign"
+                    ? "bg-[#059C9C] text-white"
+                    : "text-[#3F3F3F]"
                 }`}
               >
                 Sign
               </span>
             </div>
-            <div className="font-semibold cursor-pointer">Undo</div>
+
+            <button
+              onClick={handleUndo}
+              className="cursor-pointer mx-auto border rounded-full py-3 text-lg my-8 px-8 text-white font-semibold bg-gradient-to-tl from-[#117EAE] to-[#059C9C]"
+            >
+              Undo
+            </button>
+
             <button
               onClick={handleApplyChanges}
-              className="mx-auto border rounded-full py-3 text-lg my-8 px-8 cursor-pointer text-white font-semibold bg-gradient-to-tl from-[#117EAE] to-[#059C9C]"
+              className={`mx-auto md:mx-0 py-3 px-6 md:ml-6 rounded-full text-white text-lg font-semibold bg-gradient-to-tl from-[#117EAE] to-[#059C9C]`}
             >
               Apply Changes
             </button>
           </div>
+
+          {/* Signature Upload Modal */}
+          {showSignModal && (
+            <div ref={modalRef}>
+              <Sign
+                isAddingSign={isAddingSign}
+                setIsAddingSign={setIsAddingSign}
+                onSignatureUpload={handleSignatureUpload}
+                signatures={signatures}
+                setSignatures={setSignatures}
+                setShowSignModal={setShowSignModal}
+              />
+            </div>
+          )}
 
           <div className="flex flex-col items-center mt-4 h-[750px] overflow-y-scroll overflow-x-hidden">
             <Document
@@ -182,7 +281,10 @@ const FillAndSign = () => {
                   key={`page_${index + 1}`}
                   onClick={(e) => handlePageClick(index + 1, e)}
                   className="relative"
-                  style={{ cursor: isAddingInput ? "crosshair" : "auto" }}
+                  style={{
+                    cursor:
+                      isAddingInput || isAddingSign ? "crosshair" : "auto",
+                  }}
                 >
                   <Page
                     pageNumber={index + 1}
@@ -214,11 +316,8 @@ const FillAndSign = () => {
                         >
                           {/* Text formatting toolbar */}
                           {activeField === field.id && (
-                            <div className="flex gap-2 mb-2 absolute -top-11 bg-[#66B1B4] text-white p-1 rounded-xl">
-                              <button
-                                className="p-1 rounded"
-                                onClick={() => handleCopyInput(field)}
-                              >
+                            <div className="flex gap-2 mb-2 absolute -top-11 bg-[#66B1B4] text-white p-1 px-5 rounded-lg">
+                              <button className="p-1 rounded">
                                 <FaUndoAlt />
                               </button>
                               <button
@@ -243,12 +342,41 @@ const FillAndSign = () => {
                               setActiveField(field.id); // Set active field to display toolbar
                             }}
                             style={{
-                              width: "150px",
                               zIndex: 20,
                             }}
-                            className="border border-white p-1 hover:border-dashed hover:border-gray-200 outline-none"
+                            className="border border-transparent hover:border-dashed hover:border-gray-200 outline-none bg-transparent"
                           />
                         </div>
+                      </Draggable>
+                    ))}
+                  {/* Render signature images for the current page */}
+                  {signatures
+                    .filter((sig) => sig.pageNumber === index + 1) // Show only signatures for the current page
+                    .map((sig, sigIdx) => (
+                      <Draggable
+                        key={sigIdx}
+                        onStop={(e, data) => {
+                          const updatedSignatures = [...signatures];
+                          updatedSignatures[sigIdx] = {
+                            ...updatedSignatures[sigIdx],
+                            x: data.x,
+                            y: data.y,
+                          };
+                          setSignatures(updatedSignatures);
+                          setHasChanges(true); // Mark changes when signature is moved
+                        }}
+                      >
+                        <img
+                          src={sig.src}
+                          alt="Signature"
+                          style={{
+                            position: "absolute",
+                            left: sig.x,
+                            top: sig.y,
+                            width: 100, // Adjust size as necessary
+                            height: "auto",
+                          }}
+                        />
                       </Draggable>
                     ))}
                 </div>
