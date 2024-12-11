@@ -6,8 +6,10 @@ import { Document, Page } from "react-pdf";
 import Draggable from "react-draggable";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { FaUndoAlt } from "react-icons/fa";
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, rgb } from "pdf-lib";
 import Sign from "./Sign";
+import { ResizableBox } from "react-resizable";
+import { useNavigate } from "react-router-dom";
 
 const FillAndSign = () => {
   const [file, setFile] = useState(null);
@@ -21,7 +23,11 @@ const FillAndSign = () => {
   const [isAddingSign, setIsAddingSign] = useState(false); // Track if we are in sign mode
   const [activeField, setActiveField] = useState(null); // Track active input field for toolbar
   const [showSignModal, setShowSignModal] = useState(false); // Show/hide sign modal
+  const [hasChanges, setHasChanges] = useState(false);
+  const [activeSignature, setActiveSignature] = useState(null);
+  const [modifiedPdf, setModifiedPdf] = useState(null);
 
+  const navigate = useNavigate();
   const modalRef = useRef(null);
 
   useEffect(() => {
@@ -56,34 +62,44 @@ const FillAndSign = () => {
 
   // Handle click on the PDF page to add input fields or signature
   const handlePageClick = (pageNumber, e) => {
-    const pageRect = e.target.getBoundingClientRect();
+    const pageRect = e.target.getBoundingClientRect(); // Get the bounding rect of the rendered page
+    const renderedPageWidth = pageRect.width; // Get the width of the rendered page
+    const renderedPageHeight = pageRect.height; // Get the height of the rendered page
+
+    const pdfPageWidth = 792; // Default PDF page width in points (you can dynamically fetch this from the PDF metadata)
+    const pdfPageHeight = 1122; // Default PDF page height in points (adjust if needed)
+
+    const scaleX = pdfPageWidth / renderedPageWidth; // Calculate the scale factor for width
+    const scaleY = pdfPageHeight / renderedPageHeight; // Calculate the scale factor for height
+
+    // Calculate the actual x and y coordinates, adjusting for the scale
+    const x = (e.clientX - pageRect.left) * scaleX;
+    const y = (e.clientY - pageRect.top) * scaleY;
+
+    console.log("Adjusted x:", x);
+    console.log("Adjusted y:", y);
 
     // Check if we are adding a signature
     if (isAddingSign && signatures.length > 0) {
       const updatedSignatures = [...signatures];
       const lastSignatureIndex = updatedSignatures.length - 1;
 
-      const x = e.clientX - pageRect.left;
-      const y = e.clientY - pageRect.top;
-
       // Update the last signature with the click position and page number
       updatedSignatures[lastSignatureIndex] = {
         ...updatedSignatures[lastSignatureIndex],
         x,
         y,
-        pageNumber, // Set the dynamic page number where the signature is placed
+        pageNumber,
+        id: Date.now(),
       };
 
       setSignatures(updatedSignatures);
-      setIsAddingSign(false); // Exit the add-signature mode
-      return; // Exit function after placing the signature
+      setIsAddingSign(false);
+      return;
     }
 
     // Check if we are adding input fields
     if (isAddingInput && activeField === null) {
-      const x = e.clientX - pageRect.left;
-      const y = e.clientY - pageRect.top;
-
       setInputFields([
         ...inputFields,
         { x, y, value: "", pageNumber, id: Date.now() },
@@ -110,25 +126,48 @@ const FillAndSign = () => {
     setActiveField(null);
   };
 
-  // Undo the last added input field
+  // Undo the last added input field or signature
   const handleUndo = () => {
-    const updatedFields = [...inputFields];
-    updatedFields.pop(); // Remove the last added input field
-    setInputFields(updatedFields);
+    if (active === "Form") {
+      const updatedFields = [...inputFields];
+      if (updatedFields.length > 0) {
+        updatedFields.pop(); // Remove the last input field
+        setInputFields(updatedFields);
+      }
+    } else if (active === "Sign") {
+      const updatedSignatures = [...signatures];
+      if (updatedSignatures.length > 0) {
+        updatedSignatures.pop(); // Remove the last signature
+        setSignatures(updatedSignatures);
+      }
+    }
   };
 
   // Handle signature upload
   const handleSignatureUpload = (signature) => {
     if (isAddingSign) {
       const signatureData = {
+        id: Date.now(), // Assign a unique id to each signature
         src: signature, // Signature image source (Base64 or URL)
         x: 10, // Initial x position (will be updated when placed)
         y: 10, // Initial y position (will be updated when placed)
         pageNumber: null, // Default page number (updated when clicked on a page)
       };
 
+      console.log(signatureData);
+
       setSignatures([...signatures, signatureData]);
       setShowSignModal(false); // Close the signature modal
+    }
+  };
+
+  const handleDeleteSignature = (id) => {
+    // Check if the signature ID exists before proceeding
+    const updatedSignatures = signatures.filter((sig) => sig.id !== id);
+
+    // Ensure that the state is only updated if a signature was removed
+    if (updatedSignatures.length !== signatures.length) {
+      setSignatures(updatedSignatures);
     }
   };
 
@@ -136,45 +175,83 @@ const FillAndSign = () => {
   const handleApplyChanges = async () => {
     if (!file) return;
 
-    const existingPdfBytes = await fetch(fileDataURL).then((res) =>
-      res.arrayBuffer()
-    );
-    const pdfDoc = await PDFDocument.load(existingPdfBytes);
+    try {
+      const existingPdfBytes = await fetch(fileDataURL).then((res) =>
+        res.arrayBuffer()
+      );
+      const pdfDoc = await PDFDocument.load(existingPdfBytes);
 
-    const pages = pdfDoc.getPages();
+      const pages = pdfDoc.getPages();
 
-    // Add text fields
-    inputFields.forEach((field) => {
-      const page = pages[field.pageNumber - 1];
-      page.drawText(field.value, {
-        x: field.x,
-        y: page.getHeight() - field.y - 20, // Adjust Y to match the PDF's coordinate system
-        size: 12,
-        color: rgb(0, 0, 0),
+      // Add text fields
+      inputFields.forEach((field) => {
+        const page = pages[field.pageNumber - 1];
+
+        const xPos = field.x;
+        const yPos = page.getHeight() - field.y - 20; // Adjust y-coordinate
+
+        // Log the text field positions
+        console.log(
+          `Text field added on page ${field.pageNumber} at (x: ${xPos}, y: ${yPos}) with value: ${field.value}`
+        );
+
+        page.drawText(field.value, {
+          x: xPos,
+          y: yPos,
+          size: 12,
+          color: rgb(0, 0, 0),
+        });
       });
-    });
 
-    // Add signature images
-    for (let sig of signatures) {
-      const page = pages[sig.pageNumber - 1];
-      const imgBytes = await fetch(sig.src).then((res) => res.arrayBuffer());
-      const img = await pdfDoc.embedPng(imgBytes);
-      const signatureDims = img.scale(0.2); // Adjust signature size
-      page.drawImage(img, {
-        x: sig.x,
-        y: page.getHeight() - sig.y - signatureDims.height,
-        width: signatureDims.width,
-        height: signatureDims.height,
-      });
+      // Add signatures
+      for (let sig of signatures) {
+        if (!sig.pageNumber) {
+          console.error("Signature has no page number:", sig);
+          continue;
+        }
+
+        const page = pages[sig.pageNumber - 1];
+        const imgBytes = await fetch(sig.src).then((res) => res.arrayBuffer());
+
+        try {
+          const img = await pdfDoc.embedPng(imgBytes); // Ensure the signature is PNG format
+          const signatureDims = img.scale(0.1); // Scale the signature
+
+          // Calculate signature position
+          const sigX = sig.x;
+          const sigY = page.getHeight() - sig.y - signatureDims.height;
+
+          // Log the signature positions
+          console.log(
+            `Signature added on page ${
+              sig.pageNumber
+            } at (x: ${sigX}, y: ${sigY}), width: ${
+              sig.width || signatureDims.width
+            }, height: ${sig.height || signatureDims.height}`
+          );
+
+          page.drawImage(img, {
+            x: sigX, // X position on the page
+            y: sigY, // Y position on the page, considering height
+            width: sig.width || signatureDims.width, // Use scaled width or default to signatureDims
+            height: sig.height || signatureDims.height, // Use scaled height or default to signatureDims
+          });
+        } catch (error) {
+          console.error("Failed to embed signature image:", error);
+        }
+      }
+
+      const pdfBytes = await pdfDoc.save();
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+
+      setModifiedPdf(url);
+
+      // Navigate to the DownloadForm component
+      navigate("/download-form", { state: { modifiedPdf: url } });
+    } catch (error) {
+      console.error("Error applying changes to the PDF:", error);
     }
-
-    const pdfBytes = await pdfDoc.save();
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "updated_form.pdf";
-    link.click();
   };
 
   return (
@@ -282,8 +359,11 @@ const FillAndSign = () => {
                   onClick={(e) => handlePageClick(index + 1, e)}
                   className="relative"
                   style={{
-                    cursor:
-                      isAddingInput || isAddingSign ? "crosshair" : "auto",
+                    cursor: isAddingInput
+                      ? "text"
+                      : isAddingSign
+                      ? "crosshair"
+                      : "auto",
                   }}
                 >
                   <Page
@@ -312,11 +392,11 @@ const FillAndSign = () => {
                             left: `${field.x}px`,
                             zIndex: 20,
                           }}
-                          onClick={(e) => e.stopPropagation()} // Prevent click outside behavior
+                          onClick={(e) => e.stopPropagation()}
                         >
                           {/* Text formatting toolbar */}
                           {activeField === field.id && (
-                            <div className="flex gap-2 mb-2 absolute -top-11 bg-[#66B1B4] text-white p-1 px-5 rounded-lg">
+                            <div className="flex gap-2 mb-2 absolute -top-9 bg-[#66B1B4] text-white p-1 px-5 rounded-lg">
                               <button className="p-1 rounded">
                                 <FaUndoAlt />
                               </button>
@@ -355,6 +435,7 @@ const FillAndSign = () => {
                     .map((sig, sigIdx) => (
                       <Draggable
                         key={sigIdx}
+                        bounds="parent" // Restrict draggable to the parent container
                         onStop={(e, data) => {
                           const updatedSignatures = [...signatures];
                           updatedSignatures[sigIdx] = {
@@ -366,17 +447,58 @@ const FillAndSign = () => {
                           setHasChanges(true); // Mark changes when signature is moved
                         }}
                       >
-                        <img
-                          src={sig.src}
-                          alt="Signature"
+                        <div
+                          className="signature-container"
                           style={{
-                            position: "absolute",
+                            position: "absolute", // Ensure it's absolute so it moves freely
                             left: sig.x,
                             top: sig.y,
-                            width: 100, // Adjust size as necessary
-                            height: "auto",
+                            zIndex: 20, // Ensure it's on top of the page content
                           }}
-                        />
+                          onMouseEnter={() => setActiveSignature(sig.id)}
+                          onMouseLeave={() => setActiveSignature(null)}
+                        >
+                          {/* Signature toolbar */}
+                          {activeSignature === sig.id && (
+                            <div className="flex gap-2 mb-2 absolute -top-6 bg-[#66B1B4] text-white p-1 px-5 rounded-lg">
+                              <button className="p-1 rounded">
+                                <FaUndoAlt />
+                              </button>
+                              <button
+                                className="p-1 rounded"
+                                onClick={() => handleDeleteSignature(sig.id)}
+                              >
+                                <RiDeleteBin6Line />
+                              </button>
+                            </div>
+                          )}
+
+                          {/* Resizable and Draggable Signature image */}
+                          <ResizableBox
+                            width={100}
+                            height={100}
+                            minWidth={50}
+                            minHeight={50}
+                            lockAspectRatio={true}
+                            resizeHandles={["se"]}
+                            onResizeStop={(e, direction, ref, d) => {
+                              const updatedSignatures = [...signatures];
+                              updatedSignatures[sigIdx] = {
+                                ...updatedSignatures[sigIdx],
+                                width: ref.offsetWidth,
+                                height: ref.offsetHeight,
+                              };
+                              setSignatures(updatedSignatures);
+                              setHasChanges(true);
+                            }}
+                          >
+                            <img
+                              src={sig.src}
+                              alt="Signature"
+                              className="w-full h-full object-contain border border-transparent hover:border-dashed hover:border-blue-200 bg-transparent"
+                            />
+                          </ResizableBox>
+                        </div>
                       </Draggable>
                     ))}
                 </div>

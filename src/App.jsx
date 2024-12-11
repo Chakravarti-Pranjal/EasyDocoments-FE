@@ -37,6 +37,7 @@ import PdfTohtml from "./pages/PdfTohtml";
 import Htmltopdf from "./pages/Htmltopdf";
 import PdfToDocs from "./pages/PdfTodoc";
 import FillAndSign from "./pages/Fill & sign/FillAndSign";
+import DownloadForm from "./pages/Fill & sign/DownloadForm";
 
 const useTrackPageViews = () => {
   const location = useLocation();
@@ -92,7 +93,7 @@ const App = () => {
           <Route path="/htmlpdf" element={<Htmltopdf />} />
           <Route path="/pdf" element={<PdfToDocs />} />
           <Route path="/fill-&-sign" element={<FillAndSign />} />
-
+          <Route path="/download-form" element={<DownloadForm />} />
         </Route>
         <Route path="*" element={<ErrorPage />} />
       </Routes>
