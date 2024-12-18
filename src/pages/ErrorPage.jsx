@@ -8,7 +8,7 @@ const ErrorPage = () => {
       <div>
         <img src={page} alt="404 page" />
         <div className="text-center">
-          <h1 className="text-5xl  text-[#434343]">Page not found</h1>
+          <h1 className="text-6xl  text-[#434343]">Page not found</h1>
           <p className="my-4 text-xl">
             Do you have any thoughts you’d like to share?
           </p>

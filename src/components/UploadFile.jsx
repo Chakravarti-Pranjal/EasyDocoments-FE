@@ -34,7 +34,7 @@ const UploadFile = ({ onFilesSelected, useIcon, tool }) => {
       formData.append("password", password);
 
       const response = await axios.post(
-        "https://conversion.surveypathshala.com/decrypt_pdf",
+        "https://conversion.easydocoments.com//decrypt_pdf",
         formData,
         {
           headers: {

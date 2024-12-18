@@ -316,7 +316,7 @@ const Addimage = () => {
   return (
     <>
       <div className="flex flex-col items-center bg-[#F5F5F5] relative overflow-x-hidden min-h-[550px] pt-6 md:pt-0">
-        <BreadCrumNavigation tool="Add Image" top={2} />
+        <BreadCrumNavigation tool="Add Image" top={2} route="/add-image" />
         {isImageLoading && (
           <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50">
             <Loader />
@@ -413,7 +413,7 @@ const Addimage = () => {
           <div className="w-full bg-[#EFEFEF] py-10">
             <div className="w-full py-10 ">
               <div className="mx-auto text-center mb-10">
-                <h2 className="text-4xl md:text-5xl font-bold text-[#3F3F3F]">
+                <h2 className="text-4xl md:text-6xl font-bold text-[#3F3F3F]">
                   Add Image for free
                 </h2>
                 <p className="md:leading-8 md:mt-9 md:text-lg md:mx-auto text-sm mx-5 mt-5">
