@@ -52,7 +52,7 @@ function PdfToDocs() {
 
     try {
       const response = await axios.post(
-        "https://conversion.easydocoments.com//convert/",
+        "https://conversion.easydocoments.com/convert/",
         formData,
         {
           headers: {
