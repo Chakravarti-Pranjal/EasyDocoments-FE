@@ -63,14 +63,19 @@ const FillAndSign = () => {
   // Handle click on the PDF page to add input fields or signature
   const handlePageClick = (pageNumber, e) => {
     const pageRect = e.target.getBoundingClientRect(); // Get the bounding rect of the rendered page
+    console.log("pageRect : ", pageRect);
     const renderedPageWidth = pageRect.width; // Get the width of the rendered page
+    console.log("renderedPageWidth : ", renderedPageWidth);
     const renderedPageHeight = pageRect.height; // Get the height of the rendered page
+    console.log("renderedPageHeight : ", renderedPageHeight);
 
     const pdfPageWidth = 792; // Default PDF page width in points (you can dynamically fetch this from the PDF metadata)
     const pdfPageHeight = 1122; // Default PDF page height in points (adjust if needed)
 
     const scaleX = pdfPageWidth / renderedPageWidth; // Calculate the scale factor for width
+    console.log("scaleX : ", scaleX);
     const scaleY = pdfPageHeight / renderedPageHeight; // Calculate the scale factor for height
+    console.log("scaleY : ", scaleY);
 
     // Calculate the actual x and y coordinates, adjusting for the scale
     const x = (e.clientX - pageRect.left) * scaleX;
@@ -104,6 +109,8 @@ const FillAndSign = () => {
         ...inputFields,
         { x, y, value: "", pageNumber, id: Date.now() },
       ]);
+
+      console.log(" inputFields : ", inputFields);
 
       setHasChanges(true); // Mark changes when input is added
       return;
@@ -384,6 +391,16 @@ const FillAndSign = () => {
                         key={field.id}
                         defaultPosition={{ x: field.x, y: field.y }}
                         bounds="parent"
+                        onStop={(e, data) => {
+                          const updatedFields = [...inputFields];
+                          updatedFields[idx] = {
+                            ...updatedFields[idx],
+                            x: data.x, // Update the x position with the new x coordinate
+                            y: data.y, // Update the y position with the new y coordinate
+                          };
+                          setInputFields(updatedFields);
+                          setHasChanges(true); // Mark changes when input field is moved
+                        }}
                       >
                         <div
                           className="absolute"

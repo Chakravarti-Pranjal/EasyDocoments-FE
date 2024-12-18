@@ -111,7 +111,7 @@ const ProtectPdf = () => {
       formData.append("password", password);
 
       const response = await axios.post(
-        "https://conversion.surveypathshala.com/encrypt_pdf",
+        "https://conversion.easydocoments.com//encrypt_pdf",
         formData, // Pass formData directly
         {
           headers: {
